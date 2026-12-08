@@ -116,13 +116,14 @@ using (public.is_approved_user());
 drop policy if exists "dashboard_insert_approved" on public.dashboard_state;
 create policy "dashboard_insert_approved"
 on public.dashboard_state for insert
-with check (public.is_approved_user());
+with check (public.is_approved_user() and (id = 'main' or public.is_admin_user()));
 
 drop policy if exists "dashboard_update_approved" on public.dashboard_state;
 create policy "dashboard_update_approved"
 on public.dashboard_state for update
-using (public.is_approved_user())
-with check (public.is_approved_user());
+using (public.is_approved_user() and (id = 'main' or public.is_admin_user()))
+with check (public.is_approved_user() and (id = 'main' or public.is_admin_user()));
+-- 관리자 전용 설정·작성자 전용 글을 DB에서 지키는 규칙은 dashboard_permissions_migration.sql에 있습니다.
 
 drop policy if exists "dashboard_delete_admin" on public.dashboard_state;
 create policy "dashboard_delete_admin"
