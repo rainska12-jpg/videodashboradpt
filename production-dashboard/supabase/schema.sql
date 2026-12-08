@@ -247,6 +247,7 @@ revoke all on function public.create_share_link(text, text) from public;
 revoke all on function public.get_shared_item(uuid) from public;
 grant execute on function public.create_share_link(text, text) to authenticated;
 grant execute on function public.get_shared_item(uuid) to anon, authenticated;
+-- 공유 링크 끄기(get_share_link_status, revoke_share_link)는 share_link_revoke_migration.sql에 있습니다.
 
 -- 초기 관리자 생성 순서
 -- 1) Supabase Dashboard > Authentication > Users에서 관리자 이메일 계정을 직접 생성합니다.

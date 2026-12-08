@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="./mobile-studio-geist.css?v=9" />
     <link rel="stylesheet" href="./overview-refined.css?v=5" />
     <link rel="stylesheet" href="./mobile-responsive.css?v=1" />
-    <link rel="stylesheet" href="./dashboard-improvements.css?v=7" />
+    <link rel="stylesheet" href="./dashboard-improvements.css?v=8" />
   </head>
   <body>
     <div id="authOverlay" class="auth-overlay auth-loading">
@@ -461,6 +461,10 @@
           <button id="saveProjectBasicBtn" class="pill primary basic-save-btn" type="button" hidden>저장</button>
           <button id="deleteDetailBtn" class="pill danger-pill">삭제</button>
         </div>
+        <div id="projectShareStatus" class="share-link-status" role="status" hidden>
+          <span><strong>공유 링크 켜짐</strong> 링크를 받은 사람은 로그인 없이 이 영상을 볼 수 있습니다.</span>
+          <button data-share-revoke="project" type="button">링크 끄기</button>
+        </div>
         <input id="detailTitle" class="detail-title" placeholder="프로젝트명을 입력하세요" />
         <div class="save-status" data-save-status hidden aria-label="자동 저장 상태"><span data-save-label role="status" aria-live="polite"></span><button data-save-retry type="button" hidden>다시 시도</button><button data-save-backup type="button" hidden>내용 백업</button></div>
         <div class="detail-tabs" role="tablist" aria-label="프로젝트 상세 메뉴">
@@ -510,6 +514,10 @@
           </button>
           <button id="saveWorkBasicBtn" class="pill primary basic-save-btn" type="button" hidden>저장</button>
           <button id="deleteWorkDetailBtn" class="pill danger-pill">삭제</button>
+        </div>
+        <div id="workShareStatus" class="share-link-status" role="status" hidden>
+          <span><strong>공유 링크 켜짐</strong> 링크를 받은 사람은 로그인 없이 이 업무을 볼 수 있습니다.</span>
+          <button data-share-revoke="work" type="button">링크 끄기</button>
         </div>
         <input id="workDetailTitle" class="detail-title" placeholder="업무명을 입력하세요" />
         <div class="save-status" data-save-status hidden aria-label="자동 저장 상태"><span data-save-label role="status" aria-live="polite"></span><button data-save-retry type="button" hidden>다시 시도</button><button data-save-backup type="button" hidden>내용 백업</button></div>
@@ -906,7 +914,7 @@
         <div class="confirm-icon">!</div>
         <div>
           <h3 id="deleteConfirmTitle">삭제하시겠습니까?</h3>
-          <p>삭제한 내용은 되돌릴 수 없습니다.</p>
+          <p id="deleteConfirmMessage">삭제한 내용은 되돌릴 수 없습니다.</p>
         </div>
         <div class="confirm-actions">
           <button id="deleteConfirmCancelBtn" class="pill ghost" type="button">취소</button>
@@ -1015,6 +1023,6 @@
       <div><button data-conflict-choice="" type="button">나중에 확인</button><button data-conflict-choice="remote" type="button">서버 내용 유지</button><button data-conflict-choice="local" type="button">이 기기 내용 적용</button></div>
     </dialog>
     <script src="./lib/dashboard-sync.js?v=3"></script>
-    <script src="./app.js?v=196"></script>
+    <script src="./app.js?v=197"></script>
   </body>
 </html>

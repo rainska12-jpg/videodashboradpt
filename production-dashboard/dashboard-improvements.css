@@ -475,3 +475,73 @@
     font-weight: 600;
   }
 }
+
+/* 2026-12-08 공유 링크 켜짐 표시와 끄기 (영상·업무 상세) */
+.share-link-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  border: 1px solid var(--geist-hairline, #ebebeb);
+  border-left: 3px solid #0070f3;
+  border-radius: 8px;
+  background: var(--geist-canvas, #fafafa);
+  color: var(--geist-body, #4d4d4d);
+  padding: 8px 10px 8px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.share-link-status[hidden] {
+  display: none;
+}
+.share-link-status span {
+  flex: 1;
+  min-width: 0;
+}
+.share-link-status strong {
+  margin-right: 6px;
+  color: var(--geist-ink, #171717);
+  font-weight: 600;
+}
+.share-link-status button {
+  flex: 0 0 auto;
+  min-height: 30px;
+  border: 1px solid var(--geist-hairline, #ebebeb);
+  border-radius: 6px;
+  background: var(--geist-elevated, #fff);
+  color: #c50000;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+  cursor: pointer;
+}
+.share-link-status button:hover {
+  border-color: #f5b5b5;
+  background: #fff5f5;
+}
+body[data-theme="dark"] .share-link-status button {
+  color: #ff8a8a;
+}
+body[data-theme="dark"] .share-link-status button:hover {
+  border-color: #5c2a2a;
+  background: #2a1414;
+}
+@media (max-width: 768px) {
+  .share-link-status {
+    border-color: var(--mobile-video-line, #e7e7e7);
+    border-left-color: #0070f3;
+    background: var(--mobile-video-canvas, #fafafa);
+    color: var(--mobile-video-body, #4d4d4d);
+    font-size: 12px;
+  }
+  .share-link-status strong {
+    display: block;
+    color: var(--mobile-video-ink, #171717);
+  }
+  .share-link-status button {
+    min-height: 36px;
+    border-color: var(--mobile-video-line, #e7e7e7);
+    background: var(--mobile-video-elevated, #fff);
+  }
+}

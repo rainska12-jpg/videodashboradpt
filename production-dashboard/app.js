@@ -2740,6 +2740,7 @@ async function createAndCopyShareLink(entityType, entityId, button) {
       p_entity_id: entityId
     });
     if (error) throw error;
+    setShareLinkActive(entityType, entityId, true);
     await copyShareUrl(shareUrlForToken(token));
     showToast(`✓ ${entityLabel} 공유 링크가 복사되었습니다.`, { type: "success", duration: 2800 });
   } catch (error) {
@@ -2754,6 +2755,81 @@ async function createAndCopyShareLink(entityType, entityId, button) {
       button.setAttribute("aria-label", `${entityLabel} 공유 링크 복사`);
       button.title = `${entityLabel} 공유 링크 복사`;
     }
+  }
+}
+
+// ── 공유 링크 켜짐 표시와 끄기 ──
+const SHARE_STATUS_TTL_MS = 60000;
+const shareLinkStatuses = new Map();
+
+function shareLinkStatusKey(entityType, entityId) {
+  return `${entityType}:${entityId}`;
+}
+
+function activeShareEntityId(entityType) {
+  return entityType === "project" ? activeProjectId : activeWorkId;
+}
+
+function showShareLinkStatus(entityType, entityId, active) {
+  const box = $(`#${entityType}ShareStatus`);
+  if (box && activeShareEntityId(entityType) === entityId) box.hidden = !active;
+}
+
+function renderShareLinkStatus(entityType, entityId, visible) {
+  const box = $(`#${entityType}ShareStatus`);
+  if (!box) return;
+  const status = shareLinkStatuses.get(shareLinkStatusKey(entityType, entityId));
+  box.hidden = !(visible && status?.active);
+  if (visible && SUPABASE_ENABLED && (!status || (!status.loading && Date.now() - status.loadedAt > SHARE_STATUS_TTL_MS))) {
+    refreshShareLinkStatus(entityType, entityId);
+  }
+}
+
+async function refreshShareLinkStatus(entityType, entityId) {
+  const key = shareLinkStatusKey(entityType, entityId);
+  const previous = shareLinkStatuses.get(key);
+  shareLinkStatuses.set(key, { active: Boolean(previous?.active), loading: true, loadedAt: previous?.loadedAt || 0 });
+  let active = Boolean(previous?.active);
+  try {
+    const { data, error } = await getSupabaseClient().rpc("get_share_link_status", { p_entity_type: entityType, p_entity_id: entityId });
+    if (error) throw error;
+    active = Boolean(data?.active);
+  } catch (error) {
+    // 아직 share_link_revoke_migration.sql을 실행하지 않았으면 표시만 하지 않습니다.
+    console.warn("Share link status check failed", error);
+  }
+  const current = shareLinkStatuses.get(key);
+  if (current && !current.loading) return current.active; // 확인하는 사이 공유하거나 끈 결과가 더 최신
+  shareLinkStatuses.set(key, { active, loading: false, loadedAt: Date.now() });
+  showShareLinkStatus(entityType, entityId, active);
+  return active;
+}
+
+function setShareLinkActive(entityType, entityId, active) {
+  shareLinkStatuses.set(shareLinkStatusKey(entityType, entityId), { active, loading: false, loadedAt: Date.now() });
+  showShareLinkStatus(entityType, entityId, active);
+}
+
+function confirmRevokeShareLink(entityType, entityId) {
+  if (!entityId) return;
+  const entityLabel = entityType === "project" ? "영상" : "업무";
+  confirmDelete(() => revokeShareLink(entityType, entityId), {
+    title: "공유 링크를 끌까요?",
+    message: `이미 링크를 받은 사람도 더 이상 이 ${entityLabel}을 볼 수 없습니다. 다시 공유하면 새 링크가 만들어집니다.`,
+    confirmLabel: "링크 끄기"
+  });
+}
+
+async function revokeShareLink(entityType, entityId) {
+  try {
+    const { error } = await getSupabaseClient().rpc("revoke_share_link", { p_entity_type: entityType, p_entity_id: entityId });
+    if (error) throw error;
+    setShareLinkActive(entityType, entityId, false);
+    showToast("공유 링크를 껐습니다. 예전 링크로는 더 이상 열리지 않습니다.", { type: "success", duration: 3200 });
+  } catch (error) {
+    console.warn("Share link revoke failed", error);
+    const missingSetup = String(error?.message || "").includes("revoke_share_link");
+    showToast(missingSetup ? "Supabase에서 share_link_revoke_migration.sql을 먼저 실행하세요." : "공유 링크를 끄지 못했습니다.");
   }
 }
 
@@ -2777,7 +2853,7 @@ function closeDeleteConfirm() {
   modal.setAttribute("aria-hidden", "true");
 }
 
-function confirmDelete(onConfirm) {
+function confirmDelete(onConfirm, { title = "삭제하시겠습니까?", message = "삭제한 내용은 되돌릴 수 없습니다.", confirmLabel = "삭제" } = {}) {
   pendingDeleteAction = typeof onConfirm === "function" ? onConfirm : null;
   const modal = $("#deleteConfirmModal");
   if (!modal) {
@@ -2785,6 +2861,9 @@ function confirmDelete(onConfirm) {
     pendingDeleteAction = null;
     return;
   }
+  if ($("#deleteConfirmTitle")) $("#deleteConfirmTitle").textContent = title;
+  if ($("#deleteConfirmMessage")) $("#deleteConfirmMessage").textContent = message;
+  if ($("#deleteConfirmBtn")) $("#deleteConfirmBtn").textContent = confirmLabel;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   $("#deleteConfirmCancelBtn")?.focus();
@@ -4326,6 +4405,7 @@ function renderWorkDetail() {
   $("#workShareBanner").hidden = !sharedGuest;
   $("#workDetail .detail-actions").hidden = sharedGuest;
   $("#shareWorkBtn").hidden = !editable;
+  renderShareLinkStatus("work", work.id, editable && !sharedGuest);
   $("#deleteWorkDetailBtn").disabled = !editable;
   $("#deleteWorkDetailBtn").title = editable ? "" : "로그인한 팀원만 삭제할 수 있습니다.";
   $("#workDetailTitle").value = work.title;
@@ -6978,6 +7058,7 @@ function renderProjectDetail() {
   $("#projectShareBanner").hidden = !sharedGuest;
   $("#projectDetail .detail-actions").hidden = sharedGuest;
   $("#shareProjectBtn").hidden = !editable;
+  renderShareLinkStatus("project", project.id, editable && !sharedGuest);
   $("#deleteDetailBtn").disabled = !editable;
   $("#deleteDetailBtn").title = editable ? "" : "로그인한 팀원만 삭제할 수 있습니다.";
   $("#detailTitle").value = project.title;
@@ -16807,6 +16888,10 @@ $("#deleteWorkDetailBtn").addEventListener("click", () => {
   if (activeWorkId) confirmDelete(() => deleteWork(activeWorkId));
 });
 $$('[data-share-login]').forEach((button) => button.addEventListener("click", requestSharedLinkLogin));
+$$("[data-share-revoke]").forEach((button) => button.addEventListener("click", () => {
+  const entityType = button.dataset.shareRevoke;
+  confirmRevokeShareLink(entityType, activeShareEntityId(entityType));
+}));
 $("#deleteConfirmCancelBtn").addEventListener("click", closeDeleteConfirm);
 $("#deleteConfirmBtn").addEventListener("click", runDeleteConfirm);
 $("#deleteConfirmModal").addEventListener("click", (event) => {
