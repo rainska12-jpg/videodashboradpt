@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="./mobile-studio-geist.css?v=9" />
     <link rel="stylesheet" href="./overview-refined.css?v=5" />
     <link rel="stylesheet" href="./mobile-responsive.css?v=1" />
-    <link rel="stylesheet" href="./dashboard-improvements.css?v=6" />
+    <link rel="stylesheet" href="./dashboard-improvements.css?v=7" />
   </head>
   <body>
     <div id="authOverlay" class="auth-overlay auth-loading">
@@ -333,6 +333,16 @@
                 <h2 id="calendarTitle">일정 캘린더</h2>
               </div>
               <div class="calendar-actions">
+                <label class="calendar-search" aria-label="일정 검색">
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+                  <input id="calendarSearchInput" type="search" placeholder="일정·담당자·장소·메모 검색" autocomplete="off" />
+                  <button id="calendarSearchClear" type="button" aria-label="검색어 지우기" hidden>×</button>
+                </label>
+                <div class="calendar-view-switch" role="group" aria-label="보기 방식">
+                  <button type="button" data-calendar-view="month" aria-pressed="true" class="active">월</button>
+                  <button type="button" data-calendar-view="week" aria-pressed="false">주</button>
+                  <button type="button" data-calendar-view="list" aria-pressed="false">목록</button>
+                </div>
                 <button id="prevMonth" class="circle" aria-label="이전 달">‹</button>
                 <button id="todayBtn" class="pill ghost">오늘</button>
                 <button id="nextMonth" class="circle" aria-label="다음 달">›</button>
@@ -349,6 +359,7 @@
               <div class="calendar-filter-group"><strong>담당자</strong><div id="calendarOwnerFilters" class="calendar-owner-filters"></div></div>
               <label class="calendar-recurring-filter"><input id="calendarHideRecurring" type="checkbox" /> 반복 일정 표시 제외</label>
             </div>
+            <p id="calendarSearchStatus" class="calendar-search-status" aria-live="polite" hidden></p>
             <div id="calendarBoard" class="calendar-board">
               <div class="calendar-main">
                 <div class="calendar-weekdays">
@@ -1004,6 +1015,6 @@
       <div><button data-conflict-choice="" type="button">나중에 확인</button><button data-conflict-choice="remote" type="button">서버 내용 유지</button><button data-conflict-choice="local" type="button">이 기기 내용 적용</button></div>
     </dialog>
     <script src="./lib/dashboard-sync.js?v=3"></script>
-    <script src="./app.js?v=194"></script>
+    <script src="./app.js?v=195"></script>
   </body>
 </html>

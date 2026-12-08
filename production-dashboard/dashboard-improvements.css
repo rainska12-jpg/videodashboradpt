@@ -239,3 +239,239 @@
     opacity: 0.45;
   }
 }
+
+/* 2026-12-08 PC 일정 캘린더: 검색 + 월·주·목록 보기 */
+@media (min-width: 769px) {
+  #calendarView .calendar-actions {
+    flex-wrap: wrap;
+  }
+  #calendarView .calendar-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 240px;
+    height: 40px;
+    margin-right: 4px;
+    border: 1px solid var(--geist-hairline);
+    border-radius: 6px;
+    background: var(--geist-elevated);
+    color: var(--geist-mute);
+    padding: 0 8px 0 10px;
+  }
+  #calendarView .calendar-search:focus-within {
+    border-color: rgba(0, 237, 100, 0.6);
+    box-shadow: 0 0 0 3px rgba(0, 237, 100, 0.14);
+  }
+  #calendarView .calendar-search svg {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+  }
+  #calendarView .calendar-search input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--geist-ink);
+    padding: 0 6px 0 8px;
+    font-size: 13px;
+    box-shadow: none;
+  }
+  #calendarView .calendar-search input::-webkit-search-cancel-button {
+    display: none;
+  }
+  #calendarView .calendar-search input:focus-visible {
+    outline: 0;
+  }
+  #calendarView .calendar-search button {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    min-height: 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--geist-soft, #f2f2f2);
+    color: var(--geist-body);
+    padding: 0;
+    font-size: 14px;
+    line-height: 1;
+  }
+  #calendarView .calendar-search button[hidden] {
+    display: none;
+  }
+  #calendarView .calendar-view-switch {
+    display: inline-flex;
+    height: 40px;
+    margin-right: 4px;
+    border: 1px solid var(--geist-hairline);
+    border-radius: 6px;
+    background: var(--geist-canvas);
+    padding: 3px;
+    gap: 2px;
+  }
+  #calendarView .calendar-view-switch button {
+    min-width: 44px;
+    height: 32px;
+    min-height: 32px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--geist-mute);
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: none;
+  }
+  #calendarView .calendar-view-switch button:hover {
+    color: var(--geist-ink);
+  }
+  #calendarView .calendar-view-switch button.active {
+    background: var(--geist-elevated);
+    color: var(--geist-ink);
+    box-shadow: 0 0 0 1px var(--geist-hairline), 0 1px 2px rgba(0, 0, 0, 0.06);
+  }
+  #calendarView .calendar-search-status {
+    margin: 0;
+    border-bottom: 1px solid var(--geist-hairline);
+    background: var(--geist-accent-soft);
+    color: var(--geist-ink);
+    padding: 9px 20px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  #calendarView .calendar-search-status[hidden] {
+    display: none;
+  }
+
+  /* 주간 보기: 한 주를 크게 */
+  #calendarView .calendar-grid.is-week .calendar-day {
+    min-height: 460px;
+  }
+  #calendarView .calendar-grid.is-week .calendar-event,
+  #calendarView .calendar-grid.is-week .calendar-event.is-timed {
+    min-height: 28px;
+    font-size: 11px;
+  }
+
+  /* 목록 보기: 날짜별로 묶어 자세히 */
+  #calendarBoard[data-calendar-view="list"] .calendar-weekdays {
+    display: none;
+  }
+  #calendarView .calendar-grid.is-list {
+    display: block;
+    background: var(--geist-elevated);
+  }
+  #calendarView .calendar-list-day {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 16px;
+    border-bottom: 1px solid var(--geist-hairline);
+    padding: 14px 20px;
+  }
+  #calendarView .calendar-list-day.is-today {
+    background: var(--geist-accent-soft);
+  }
+  #calendarView .calendar-list-day header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  #calendarView .calendar-list-day h3 {
+    margin: 0;
+    color: var(--geist-ink);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  #calendarView .calendar-list-day.is-holiday h3,
+  #calendarView .calendar-list-day h3 em {
+    color: #c50000;
+  }
+  #calendarView .calendar-list-day h3 em {
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 500;
+  }
+  #calendarView .calendar-list-day h3 span {
+    border-radius: 999px;
+    background: var(--geist-accent);
+    color: #06140a;
+    padding: 1px 7px;
+    font-size: 10px;
+    font-weight: 600;
+    vertical-align: 2px;
+  }
+  #calendarView .calendar-list-day header small {
+    color: var(--geist-mute);
+    font-size: 11px;
+  }
+  #calendarView .calendar-list-add {
+    min-height: 26px;
+    margin-top: 2px;
+    border: 1px solid var(--geist-hairline);
+    border-radius: 6px;
+    background: var(--geist-elevated);
+    color: var(--geist-body);
+    padding: 0 9px;
+    font-size: 11px;
+    font-weight: 500;
+    box-shadow: none;
+  }
+  #calendarView .calendar-list-add:hover {
+    background: var(--geist-soft, #f2f2f2);
+    color: var(--geist-ink);
+  }
+  #calendarView .calendar-list-events {
+    display: grid;
+    gap: 6px;
+  }
+  #calendarView .calendar-event.calendar-list-event {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    align-items: center;
+    gap: 2px 12px;
+    min-height: 40px;
+    margin: 0;
+    padding: 7px 12px;
+    font-size: 13px;
+    white-space: normal;
+    cursor: pointer;
+  }
+  #calendarView .calendar-list-event .event-time {
+    grid-row: span 2;
+    font-size: 11px;
+  }
+  #calendarView .calendar-list-event .calendar-list-event-title {
+    overflow: hidden;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #calendarView .calendar-list-event small {
+    overflow: hidden;
+    grid-column: 2;
+    opacity: 0.78;
+    font-size: 11px;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #calendarView .calendar-list-empty {
+    display: grid;
+    gap: 6px;
+    place-items: center;
+    min-height: 260px;
+    color: var(--geist-mute);
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 12px;
+  }
+  #calendarView .calendar-list-empty strong {
+    color: var(--geist-ink);
+    font-size: 15px;
+    font-weight: 600;
+  }
+}

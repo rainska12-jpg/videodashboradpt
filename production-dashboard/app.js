@@ -1176,6 +1176,9 @@ let mobileCalendarFilterDraft = null;
 let mobileWorkSortOpen = false;
 let mobileCalendarSearchOpen = false;
 let mobileCalendarSearchQuery = "";
+const DESKTOP_CALENDAR_VIEWS = [["month", "월"], ["week", "주"], ["list", "목록"]];
+let desktopCalendarView = DESKTOP_CALENDAR_VIEWS.some(([key]) => key === viewPref("desktopCalendarView", "month")) ? viewPref("desktopCalendarView", "month") : "month";
+let desktopCalendarSearch = "";
 let mobileCalendarSwipeStart = null;
 let webNotificationsOpen = false;
 let notificationCenterOpen = false;
@@ -6514,14 +6517,143 @@ function projectEventsForDate(key) {
     .filter((event) => !(calendarHideRecurring && event.seriesId)));
 }
 
-function renderCalendar() {
+function calendarEventMatchesSearch(event, query = "") {
+  const normalizedQuery = String(query || "").trim().toLocaleLowerCase("ko");
+  if (!normalizedQuery) return true;
+  const searchable = [
+    event.label,
+    event.category,
+    event.parentTitle,
+    event.location,
+    event.memo,
+    ...ownerNames(event.owners || [])
+  ].join(" ").toLocaleLowerCase("ko");
+  return searchable.includes(normalizedQuery);
+}
+
+function desktopCalendarEventsForDate(key) {
+  return projectEventsForDate(key).filter((event) => calendarEventMatchesSearch(event, desktopCalendarSearch));
+}
+
+function desktopCalendarWeekStart(date = calendarDate) {
+  const start = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  start.setDate(start.getDate() - start.getDay());
+  return start;
+}
+
+function desktopCalendarRange() {
   const year = calendarDate.getFullYear();
   const month = calendarDate.getMonth();
-  const firstDay = new Date(year, month, 1);
-  const start = new Date(year, month, 1 - firstDay.getDay());
+  if (desktopCalendarView === "week") {
+    const start = desktopCalendarWeekStart();
+    const end = new Date(start);
+    end.setDate(start.getDate() + 6);
+    return { start, end, days: 7 };
+  }
+  if (desktopCalendarView === "list") {
+    const end = new Date(year, month + 1, 0);
+    return { start: new Date(year, month, 1), end, days: end.getDate() };
+  }
+  const first = new Date(year, month, 1);
+  const start = new Date(year, month, 1 - first.getDay());
+  const end = new Date(start);
+  end.setDate(start.getDate() + 41);
+  return { start, end, days: 42 };
+}
+
+function desktopCalendarTitle() {
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+  if (desktopCalendarView !== "week") return `${year}년 ${month + 1}월 ${desktopCalendarView === "list" ? "일정 목록" : "일정"}`;
+  const { start, end } = desktopCalendarRange();
+  const startText = `${start.getFullYear()}년 ${start.getMonth() + 1}월 ${start.getDate()}일`;
+  if (start.getFullYear() !== end.getFullYear()) return `${startText} – ${end.getFullYear()}년 ${end.getMonth() + 1}월 ${end.getDate()}일`;
+  if (start.getMonth() !== end.getMonth()) return `${startText} – ${end.getMonth() + 1}월 ${end.getDate()}일`;
+  return `${startText} – ${end.getDate()}일`;
+}
+
+function desktopCalendarEventButton(event, { draggable = true, detailed = false } = {}) {
+  const meta = detailed
+    ? [event.parentTitle && event.parentTitle !== event.label ? event.parentTitle : "", event.category, ownerNames(event.owners || []).join(", "), event.location].filter(Boolean)
+    : [];
+  return `
+    <button
+      class="calendar-event ${calendarEventClass(event)}${detailed ? " calendar-list-event" : ""}"
+      draggable="${draggable ? "true" : "false"}"
+      data-event-source="${esc(event.source)}"
+      data-event-id="${esc(event.id)}"
+      data-project-id="${esc(event.projectId || "")}"
+      data-work-id="${esc(event.workId || "")}"
+      data-event-field="${esc(event.field || "")}"
+      data-schedule-id="${esc(event.scheduleId || "")}"
+      data-staff-event-id="${esc(event.staffEventId || "")}"
+      title="${draggable ? "드래그해서 날짜 이동" : "눌러서 자세히 보기"}"
+      type="button"
+    >${detailed
+      ? `<span class="event-time">${esc(formatTimeRange(event))}</span><span class="calendar-list-event-title">${esc(event.label)}</span>${meta.length ? `<small>${esc(meta.join(" · "))}</small>` : ""}`
+      : `${event.allDay === false ? `<span class="event-time">${esc(event.startTime || "")}</span>` : ""}<span>${esc(event.label)}</span>`}</button>
+  `;
+}
+
+function desktopCalendarDayCell(date, events, { muted = false, todayKey } = {}) {
+  const key = dateKey(date);
+  const holidayName = koreanHolidayName(key);
+  return `
+    <div class="calendar-day ${muted ? "is-muted" : ""} ${key === todayKey ? "is-today" : ""} ${date.getDay() === 0 ? "is-sunday" : ""} ${holidayName ? "is-holiday" : ""}" data-calendar-date="${key}">
+      <span class="day-number"><b>${date.getDate()}</b>${holidayName ? `<em>${esc(holidayName)}</em>` : ""}</span>
+      ${events.map((event) => desktopCalendarEventButton(event)).join("")}
+    </div>
+  `;
+}
+
+function desktopCalendarListMarkup(days) {
+  const todayKey = dateKey(new Date());
+  if (!days.length) {
+    return `<div class="calendar-list-empty"><strong>${desktopCalendarSearch.trim() ? "검색 결과가 없습니다." : "이번 달 일정이 없습니다."}</strong><span>필터나 검색어를 바꾸거나, 달력에서 날짜를 눌러 새 일정을 등록해보세요.</span></div>`;
+  }
+  return days.map(({ date, events }) => {
+    const key = dateKey(date);
+    const holidayName = koreanHolidayName(key);
+    const label = new Intl.DateTimeFormat("ko-KR", { month: "long", day: "numeric", weekday: "short" }).format(date);
+    return `
+      <section class="calendar-list-day ${key === todayKey ? "is-today" : ""} ${date.getDay() === 0 || holidayName ? "is-holiday" : ""}">
+        <header>
+          <h3>${esc(label)}${holidayName ? ` <em>${esc(holidayName)}</em>` : ""}${key === todayKey ? " <span>오늘</span>" : ""}</h3>
+          <small>${events.length}개</small>
+          <button class="calendar-list-add" data-calendar-date="${key}" type="button" aria-label="${esc(label)}에 일정 추가">+ 일정</button>
+        </header>
+        <div class="calendar-list-events">${events.map((event) => desktopCalendarEventButton(event, { draggable: false, detailed: true })).join("")}</div>
+      </section>
+    `;
+  }).join("");
+}
+
+function syncDesktopCalendarToolbar(resultCount) {
+  const isWeek = desktopCalendarView === "week";
+  $("#prevMonth")?.setAttribute("aria-label", isWeek ? "이전 주" : "이전 달");
+  $("#nextMonth")?.setAttribute("aria-label", isWeek ? "다음 주" : "다음 달");
+  $$("[data-calendar-view]").forEach((button) => {
+    const active = button.dataset.calendarView === desktopCalendarView;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", String(active));
+  });
+  const input = $("#calendarSearchInput");
+  if (input && input.value !== desktopCalendarSearch) input.value = desktopCalendarSearch;
+  const clear = $("#calendarSearchClear");
+  if (clear) clear.hidden = !desktopCalendarSearch;
+  const status = $("#calendarSearchStatus");
+  if (status) {
+    const query = desktopCalendarSearch.trim();
+    status.hidden = !query;
+    status.textContent = query ? `‘${query}’ 검색 결과 ${resultCount}건${resultCount ? "" : " — 다른 달·주에 있을 수 있습니다"}` : "";
+  }
+}
+
+function renderCalendar() {
+  const month = calendarDate.getMonth();
   const todayKey = dateKey(new Date());
 
-  $("#calendarTitle").textContent = `${year}년 ${month + 1}월 일정`;
+  $("#calendarTitle").textContent = desktopCalendarTitle();
   $("#calendarBoard")?.classList.remove("is-staff-mode");
   const allChecked = calendarFilters.video && calendarFilters.work && calendarFilters.staff && calendarFilters.schedule;
   $$("[data-calendar-filter]").forEach((input) => {
@@ -6530,36 +6662,60 @@ function renderCalendar() {
   });
   renderOwnerFilterChecks($("#calendarOwnerFilters"), calendarOwnerFilters, "data-calendar-owner-filter");
   if ($("#calendarHideRecurring")) $("#calendarHideRecurring").checked = calendarHideRecurring;
-  $("#calendarGrid").innerHTML = Array.from({ length: 42 }, (_, index) => {
+  const { start, days } = desktopCalendarRange();
+  const cells = Array.from({ length: days }, (_, index) => {
     const date = new Date(start);
     date.setDate(start.getDate() + index);
-    const key = dateKey(date);
-    const events = projectEventsForDate(key);
-    const holidayName = koreanHolidayName(key);
-    return `
-      <div class="calendar-day ${date.getMonth() !== month ? "is-muted" : ""} ${key === todayKey ? "is-today" : ""} ${date.getDay() === 0 ? "is-sunday" : ""} ${holidayName ? "is-holiday" : ""}" data-calendar-date="${key}">
-        <span class="day-number"><b>${date.getDate()}</b>${holidayName ? `<em>${esc(holidayName)}</em>` : ""}</span>
-        ${events
-          .map((event) => `
-            <button
-              class="calendar-event ${calendarEventClass(event)}"
-              draggable="true"
-              data-event-source="${event.source}"
-              data-event-id="${esc(event.id)}"
-              data-project-id="${esc(event.projectId || "")}"
-              data-work-id="${esc(event.workId || "")}"
-              data-event-field="${esc(event.field || "")}"
-              data-schedule-id="${esc(event.scheduleId || "")}"
-              data-staff-event-id="${esc(event.staffEventId || "")}"
-              title="드래그해서 날짜 이동"
-              type="button"
-            >${event.allDay === false ? `<span class="event-time">${esc(event.startTime || "")}</span>` : ""}<span>${esc(event.label)}</span></button>
-          `)
-          .join("")}
-      </div>
-    `;
-  }).join("");
+    return { date, events: desktopCalendarEventsForDate(dateKey(date)) };
+  });
+  const grid = $("#calendarGrid");
+  const board = $("#calendarBoard");
+  board?.setAttribute("data-calendar-view", desktopCalendarView);
+  grid.classList.toggle("is-week", desktopCalendarView === "week");
+  grid.classList.toggle("is-list", desktopCalendarView === "list");
+  let resultCount = 0;
+  if (desktopCalendarView === "list") {
+    const listDays = cells.filter(({ events }) => events.length);
+    resultCount = listDays.reduce((sum, { events }) => sum + events.length, 0);
+    grid.innerHTML = desktopCalendarListMarkup(listDays);
+  } else {
+    const isWeek = desktopCalendarView === "week";
+    resultCount = cells
+      .filter(({ date }) => isWeek || date.getMonth() === month)
+      .reduce((sum, { events }) => sum + events.length, 0);
+    grid.innerHTML = cells
+      .map(({ date, events }) => desktopCalendarDayCell(date, events, { muted: !isWeek && date.getMonth() !== month, todayKey }))
+      .join("");
+  }
+  syncDesktopCalendarToolbar(resultCount);
   renderStaffCalendarDetail();
+}
+
+function setDesktopCalendarView(view) {
+  if (!DESKTOP_CALENDAR_VIEWS.some(([key]) => key === view) || view === desktopCalendarView) return;
+  const today = new Date();
+  if (view === "week" && calendarDate.getFullYear() === today.getFullYear() && calendarDate.getMonth() === today.getMonth()) {
+    calendarDate = today;
+  }
+  desktopCalendarView = view;
+  saveViewPrefs({ desktopCalendarView, calendarDate: dateKey(calendarDate) });
+  renderCalendar();
+}
+
+function moveDesktopCalendarPeriod(delta) {
+  if (desktopCalendarView === "week") {
+    const target = new Date(calendarDate.getFullYear(), calendarDate.getMonth(), calendarDate.getDate() + delta * 7);
+    calendarDate = target;
+  } else {
+    calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + delta, 1);
+  }
+  saveViewPrefs({ calendarDate: dateKey(calendarDate) });
+  renderCalendar();
+}
+
+function setDesktopCalendarSearch(value) {
+  desktopCalendarSearch = String(value || "");
+  renderCalendar();
 }
 
 function staffTypeClass(type) {
@@ -12797,17 +12953,7 @@ function mobileCalendarEventMatches(event, query = "") {
   if (calendarRecurringFilter === "only" && !event.seriesId) return false;
   if (calendarRecurringFilter === "hide" && event.seriesId) return false;
   if (!calendarShowCompleted && event.completed) return false;
-  const normalizedQuery = String(query || "").trim().toLocaleLowerCase("ko");
-  if (!normalizedQuery) return true;
-  const searchable = [
-    event.label,
-    event.category,
-    event.parentTitle,
-    event.location,
-    event.memo,
-    ...ownerNames(event.owners || [])
-  ].join(" ").toLocaleLowerCase("ko");
-  return searchable.includes(normalizedQuery);
+  return calendarEventMatchesSearch(event, query);
 }
 
 function mobileCalendarEventsForDate(key, query = "") {
@@ -17270,16 +17416,26 @@ $("#taskOverviewFilterModal").addEventListener("click", (event) => {
   openTaskOverviewFilter();
 });
 
-$("#prevMonth").addEventListener("click", () => {
-  calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() - 1, 1);
-  saveViewPrefs({ calendarDate: dateKey(calendarDate) });
-  renderCalendar();
+$("#prevMonth").addEventListener("click", () => moveDesktopCalendarPeriod(-1));
+
+$("#nextMonth").addEventListener("click", () => moveDesktopCalendarPeriod(1));
+
+$$("[data-calendar-view]").forEach((button) => {
+  button.addEventListener("click", () => setDesktopCalendarView(button.dataset.calendarView));
 });
 
-$("#nextMonth").addEventListener("click", () => {
-  calendarDate = new Date(calendarDate.getFullYear(), calendarDate.getMonth() + 1, 1);
-  saveViewPrefs({ calendarDate: dateKey(calendarDate) });
-  renderCalendar();
+$("#calendarSearchInput")?.addEventListener("input", (event) => setDesktopCalendarSearch(event.target.value));
+$("#calendarSearchInput")?.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && event.target.value) {
+    event.preventDefault();
+    event.stopPropagation();
+    event.target.value = "";
+    setDesktopCalendarSearch("");
+  }
+});
+$("#calendarSearchClear")?.addEventListener("click", () => {
+  setDesktopCalendarSearch("");
+  $("#calendarSearchInput")?.focus();
 });
 
 $("#todayBtn").addEventListener("click", () => {
