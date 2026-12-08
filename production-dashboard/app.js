@@ -238,10 +238,12 @@ async function loadRemoteDashboardState() {
     resetActivityAuditSnapshot();
     isRemoteHydrating = false;
     remoteStateLoaded = true;
+    remoteVersion = latest.version;
     remotePending = Boolean(recovery?.local) || !latest.version;
     persistDashboardLocally();
     if (remotePending) queueRemoteSave();
     else setSyncStatus("saved");
+    startRemoteWatch();
   } catch (error) {
     isRemoteHydrating = false;
     console.warn("Supabase dashboard load failed", error);
@@ -320,6 +322,7 @@ async function saveRemoteDashboardState() {
             const { data, error } = await awaitSyncResponse(query.select("updated_at"));
             if (error?.code === "23505") return false;
             if (error) throw error;
+            if (data?.length) remoteVersion = data[0].updated_at || updatedAt;
             return Boolean(data?.length);
           }
         });
@@ -337,6 +340,7 @@ async function saveRemoteDashboardState() {
         persistDashboardLocally();
       } while (remotePending);
       setSyncStatus("saved");
+      announceRemoteSave();
       if (!document.activeElement?.matches("input, textarea, [contenteditable=true]")) {
         renderAll();
         if (activeProjectId) renderProjectDetail();
@@ -363,6 +367,137 @@ function queueRemoteSave() {
   setSyncStatus(navigator.onLine ? "pending" : "offline");
   clearTimeout(remoteSaveTimer);
   remoteSaveTimer = setTimeout(() => { saveRemoteDashboardState(); }, 700);
+}
+
+// ── 실시간 반영: 다른 팀원이 저장한 내용을 새로고침 없이 내 화면에 합친다 ──
+// 팀원이 저장하면 알림(Supabase Realtime broadcast)을 보내고, 알림을 못 받은 경우를 위해
+// 화면이 보이는 동안 30초마다 서버의 마지막 저장 시각만 가볍게 확인한다.
+// 내게 저장 안 된 수정이 있거나 저장 중이면 건드리지 않는다(저장할 때 서버 내용과 합쳐짐).
+// 입력·선택 중이면 데이터만 합쳐 두고 화면 갱신은 입력이 끝난 뒤로 미룬다.
+const REMOTE_WATCH_POLL_MS = 30000;
+const REMOTE_WATCH_CHANNEL = "dashboard-sync";
+let remoteVersion = null;
+let remoteWatchTimer = null;
+let remoteWatchChannel = null;
+let remoteRefreshPromise = null;
+let remoteRefreshQueued = false;
+let remoteRenderDeferred = false;
+
+function sameRemoteVersion(a, b) {
+  if (!a || !b) return false;
+  const left = Date.parse(a);
+  const right = Date.parse(b);
+  return Number.isNaN(left) || Number.isNaN(right) ? a === b : left === right;
+}
+
+function isUserEditingScreen() {
+  if (document.activeElement?.matches?.("input, textarea, select, [contenteditable=true], [contenteditable='']")) return true;
+  return Boolean(
+    activeDropdownAnchor || activeDateAnchor || activeTimeAnchor ||
+    boardEditorPostId !== null || studioTelegramRuleEditor || mobileStudioFormOpen ||
+    document.getElementById("saveConflictDialog")?.open
+  );
+}
+
+function canApplyRemoteUpdate() {
+  return remoteStateLoaded && Boolean(remoteBase) && !isRemoteHydrating && !remotePending &&
+    !remoteSavePromise && syncStatus !== "conflict" && !sharedGuestMode;
+}
+
+function renderAfterRemoteChange() {
+  if (isUserEditingScreen()) {
+    remoteRenderDeferred = true;
+    return false;
+  }
+  remoteRenderDeferred = false;
+  const projectRemoved = activeProjectId && !state.projects.some((item) => item.id === activeProjectId);
+  const workRemoved = activeWorkId && !state.works.some((item) => item.id === activeWorkId);
+  if (projectRemoved) performCloseProjectDetail();
+  if (workRemoved) performCloseWorkDetail();
+  if (projectRemoved || workRemoved) showToast("열어 둔 항목을 다른 팀원이 삭제했습니다.", { duration: 4000 });
+  renderAll();
+  if (activeProjectId) renderProjectDetail();
+  if (activeWorkId) renderWorkDetail();
+  return true;
+}
+
+function flushDeferredRemoteRender() {
+  if (remoteRenderDeferred && !isUserEditingScreen()) renderAfterRemoteChange();
+}
+
+function applyRemoteDashboard(latest) {
+  state = window.DashboardSync.merge(remoteBase, state, latest.value, "remote").value;
+  remoteBase = structuredClone(latest.value);
+  remoteVersion = latest.version;
+  mergeProfileUser(currentProfile);
+  remoteBase.currentUser = state.currentUser;
+  // 팀원 변경이 내 활동 기록으로 남지 않도록 비교 기준을 새로 잡는다.
+  resetActivityAuditSnapshot();
+  persistDashboardLocally();
+  renderAfterRemoteChange();
+}
+
+async function refreshRemoteDashboardState() {
+  const client = getSupabaseClient();
+  if (!client || !currentProfile?.approved || !remoteStateLoaded) return false;
+  if (remoteRefreshPromise) {
+    remoteRefreshQueued = true;
+    return remoteRefreshPromise;
+  }
+  remoteRefreshPromise = (async () => {
+    try {
+      if (!canApplyRemoteUpdate()) return false;
+      const { data, error } = await awaitSyncResponse(client.from("dashboard_state").select("updated_at").eq("id", DASHBOARD_STATE_ROW_ID).maybeSingle());
+      if (error) throw error;
+      if (!data?.updated_at || sameRemoteVersion(data.updated_at, remoteVersion) || !canApplyRemoteUpdate()) return false;
+      const latest = await readRemoteDashboard();
+      if (!latest.version || sameRemoteVersion(latest.version, remoteVersion) || !canApplyRemoteUpdate()) return false;
+      applyRemoteDashboard(latest);
+      return true;
+    } catch (error) {
+      console.warn("Remote dashboard refresh failed", { name: error?.name || "Error", message: error?.message || "" });
+      return false;
+    } finally {
+      remoteRefreshPromise = null;
+      if (remoteRefreshQueued) {
+        remoteRefreshQueued = false;
+        setTimeout(() => { refreshRemoteDashboardState(); }, 0);
+      }
+    }
+  })();
+  return remoteRefreshPromise;
+}
+
+function startRemoteWatch() {
+  const client = getSupabaseClient();
+  if (!client || remoteWatchTimer || sharedGuestMode || !currentProfile?.approved) return;
+  remoteWatchTimer = setInterval(() => {
+    if (document.visibilityState === "visible") refreshRemoteDashboardState();
+  }, REMOTE_WATCH_POLL_MS);
+  try {
+    remoteWatchChannel = client.channel(REMOTE_WATCH_CHANNEL, { config: { broadcast: { self: false } } })
+      .on("broadcast", { event: "saved" }, () => { refreshRemoteDashboardState(); })
+      .subscribe();
+  } catch (error) {
+    remoteWatchChannel = null;
+    console.warn("Realtime channel unavailable; polling only", { name: error?.name || "Error" });
+  }
+}
+
+function stopRemoteWatch() {
+  clearInterval(remoteWatchTimer);
+  remoteWatchTimer = null;
+  remoteRenderDeferred = false;
+  const channel = remoteWatchChannel;
+  remoteWatchChannel = null;
+  if (channel) Promise.resolve(getSupabaseClient()?.removeChannel(channel)).catch(() => {});
+}
+
+function announceRemoteSave() {
+  if (!remoteWatchChannel) return;
+  try {
+    Promise.resolve(remoteWatchChannel.send({ type: "broadcast", event: "saved", payload: { version: remoteVersion } })).catch(() => {});
+  } catch {}
 }
 
 async function fetchSharedLinkPayload() {
@@ -16042,8 +16177,10 @@ $("#logoutBtn").addEventListener("click", async () => {
   clearTimeout(remoteSaveTimer);
   currentProfile = null;
   state.currentUser = null;
+  stopRemoteWatch();
   remoteStateLoaded = false;
   remoteBase = null;
+  remoteVersion = null;
   remotePending = false;
   setSyncStatus("");
   persistDashboardLocally();
@@ -17562,6 +17699,14 @@ document.getElementById("saveConflictDialog").addEventListener("cancel", (event)
 });
 window.addEventListener("online", () => { if (remotePending) saveRemoteDashboardState(); });
 window.addEventListener("offline", () => { if (remotePending) setSyncStatus("offline"); });
+// 실시간 반영: 다시 화면을 볼 때 바로 확인하고, 입력이 끝나면 미뤄 둔 화면 갱신을 적용한다.
+window.addEventListener("online", () => { refreshRemoteDashboardState(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") refreshRemoteDashboardState();
+});
+document.addEventListener("focusout", () => { setTimeout(flushDeferredRemoteRender, 0); });
+document.addEventListener("click", () => { setTimeout(flushDeferredRemoteRender, 50); });
+document.addEventListener("keyup", (event) => { if (event.key === "Escape") setTimeout(flushDeferredRemoteRender, 50); });
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden" && remotePending) {
     persistDashboardLocally();
