@@ -48,7 +48,7 @@
 
   .mobile-studio-toolbar strong {
     overflow: hidden;
-    padding: 0 4px;
+    padding: 0 5px;
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -156,7 +156,7 @@
   .mobile-studio-event-copy small,
   .mobile-studio-event-copy em { overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-xs); font-style: normal; }
   .mobile-studio-event-chips { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
-  .mobile-studio-event-chips b { border-radius: var(--radius-pill); background: rgba(30, 215, 96, 0.12); color: var(--accent); padding: 4px 7px; font-size: var(--text-2xs); white-space: nowrap; }
+  .mobile-studio-event-chips b { border-radius: var(--radius-pill); background: rgba(30, 215, 96, 0.12); color: var(--accent); padding: 5px 8px; font-size: var(--text-2xs); white-space: nowrap; }
   .mobile-studio-event-chips b.warning { background: rgba(255, 121, 121, 0.14); color: var(--color-red-soft); }
 
   .mobile-studio-empty {
@@ -193,12 +193,12 @@
   .mobile-studio-week-date b,
   .mobile-studio-week-date em { color: var(--muted); font-size: var(--text-xs); font-style: normal; }
   .mobile-studio-week-list > section > div { padding: 0 8px 8px; }
-  .mobile-studio-week-list > section > div > p { margin: 0; color: var(--muted); padding: 12px 4px; font-size: var(--text-sm); }
+  .mobile-studio-week-list > section > div > p { margin: 0; color: var(--muted); padding: 14px 5px; font-size: var(--text-sm); }
 
   .mobile-studio-month { border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--surface); overflow: hidden; }
   .mobile-studio-month-weekdays,
   .mobile-studio-month-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
-  .mobile-studio-month-weekdays span { min-height: 32px; display: grid; place-items: center; color: var(--muted); font-size: var(--text-xs); }
+  .mobile-studio-month-weekdays span { min-height: 38px; display: grid; place-items: center; color: var(--muted); font-size: var(--text-xs); }
   .mobile-studio-month-weekdays span:first-child { color: var(--color-red-soft); }
   .mobile-studio-month-grid button { position: relative; display: grid; place-items: center; min-width: 0; min-height: 48px; border: 0; background: transparent; color: var(--near); }
   .mobile-studio-month-grid button.muted { opacity: 0.35; }

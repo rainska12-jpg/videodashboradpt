@@ -206,8 +206,8 @@
 }
 
 #overviewView .overview-segmented button {
-  min-height: 28px;
-  padding: 0 10px;
+  min-height: 33px;
+  padding: 0 12px;
   border: 0;
   border-radius: var(--radius-xs);
   background: transparent;
@@ -223,7 +223,7 @@
 }
 
 #overviewView .overview-empty {
-  padding: 28px 12px;
+  padding: 28px 14px;
   color: var(--muted);
   font-size: var(--text-sm);
   text-align: center;
@@ -241,8 +241,8 @@
 #overviewView .overview-activity-row:first-child { border-top: 0; }
 #overviewView .overview-activity-avatar {
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 35px;
+  height: 35px;
   place-items: center;
   border-radius: 50%;
   background: rgba(0, 205, 88, .12);
@@ -384,4 +384,4 @@
 #mobileApp .mobile-overview-row > b { color: var(--muted); font-size: var(--text-2xs); font-weight: 600; }
 #mobileApp .mobile-overview-empty { margin: 0; padding: 24px 0; color: var(--muted); font-size: var(--text-xs); text-align: center; }
 #mobileApp .mobile-overview-quick { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-#mobileApp .mobile-overview-quick button { min-height: 42px; border: 1px solid rgba(127, 127, 127, .15); border-radius: var(--radius-md); background: transparent; color: var(--text); font-size: var(--text-xs); font-weight: 700; }
+#mobileApp .mobile-overview-quick button { min-height: 50px; border: 1px solid rgba(127, 127, 127, .15); border-radius: var(--radius-md); background: transparent; color: var(--text); font-size: var(--text-xs); font-weight: 700; }

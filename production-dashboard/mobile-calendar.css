@@ -103,8 +103,8 @@
     position: absolute;
     right: 1px;
     top: 1px;
-    min-width: 17px;
-    height: 17px;
+    min-width: 20px;
+    height: 20px;
     display: grid;
     place-items: center;
     border-radius: var(--radius-pill);
@@ -122,7 +122,7 @@
   }
 
   .mobile-calendar-view-switch button {
-    min-height: 36px;
+    min-height: 42px;
     border-radius: var(--radius-sm);
     color: var(--muted);
     background: transparent;
@@ -156,7 +156,7 @@
   }
 
   .mobile-month-weekdays span {
-    min-height: 25px;
+    min-height: 30px;
     display: grid;
     place-items: center;
     color: #878e92;
@@ -171,7 +171,7 @@
   .mobile-month-grid button {
     position: relative;
     min-width: 0;
-    min-height: 44px;
+    min-height: 51px;
     display: grid;
     grid-template-rows: 29px 10px;
     place-items: center;
@@ -363,7 +363,7 @@
 
   .mobile-calendar-event-chips i {
     width: max-content;
-    padding: 3px 7px;
+    padding: 4px 8px;
     border-radius: var(--radius-pill);
     background: rgba(255, 255, 255, 0.07);
     color: #c5cbce;
@@ -401,9 +401,9 @@
   }
 
   .mobile-calendar-empty button {
-    min-height: 38px;
+    min-height: 44px;
     margin-top: 5px;
-    padding: 0 15px;
+    padding: 0 18px;
     border-radius: var(--radius-pill);
     color: var(--color-on-green-alt);
     background: var(--accent);
@@ -420,12 +420,12 @@
   .mobile-calendar-search input {
     width: 100%;
     min-width: 0;
-    min-height: 44px;
+    min-height: 51px;
     border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: var(--radius-lg);
     background: var(--color-dark-panel);
     color: var(--color-gray-50);
-    padding: 0 13px;
+    padding: 0 15px;
     font-size: var(--text-md);
   }
 
@@ -555,11 +555,11 @@
   }
 
   .mobile-calendar-filter-chips button {
-    min-height: 35px;
+    min-height: 41px;
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 0 11px;
+    padding: 0 13px;
     border-radius: var(--radius-pill);
     color: #c1c7ca;
     background: rgba(255, 255, 255, 0.05);
@@ -588,7 +588,7 @@
   }
 
   .mobile-calendar-segmented button {
-    min-height: 38px;
+    min-height: 45px;
     border-radius: var(--radius-sm);
     color: #aeb5b8;
     background: transparent;

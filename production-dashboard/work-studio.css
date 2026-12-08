@@ -26,7 +26,7 @@
 #workDetail .studio-reservation-basic input,
 #workDetail .studio-reservation-basic .dropdown-trigger,
 #workDetail .studio-reservation-basic .date-button,
-#workDetail .studio-reservation-basic .time-button { min-height: 40px; height: 40px; border-radius: var(--radius-sm); padding: 0 11px; font-size: var(--text-lg); }
+#workDetail .studio-reservation-basic .time-button { min-height: 46px; height: 46px; border-radius: var(--radius-sm); padding: 0 13px; font-size: var(--text-lg); }
 #workDetail .studio-reservation-grid { display: grid; gap: 10px; }
 #workDetail .studio-reservation-main-row,
 #workDetail .studio-reservation-main-row:not(.is-all-day) { grid-template-columns: minmax(120px,1fr) minmax(120px,1fr) minmax(138px,.64fr) minmax(130px,.72fr) 18px minmax(130px,.72fr); align-items: end; }
@@ -41,7 +41,7 @@
 #workDetail .studio-reservation-all-day input { appearance: none; width: 22px; height: 22px; min-width: 22px; min-height: 22px; border: 2px solid #6b737a; border-radius: var(--radius-2xs); background: var(--color-dark-panel); box-shadow: none; padding: 0; cursor: pointer; }
 #workDetail .studio-reservation-all-day input:checked { border-color: var(--accent); background-color: var(--accent); background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M5 10.2 8.4 13.5 15.2 6.5' fill='none' stroke='%23020b05' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-position: center; background-repeat: no-repeat; background-size: 15px; }
 #workDetail .studio-time-separator { align-self: end; display: grid; place-items: center; height: 40px; color: var(--muted); font-weight: 900; }
-#workDetail .studio-memo-toggle { display: flex; align-items: center; justify-content: space-between; min-height: 44px; border: 1px solid rgba(116,132,148,.22); border-radius: var(--radius-md); background: rgba(255,255,255,.025); color: var(--near); padding: 0 14px; font-size: var(--text-md); font-weight: 850; text-align: left; }
+#workDetail .studio-memo-toggle { display: flex; align-items: center; justify-content: space-between; min-height: 51px; border: 1px solid rgba(116,132,148,.22); border-radius: var(--radius-md); background: rgba(255,255,255,.025); color: var(--near); padding: 0 16px; font-size: var(--text-md); font-weight: 850; text-align: left; }
 #workDetail .studio-memo-toggle b { color: var(--muted); }
 #workDetail .studio-reservation-memo textarea { width: 100%; min-height: 80px; max-height: 110px; border-radius: var(--radius-sm); padding: 10px 12px; resize: vertical; }
 #workDetail .studio-staff-head { align-items: center; margin-top: 2px; }

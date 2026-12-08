@@ -7,7 +7,7 @@
 #workDetail .task-title-input,
 #workDetail .task-field .date-button,
 #workDetail .task-field .time-button,
-#workDetail .task-field .custom-select { min-height: 40px; height: 40px; border-radius: var(--radius-sm); padding: 7px 10px; font-size: var(--text-md); }
+#workDetail .task-field .custom-select { min-height: 46px; height: 46px; border-radius: var(--radius-sm); padding: 8px 12px; font-size: var(--text-md); }
 #workDetail .task-form-grid { display: grid; grid-template-columns: .9fr .9fr .8fr 1.4fr; grid-template-areas: "owner type date time"; gap: 8px; border: 0; }
 #workDetail .task-form-column,
 #workDetail .task-form-column + .task-form-column { display: contents; }
@@ -19,12 +19,12 @@
 #workDetail .task-field > span { font-size: var(--text-sm); }
 #workDetail .is-conditionally-hidden { display: none !important; }
 #workDetail .task-option-row { min-height: 38px; gap: 8px; border: 0; padding: 2px 0; }
-#workDetail .task-detail-toggle { justify-self: start; min-height: 34px; background: transparent; color: var(--near); padding: 0 4px; font-size: var(--text-sm); font-weight: 850; }
+#workDetail .task-detail-toggle { justify-self: start; min-height: 40px; background: transparent; color: var(--near); padding: 0 5px; font-size: var(--text-sm); font-weight: 850; }
 #workDetail .task-detail-field { display: none; padding: 0; }
 #workDetail .task-detail-field.is-open { display: grid; }
-#workDetail .task-detail-field textarea { min-height: 60px; max-height: 96px; border-radius: var(--radius-sm); padding: 9px 10px; font-size: var(--text-md); }
+#workDetail .task-detail-field textarea { min-height: 60px; max-height: 96px; border-radius: var(--radius-sm); padding: 10px 12px; font-size: var(--text-md); }
 #workDetail .task-form-footer { gap: 7px; padding-top: 0; }
-#workDetail .task-form-footer .pill { min-height: 38px; padding: 7px 16px; font-size: var(--text-sm); }
+#workDetail .task-form-footer .pill { min-height: 44px; padding: 8px 19px; font-size: var(--text-sm); }
 #workDetail .task-sort-tools { grid-template-columns: auto auto auto 1fr; }
 #workDetail .work-task-hide-done { justify-self: end; }
 body.picker-scroll-locked { overflow: hidden; overscroll-behavior: none; }
@@ -44,7 +44,7 @@ body.picker-scroll-locked { overflow: hidden; overscroll-behavior: none; }
 .time-picker-columns { display: grid; grid-template-columns: .9fr 1fr 1fr; gap: 8px; min-height: 0; }
 .time-picker-column { max-height: 210px; overscroll-behavior: contain; }
 .time-picker-actions { display: flex; gap: 8px; justify-content: flex-end; }
-.time-picker-actions button { min-height: 34px; border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); padding: 0 14px; font-size: var(--text-sm); font-weight: 850; }
+.time-picker-actions button { min-height: 40px; border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); padding: 0 16px; font-size: var(--text-sm); font-weight: 850; }
 .time-picker-actions [data-time-apply] { background: var(--accent); color: var(--color-on-green-alt); }
 
 /* 영상 프로젝트 할 일 추가를 업무 할 일 추가 양식과 통일 */
@@ -56,7 +56,7 @@ body.picker-scroll-locked { overflow: hidden; overscroll-behavior: none; }
 #projectDetail .task-title-input,
 #projectDetail .task-field .date-button,
 #projectDetail .task-field .time-button,
-#projectDetail .task-field .custom-select { min-height: 40px; height: 40px; border-radius: var(--radius-sm); padding: 7px 10px; font-size: var(--text-md); }
+#projectDetail .task-field .custom-select { min-height: 46px; height: 46px; border-radius: var(--radius-sm); padding: 8px 12px; font-size: var(--text-md); }
 #projectDetail .task-form-grid { display: grid; grid-template-columns: .9fr .9fr .8fr 1.4fr; grid-template-areas: "owner type date time"; gap: 8px; border: 0; }
 #projectDetail .task-form-column,
 #projectDetail .task-form-column + .task-form-column { display: contents; }
@@ -68,12 +68,12 @@ body.picker-scroll-locked { overflow: hidden; overscroll-behavior: none; }
 #projectDetail .task-field > span { font-size: var(--text-sm); }
 #projectDetail .is-conditionally-hidden { display: none !important; }
 #projectDetail .task-option-row { min-height: 38px; gap: 8px; border: 0; padding: 2px 0; }
-#projectDetail .task-detail-toggle { justify-self: start; min-height: 34px; background: transparent; color: var(--near); padding: 0 4px; font-size: var(--text-sm); font-weight: 850; }
+#projectDetail .task-detail-toggle { justify-self: start; min-height: 40px; background: transparent; color: var(--near); padding: 0 5px; font-size: var(--text-sm); font-weight: 850; }
 #projectDetail .task-detail-field { display: none; padding: 0; }
 #projectDetail .task-detail-field.is-open { display: grid; }
-#projectDetail .task-detail-field textarea { min-height: 60px; max-height: 96px; border-radius: var(--radius-sm); padding: 9px 10px; font-size: var(--text-md); }
+#projectDetail .task-detail-field textarea { min-height: 60px; max-height: 96px; border-radius: var(--radius-sm); padding: 10px 12px; font-size: var(--text-md); }
 #projectDetail .task-form-footer { gap: 7px; padding-top: 0; }
-#projectDetail .task-form-footer .pill { min-height: 38px; padding: 7px 16px; font-size: var(--text-sm); }
+#projectDetail .task-form-footer .pill { min-height: 44px; padding: 8px 19px; font-size: var(--text-sm); }
 #projectDetail .task-add-card.is-collapsed .project-task-composer { display: none !important; }
 
 @media (min-width: 769px) {
@@ -104,7 +104,7 @@ body.picker-scroll-locked { overflow: hidden; overscroll-behavior: none; }
     color: var(--geist-mute);
     font-size: var(--text-md);
     font-weight: 400;
-    line-height: 18px;
+    line-height: 21px;
   }
 
   #projectDetail .project-task-primary-grid {
@@ -171,7 +171,7 @@ body.picker-scroll-locked { overflow: hidden; overscroll-behavior: none; }
     background: #05090b;
   }
   #projectDetail .basic-save-btn,
-  #workDetail .basic-save-btn { min-width: 72px; height: 44px; min-height: 44px; padding: 0 14px; border-radius: var(--radius-pill); font-size: var(--text-md); }
+  #workDetail .basic-save-btn { min-width: 72px; height: 51px; min-height: 51px; padding: 0 16px; border-radius: var(--radius-pill); font-size: var(--text-md); }
   .unsaved-basic-card { padding: 18px; border-radius: 20px; }
   .unsaved-basic-actions { gap: 7px; }
   .unsaved-basic-actions .pill { min-height: 44px; padding-inline: 8px; }
@@ -196,12 +196,12 @@ body.picker-scroll-locked { overflow: hidden; overscroll-behavior: none; }
   .mobile-project-dday,
   .mobile-dday-badge {
     min-width: 54px;
-    min-height: 34px;
+    min-height: 39px;
     display: inline-grid;
     place-items: center;
     justify-self: center;
     border-radius: var(--radius-lg);
-    padding: 0 11px;
+    padding: 0 13px;
     font-size: var(--text-md);
     font-weight: 900;
     line-height: 1;

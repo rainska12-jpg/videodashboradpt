@@ -47,8 +47,8 @@
 }
 
 #adminView .monthly-report-stepper > button > i {
-  width: 30px;
-  height: 30px;
+  width: 35px;
+  height: 35px;
   border-radius: 50%;
   background: var(--geist-soft, var(--color-gray-100));
   font-size: var(--text-xs);
@@ -89,9 +89,9 @@
 
 /* Common controls */
 #adminView .monthly-report-manager .pill {
-  min-height: 42px;
+  min-height: 48px;
   border-radius: var(--report-radius-control);
-  padding: 0 15px;
+  padding: 0 17px;
   font-size: var(--text-md);
   font-weight: 600;
   letter-spacing: -0.15px;
@@ -156,10 +156,10 @@
 
 #adminView .monthly-report-month-trigger {
   min-width: 196px;
-  min-height: 42px;
+  min-height: 48px;
   border-color: var(--geist-hairline, var(--color-gray-200));
   border-radius: var(--report-radius-control);
-  padding: 0 12px;
+  padding: 0 14px;
   font-size: var(--text-md);
 }
 
@@ -205,7 +205,7 @@
 }
 
 #adminView .monthly-report-month-grid button {
-  min-height: 40px;
+  min-height: 47px;
   border-radius: var(--report-radius-control);
   font-size: var(--text-sm);
 }
@@ -247,11 +247,11 @@
 }
 
 #adminView .monthly-report-notice {
-  min-height: 44px;
+  min-height: 51px;
   border-color: var(--geist-hairline, var(--color-gray-200));
   border-radius: var(--radius-sm);
   background: var(--geist-soft, var(--color-gray-100));
-  padding: 11px 14px;
+  padding: 13px 16px;
   font-size: var(--text-sm);
   line-height: 1.5;
 }
@@ -324,7 +324,7 @@
   border-radius: var(--radius-sm);
   background: var(--geist-canvas, var(--color-gray-50));
   color: var(--geist-body, var(--color-gray-700));
-  padding: 14px;
+  padding: 16px;
   font-size: var(--text-sm);
   line-height: 1.7;
 }
@@ -367,7 +367,7 @@
 }
 
 #adminView .monthly-report-collapse-toggle {
-  min-height: 30px;
+  min-height: 37px;
   border-radius: var(--report-radius-control);
   font-size: var(--text-3xs);
 }
@@ -441,7 +441,7 @@
   border-color: var(--geist-hairline, var(--color-gray-200));
   background: var(--geist-soft, var(--color-gray-100));
   color: var(--geist-body, var(--color-gray-700));
-  padding: 3px 7px;
+  padding: 4px 9px;
   font-size: var(--text-3xs);
 }
 
@@ -499,7 +499,7 @@
   min-height: 210px;
   background: var(--geist-elevated, var(--color-white));
   color: var(--geist-ink, var(--color-gray-900));
-  padding: 15px;
+  padding: 18px;
   font-size: var(--text-sm);
   line-height: 1.75;
 }
@@ -641,8 +641,8 @@ body[data-theme="dark"] #adminView .monthly-report-notice.is-gpt {
   }
 
   #adminView .monthly-report-stepper > button > i {
-    width: 24px;
-    height: 24px;
+    width: 29px;
+    height: 29px;
     font-size: var(--text-3xs);
   }
 

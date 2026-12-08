@@ -35,7 +35,7 @@
 
   body:has(#mobileApp[data-mobile-section="board"]) .mobile-icon-btn {
     min-width: 58px;
-    min-height: 38px;
+    min-height: 44px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
@@ -88,12 +88,12 @@
   }
 
   .mobile-board-actions [data-board-write] {
-    min-height: 40px;
+    min-height: 47px;
     border: 1px solid var(--mobile-video-accent);
     border-radius: var(--radius-pill);
     background: var(--mobile-video-accent);
     color: var(--color-on-green);
-    padding: 0 15px;
+    padding: 0 18px;
     font-size: var(--text-sm);
     font-weight: 600;
     box-shadow: none;
@@ -108,12 +108,12 @@
   .mobile-board-search input,
   .mobile-board-search button {
     min-width: 0;
-    min-height: 44px;
+    min-height: 51px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
-    padding: 0 12px;
+    padding: 0 14px;
     font-family: inherit;
     font-size: var(--text-sm);
     font-weight: 500;
@@ -171,12 +171,12 @@
 
   .mobile-board-filter-panel button {
     min-width: max-content;
-    min-height: 36px;
+    min-height: 43px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    padding: 0 11px;
+    padding: 0 13px;
     font-size: var(--text-xs);
     font-weight: 500;
   }
@@ -200,12 +200,12 @@
 
   .mobile-board-page > .board-tabs button {
     min-width: 0;
-    min-height: 38px;
+    min-height: 44px;
     border: 0;
     border-radius: var(--radius-xs);
     background: transparent;
     color: var(--mobile-video-body);
-    padding: 0 8px;
+    padding: 0 9px;
     font-size: var(--text-sm);
     font-weight: 500;
   }
@@ -263,7 +263,7 @@
     color: var(--mobile-video-ink);
     font-size: var(--text-lg);
     font-weight: 600;
-    line-height: 20px;
+    line-height: 23px;
     letter-spacing: -0.25px;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -283,12 +283,12 @@
     align-items: center;
     justify-content: center;
     min-width: 38px;
-    min-height: 24px;
+    min-height: 29px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-soft);
     color: var(--mobile-video-body);
-    padding: 0 7px;
+    padding: 0 9px;
     font-size: var(--text-3xs);
     font-weight: 600;
     line-height: 1;
@@ -305,7 +305,7 @@
     color: var(--mobile-video-mute);
     font-size: var(--text-2xs);
     font-weight: 400;
-    line-height: 15px;
+    line-height: 18px;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -360,7 +360,7 @@
   .mobile-board-full .board-detail-card header > p {
     color: var(--mobile-video-mute);
     font-size: var(--text-xs);
-    line-height: 17px;
+    line-height: 20px;
   }
 
   .mobile-board-full :is(input, select, .board-content-editor, .board-notice-options) {
@@ -482,12 +482,12 @@
   .mobile-board-full .board-detail-actions button,
   .mobile-board-full .board-editor-footer button {
     min-width: 0;
-    min-height: 42px;
+    min-height: 49px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    padding: 0 13px;
+    padding: 0 15px;
     font-family: inherit;
     font-size: var(--text-sm);
     font-weight: 600;
@@ -528,12 +528,12 @@
     align-items: center;
     justify-content: center;
     min-width: 42px;
-    min-height: 25px;
+    min-height: 30px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-soft);
     color: var(--mobile-video-body);
-    padding: 0 8px;
+    padding: 0 10px;
     font-size: var(--text-2xs);
     font-weight: 600;
   }
@@ -561,7 +561,7 @@
     margin: 0;
     color: var(--mobile-video-mute);
     font-size: var(--text-2xs);
-    line-height: 16px;
+    line-height: 19px;
   }
 
   .mobile-board-full .board-detail-meta > * {
@@ -575,12 +575,12 @@
   }
 
   .mobile-board-full .board-detail-meta button {
-    min-height: 28px;
+    min-height: 34px;
     border: 1px solid var(--mobile-video-accent);
     border-radius: var(--radius-pill);
     background: var(--mobile-video-accent-soft);
     color: var(--mobile-video-accent-deep);
-    padding: 0 8px;
+    padding: 0 10px;
     font-size: var(--text-2xs);
     font-weight: 600;
   }
@@ -629,8 +629,8 @@
   .mobile-board-full .board-comments-heading span {
     display: inline-grid;
     place-items: center;
-    min-width: 24px;
-    height: 24px;
+    min-width: 29px;
+    height: 29px;
     border-radius: var(--radius-pill);
     background: var(--mobile-video-accent-soft);
     color: var(--mobile-video-accent-deep);
@@ -663,7 +663,7 @@
     margin: 0;
     color: var(--mobile-video-body);
     font-size: var(--text-sm);
-    line-height: 18px;
+    line-height: 21px;
   }
 
   .mobile-board-full .board-comment-head {
@@ -697,12 +697,12 @@
 
   .mobile-board-full .board-comments .board-comment-actions button {
     min-width: 0;
-    min-height: 32px;
+    min-height: 38px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    padding: 0 9px;
+    padding: 0 11px;
     font-size: var(--text-2xs);
     font-weight: 500;
   }
@@ -740,12 +740,12 @@
   .mobile-board-full :is(.board-comment-form, .board-comment-edit-form, .board-reply-form) input {
     width: 100%;
     min-width: 0;
-    min-height: 46px;
+    min-height: 54px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
-    padding: 0 12px;
+    padding: 0 14px;
     font-family: inherit;
     font-size: var(--text-sm);
     outline: none;
@@ -762,12 +762,12 @@
   }
 
   .mobile-board-full :is(.board-comment-form, .board-comment-edit-form, .board-reply-form) button {
-    min-height: 44px;
+    min-height: 51px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    padding: 0 13px;
+    padding: 0 15px;
     font-size: var(--text-sm);
     font-weight: 600;
   }
@@ -801,7 +801,7 @@
     margin: 0;
     color: var(--mobile-video-mute);
     font-size: var(--text-2xs);
-    line-height: 16px;
+    line-height: 19px;
   }
 
   .mobile-board-full .board-editor-meta {
@@ -823,12 +823,12 @@
   .mobile-board-full :is(.board-editor-card input, .board-editor-card select) {
     width: 100%;
     min-width: 0;
-    min-height: 46px;
+    min-height: 54px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
-    padding: 0 12px;
+    padding: 0 14px;
     font-family: inherit;
     font-size: var(--text-sm);
     outline: none;
@@ -876,13 +876,13 @@
   }
 
   .mobile-board-full .board-rich-toolbar button {
-    min-width: 36px;
-    min-height: 36px;
+    min-width: 43px;
+    min-height: 43px;
     border: 1px solid transparent;
     border-radius: var(--radius-xs);
     background: transparent;
     color: var(--mobile-video-body);
-    padding: 0 8px;
+    padding: 0 9px;
     font-size: var(--text-xs);
     font-weight: 600;
   }
@@ -898,7 +898,7 @@
     border-radius: 0;
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
-    padding: 14px;
+    padding: 16px;
     font-size: var(--text-md);
     line-height: 1.7;
     outline: none;
@@ -988,7 +988,7 @@
 
   body:has(#mobileApp[data-mobile-section="board"]) .board-viewer-heading button {
     min-width: 54px;
-    min-height: 40px;
+    min-height: 47px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
@@ -1084,7 +1084,7 @@
     margin: 0;
     color: var(--mobile-video-mute);
     font-size: var(--text-xs);
-    line-height: 17px;
+    line-height: 20px;
   }
 
   body:has(#mobileApp[data-mobile-section="board"]) #deleteConfirmModal .confirm-actions {
@@ -1095,7 +1095,7 @@
   }
 
   body:has(#mobileApp[data-mobile-section="board"]) #deleteConfirmModal .confirm-actions button {
-    min-height: 44px;
+    min-height: 51px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);

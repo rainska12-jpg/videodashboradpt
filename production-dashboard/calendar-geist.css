@@ -58,14 +58,14 @@
 
   #calendarView .calendar-actions .circle,
   #calendarView .calendar-actions .pill {
-    min-width: 40px;
-    height: 40px;
-    min-height: 40px;
+    min-width: 46px;
+    height: 46px;
+    min-height: 46px;
     border: 1px solid var(--geist-hairline);
     border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
-    padding: 0 12px;
+    padding: 0 14px;
     font-size: var(--text-md);
     font-weight: 500;
     box-shadow: none;
@@ -110,13 +110,13 @@
   }
 
   #calendarView .calendar-filter-checks label {
-    min-height: 34px;
+    min-height: 40px;
     gap: 7px;
     border: 1px solid var(--geist-hairline);
     border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
-    padding: 0 10px;
+    padding: 0 12px;
     font-size: var(--text-xs);
     font-weight: 500;
   }
@@ -161,7 +161,7 @@
   }
 
   #calendarView .calendar-weekdays {
-    min-height: 38px;
+    min-height: 46px;
     align-items: center;
     margin: 0;
     border-bottom: 1px solid var(--geist-hairline);
@@ -220,7 +220,7 @@
   }
 
   #calendarView .day-number {
-    min-height: 22px;
+    min-height: 26px;
     margin-bottom: 5px;
     color: var(--geist-body);
     font-size: var(--text-xs);
@@ -240,13 +240,13 @@
 
   #calendarView .calendar-event,
   #calendarView .calendar-event.is-timed {
-    min-height: 25px;
+    min-height: 30px;
     gap: 5px;
     margin-top: 4px;
     border: 1px solid transparent;
     border-left-width: 3px;
     border-radius: var(--radius-2xs);
-    padding: 4px 6px;
+    padding: 5px 7px;
     color: var(--geist-body);
     font-size: var(--text-2xs);
     font-weight: 500;
@@ -430,12 +430,12 @@
 #scheduleModal .schedule-card .date-button,
 #scheduleModal .schedule-card .time-button {
   width: 100%;
-  min-height: 42px;
+  min-height: 48px;
   border: 1px solid var(--geist-hairline);
   border-radius: var(--radius-xs);
   background: var(--geist-canvas);
   color: var(--geist-ink);
-  padding: 0 12px;
+  padding: 0 14px;
   font-family: "Geist", "Inter", Arial, sans-serif;
   font-size: var(--text-md);
   font-weight: 400;
@@ -471,13 +471,13 @@
 
 #scheduleModal .schedule-card .check-line {
   align-self: end;
-  min-height: 42px;
+  min-height: 49px;
   width: 100%;
   border: 1px solid var(--geist-hairline);
   border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
-  padding: 0 12px;
+  padding: 0 14px;
   font-size: var(--text-sm);
   font-weight: 500;
 }
@@ -518,7 +518,7 @@
   justify-self: end;
   width: auto;
   min-width: 140px;
-  min-height: 42px;
+  min-height: 48px;
   border: 1px solid var(--geist-accent);
   border-radius: var(--radius-xs);
   background: var(--geist-accent);
@@ -541,10 +541,10 @@ body:has(#calendarView.active) .dropdown-layer {
 }
 
 body:has(#calendarView.active) .dropdown-option {
-  min-height: 38px;
+  min-height: 44px;
   border-radius: var(--radius-xs);
   color: var(--geist-body);
-  padding: 0 10px;
+  padding: 0 12px;
   font-size: var(--text-sm);
   font-weight: 500;
 }
@@ -634,12 +634,12 @@ body:has(#calendarView.active) .date-picker-bottom {
 }
 
 body:has(#calendarView.active) .date-picker-bottom button {
-  min-height: 36px;
+  min-height: 42px;
   border: 1px solid var(--geist-hairline);
   border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
-  padding: 0 12px;
+  padding: 0 14px;
   font-size: var(--text-sm);
   font-weight: 500;
 }
@@ -742,12 +742,12 @@ body:has(#calendarView.active) .date-picker-bottom [data-date-today] {
 
 #staffEventDetailModal .event-detail-actions .pill {
   min-width: 110px;
-  min-height: 40px;
+  min-height: 46px;
   border: 1px solid var(--geist-hairline);
   border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
-  padding: 0 14px;
+  padding: 0 16px;
   font-size: var(--text-md);
   font-weight: 600;
   text-transform: none;

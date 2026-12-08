@@ -34,7 +34,7 @@
 
   body:has(#mobileApp[data-mobile-section="works"]) .mobile-icon-btn {
     min-width: 58px;
-    min-height: 38px;
+    min-height: 44px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
@@ -116,7 +116,7 @@
   .mobile-work-summary-card > div:first-child small {
     color: var(--mobile-video-mute);
     font-size: var(--text-xs);
-    line-height: 17px;
+    line-height: 20px;
   }
 
   .mobile-work-summary-card > div:last-child {
@@ -172,14 +172,14 @@
 
   .mobile-work-list-heading > b {
     min-width: 28px;
-    height: 24px;
+    height: 29px;
     display: grid;
     place-items: center;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-pill);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    padding: 0 8px;
+    padding: 0 10px;
     font-size: var(--text-2xs);
     font-weight: 600;
   }
@@ -192,7 +192,7 @@
   }
 
   .mobile-work-sort {
-    min-height: 42px;
+    min-height: 50px;
     display: grid;
     grid-template-columns: 18px minmax(0, 1fr) 14px;
     align-items: center;
@@ -201,7 +201,7 @@
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    padding: 0 10px;
+    padding: 0 12px;
     text-align: left;
     font-family: inherit;
     font-size: var(--text-xs);
@@ -333,7 +333,7 @@
     flex: 0 0 auto;
     border: 1px solid transparent;
     border-radius: var(--radius-pill);
-    padding: 4px 7px;
+    padding: 5px 9px;
     font-size: var(--text-3xs);
     font-weight: 600;
     line-height: 1;
@@ -398,7 +398,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     font-size: var(--text-2xs);
-    line-height: 14px;
+    line-height: 17px;
   }
 
   .mobile-work-compact-meta > span + span:not(.mobile-work-status)::before {
@@ -423,7 +423,7 @@
   .mobile-work-card > .mobile-work-due-chip {
     align-self: end;
     min-width: 48px;
-    min-height: 30px;
+    min-height: 36px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -431,7 +431,7 @@
     border-radius: var(--radius-pill);
     background: var(--mobile-video-soft);
     color: var(--mobile-video-body);
-    padding: 0 8px;
+    padding: 0 10px;
     white-space: nowrap;
     font-size: var(--text-2xs);
     font-weight: 600;
@@ -569,7 +569,7 @@
     border-color: var(--mobile-video-accent);
     background: var(--mobile-video-accent);
     color: var(--color-on-green);
-    padding: 0 14px;
+    padding: 0 17px;
     font-size: var(--text-xs);
     font-weight: 600;
   }
@@ -615,12 +615,12 @@
 
   #workDetail .detail-tab {
     min-width: 0;
-    min-height: 38px;
+    min-height: 46px;
     border: 0;
     border-radius: var(--radius-xs);
     background: transparent;
     color: var(--mobile-video-mute);
-    padding: 0 3px;
+    padding: 0 4px;
     font-size: var(--text-2xs);
     font-weight: 500;
     white-space: nowrap;
@@ -698,12 +698,12 @@
   #workDetail .date-button.compact {
     width: 100%;
     max-width: 180px;
-    min-height: 34px;
+    min-height: 40px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-canvas);
     color: var(--mobile-video-body);
-    padding: 0 8px;
+    padding: 0 9px;
     font-size: var(--text-xs);
     font-weight: 500;
     box-shadow: none;
@@ -783,12 +783,12 @@
   #workDetail .memo-toolbar button {
     flex: 0 0 auto;
     min-width: 34px;
-    min-height: 32px;
+    min-height: 38px;
     border: 1px solid transparent;
     border-radius: var(--radius-2xs);
     background: transparent;
     color: var(--mobile-video-mute);
-    padding: 0 8px;
+    padding: 0 10px;
     font-size: var(--text-2xs);
     font-weight: 500;
   }
@@ -846,12 +846,12 @@
   }
 
   #workDetail .record-control {
-    min-height: 36px;
+    min-height: 43px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    padding: 0 10px;
+    padding: 0 12px;
     font-size: var(--text-2xs);
     font-weight: 500;
   }
@@ -915,7 +915,7 @@
     color: var(--mobile-video-body) !important;
     font-size: var(--text-2xs);
     font-weight: 400;
-    line-height: 15px;
+    line-height: 18px;
   }
 
   #workDetail .task-add-chevron {
@@ -948,7 +948,7 @@
     color: var(--mobile-video-body) !important;
     font-size: var(--text-2xs);
     font-weight: 500;
-    line-height: 15px;
+    line-height: 18px;
   }
 
   #workDetail .task-field > span b {
@@ -962,13 +962,13 @@
   #workDetail .task-field .custom-select {
     width: 100%;
     min-width: 0;
-    min-height: 42px;
-    height: 42px;
+    min-height: 50px;
+    height: 50px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-canvas) !important;
     color: var(--mobile-video-ink) !important;
-    padding: 0 10px;
+    padding: 0 12px;
     font-family: inherit;
     font-size: var(--text-xs);
     font-weight: 500;
@@ -1066,7 +1066,7 @@
 
   #workDetail .task-detail-toggle {
     width: 100%;
-    min-height: 34px;
+    min-height: 41px;
     justify-self: stretch;
     border: 0;
     background: transparent;
@@ -1102,9 +1102,9 @@
 
   #workDetail .task-form-footer .pill,
   #workDetail .work-studio-actions .pill {
-    min-height: 40px;
+    min-height: 47px;
     border-radius: var(--radius-xs);
-    padding: 0 16px;
+    padding: 0 19px;
     font-size: var(--text-xs);
     font-weight: 600;
   }
@@ -1184,7 +1184,7 @@
     color: var(--mobile-video-ink);
     font-size: var(--text-md);
     font-weight: 600;
-    line-height: 18px;
+    line-height: 21px;
   }
 
   #workDetail .task-main small,
@@ -1192,7 +1192,7 @@
     color: var(--mobile-video-mute);
     font-size: var(--text-2xs);
     font-weight: 400;
-    line-height: 16px;
+    line-height: 19px;
   }
 
   #workDetail .task-row-actions {
@@ -1201,9 +1201,9 @@
   }
 
   #workDetail .task-row-actions .badge {
-    min-height: 30px;
+    min-height: 37px;
     border-radius: var(--radius-pill);
-    padding: 0 9px;
+    padding: 0 11px;
     font-size: var(--text-3xs);
   }
 
@@ -1254,11 +1254,11 @@
 
   #workDetail #workManagementRecords .record-theme-button {
     width: 100%;
-    min-height: 36px;
+    min-height: 43px;
     border-color: var(--mobile-video-line);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    padding: 0 10px;
+    padding: 0 12px;
     font-size: var(--text-2xs);
     font-weight: 500;
   }
@@ -1276,11 +1276,11 @@
   }
 
   #workDetail .record-theme-badge {
-    min-height: 22px;
+    min-height: 27px;
     border-color: color-mix(in srgb, var(--mobile-video-accent) 38%, var(--mobile-video-line));
     background: var(--mobile-video-accent-soft);
     color: var(--mobile-video-accent-deep);
-    padding: 0 8px;
+    padding: 0 10px;
     font-size: var(--text-3xs);
   }
 
@@ -1296,10 +1296,10 @@
     border-radius: var(--radius-sm);
     background: var(--mobile-video-canvas);
     color: var(--mobile-video-ink);
-    padding: 11px;
+    padding: 13px;
     font-size: var(--text-sm);
     font-weight: 400;
-    line-height: 18px;
+    line-height: 21px;
   }
 
   #workDetail #workManagementRecords .record-actions {
@@ -1362,7 +1362,7 @@
     color: var(--mobile-video-body);
     font-size: var(--text-xs);
     font-weight: 400;
-    line-height: 18px;
+    line-height: 21px;
   }
 
   /* Studio reservation */
@@ -1433,13 +1433,13 @@
   #workDetail .studio-reservation-memo textarea,
   #workDetail .studio-staff-row input,
   #workDetail .studio-staff-row .custom-select {
-    min-height: 42px;
-    height: 42px;
+    min-height: 50px;
+    height: 50px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-canvas);
     color: var(--mobile-video-ink);
-    padding: 0 10px;
+    padding: 0 12px;
     font-size: var(--text-xs);
     box-shadow: none;
   }
@@ -1514,10 +1514,10 @@
   }
 
   #workDetail .studio-memo-toggle {
-    min-height: 42px;
+    min-height: 50px;
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    padding: 0 11px;
+    padding: 0 13px;
     font-size: var(--text-2xs);
     font-weight: 500;
   }
@@ -1548,12 +1548,12 @@
   }
 
   #workDetail .studio-staff-head .pill.small {
-    min-height: 36px;
+    min-height: 43px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    padding: 0 10px;
+    padding: 0 12px;
     font-size: var(--text-2xs);
   }
 
@@ -1646,12 +1646,12 @@
   }
 
   body:has(#workDetail.open) #dropdownLayer .dropdown-option {
-    min-height: 42px;
+    min-height: 50px;
     border: 1px solid transparent;
     border-radius: var(--radius-xs);
     background: transparent;
     color: var(--mobile-video-body);
-    padding: 0 9px;
+    padding: 0 11px;
     font-size: var(--text-xs);
     font-weight: 500;
   }
@@ -1708,7 +1708,7 @@
   body:has(#workDetail.open) .date-picker-top button,
   body:has(#workDetail.open) .date-picker-bottom button,
   body:has(#workDetail.open) .time-picker-actions button {
-    min-height: 36px;
+    min-height: 43px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-canvas);
@@ -1734,7 +1734,7 @@
   }
 
   body:has(#workDetail.open) .date-picker-days button {
-    min-height: 38px;
+    min-height: 45px;
     aspect-ratio: auto;
     border: 1px solid transparent;
     border-radius: var(--radius-xs);
@@ -1786,7 +1786,7 @@
   }
 
   body:has(#workDetail.open) .time-picker-column button {
-    min-height: 38px;
+    min-height: 45px;
     border: 1px solid transparent;
     border-radius: var(--radius-xs);
     background: transparent;
@@ -1864,7 +1864,7 @@
     color: var(--mobile-video-body);
     font-size: var(--text-sm);
     font-weight: 400;
-    line-height: 18px;
+    line-height: 21px;
   }
 
   #unsavedBasicModal .unsaved-basic-actions {
@@ -1877,12 +1877,12 @@
 
   #unsavedBasicModal .unsaved-basic-actions .pill {
     min-width: 0;
-    min-height: 40px;
+    min-height: 47px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    padding: 0 8px;
+    padding: 0 9px;
     font-size: var(--text-xs);
     font-weight: 600;
     box-shadow: none;
@@ -1912,7 +1912,7 @@
     padding: 18px;
     font-size: var(--text-sm);
     font-weight: 400;
-    line-height: 18px;
+    line-height: 21px;
     text-align: center;
     box-shadow: var(--mobile-video-shadow);
   }
@@ -1938,7 +1938,7 @@
   :is(.mobile-video-summary-card, .mobile-work-summary-card, .mobile-task-summary-card) > div:first-child > small {
     max-width: none;
     font-size: var(--text-xs);
-    line-height: 17px;
+    line-height: 20px;
   }
 
   /* 목록 제목을 덜어낸 뒤 건수만 오른쪽에 유지합니다. */
@@ -1983,8 +1983,8 @@
   :is(#projectDetail, #workDetail) .task-sort-tools > .record-control {
     width: auto;
     min-width: 0;
-    min-height: 36px;
-    padding: 0 12px;
+    min-height: 43px;
+    padding: 0 14px;
     font-size: var(--text-xs);
   }
 
@@ -2133,7 +2133,7 @@
   }
 
   :is(#workDetail, #projectDetail) .work-task-recurrence-toggle {
-    min-height: 34px;
+    min-height: 41px;
     justify-self: start;
     border: 0;
     background: transparent;
@@ -2142,7 +2142,7 @@
     font-family: inherit;
     font-size: var(--text-2xs);
     font-weight: 500;
-    line-height: 15px;
+    line-height: 18px;
     text-align: left;
   }
 
@@ -2330,12 +2330,12 @@
   #workDetail .work-schedule-time-range .time-button {
     width: 100%;
     min-width: 0;
-    min-height: 34px;
+    min-height: 41px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-canvas);
     color: var(--mobile-video-body);
-    padding: 0 6px;
+    padding: 0 7px;
     font-family: inherit;
     font-size: var(--text-2xs);
     font-weight: 500;
@@ -2409,7 +2409,7 @@
     min-width: 0;
     justify-content: center;
     margin: 0;
-    padding-inline: 5px;
+    padding-inline: 6px;
     font-size: var(--text-2xs);
     white-space: nowrap;
   }

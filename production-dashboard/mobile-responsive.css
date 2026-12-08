@@ -77,7 +77,7 @@
   #mobileAddForm:is([data-mode="project"], [data-mode="work"]) header button {
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
-    padding-inline: 6px;
+    padding-inline: 7px;
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
     font-size: var(--text-sm);
@@ -117,14 +117,14 @@
 
   #mobileAddForm[data-mode="work"] :is(.mobile-task-date-trigger, .mobile-schedule-time-trigger) {
     width: 100%;
-    min-height: 44px;
+    min-height: 51px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
     border: 1px solid var(--mobile-video-line);
     border-radius: var(--radius-xs);
-    padding: 8px;
+    padding: 9px;
     background: var(--mobile-video-canvas);
     color: var(--mobile-video-ink);
     font-size: var(--text-md);
@@ -156,7 +156,7 @@
   }
 
   #mobileAddForm:is([data-mode="project"], [data-mode="work"]) :is(header button[type="submit"], footer button) {
-    min-height: 44px;
+    min-height: 51px;
     border-color: var(--mobile-video-accent);
     border-radius: var(--radius-xs);
     background: var(--mobile-video-accent);
