@@ -436,11 +436,6 @@
 
         <section id="adminView" class="view" aria-label="관리자 모드">
           <div class="panel admin-panel">
-            <div id="adminLogin" class="admin-login">
-              <input id="adminPassword" type="password" inputmode="numeric" placeholder="관리자 비밀번호" />
-              <button id="adminUnlockBtn" class="pill primary">입장</button>
-              <small id="adminMessage">비밀번호: 0000</small>
-            </div>
             <div id="adminContent" class="admin-content"></div>
           </div>
         </section>
@@ -1011,7 +1006,7 @@
         <div class="confirm-actions"><button id="notificationClearCancelBtn" class="pill ghost" type="button">취소</button><button id="notificationClearConfirmBtn" class="pill danger-pill" type="button">모두 삭제</button></div>
       </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
     <script src="/api/env.js"></script>
     <script src="./lib/monthly-report-core.js?v=14"></script>
     <script src="./lib/monthly-report-docx.js?v=7"></script>
@@ -1023,6 +1018,6 @@
       <div><button data-conflict-choice="" type="button">나중에 확인</button><button data-conflict-choice="remote" type="button">서버 내용 유지</button><button data-conflict-choice="local" type="button">이 기기 내용 적용</button></div>
     </dialog>
     <script src="./lib/dashboard-sync.js?v=3"></script>
-    <script src="./app.js?v=197"></script>
+    <script src="./app.js?v=198"></script>
   </body>
 </html>

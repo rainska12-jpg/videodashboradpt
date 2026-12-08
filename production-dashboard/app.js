@@ -1,6 +1,5 @@
 const STORAGE_KEY = "pd-production-dashboard-v4";
 const PREFS_KEY = "pd-production-dashboard-prefs-v1";
-const ADMIN_PASSWORD = "0314";
 const AUTH_DISABLED = false;
 const IS_LOCAL_ENV = ["localhost", "127.0.0.1", "::1"].includes(window.location.hostname) || window.location.hostname.endsWith(".local");
 const ENV = window.__ENV__ || {};
@@ -1104,7 +1103,6 @@ let studioDragDraft = null;
 let staffRowDragId = null;
 let activeProjectId = null;
 let activeWorkId = null;
-let isAdminUnlocked = false;
 let adminProfilesRefreshing = false;
 let taskDraft = { projectId: state.projects[0]?.id || "", owner: ownerOptions()[0] || "", dueDate: dateKey(new Date()) };
 let taskOverviewFilter = viewPref("taskOverviewFilter", "all");
@@ -2284,6 +2282,8 @@ function normalizeUsers(users) {
     approved: user.approved !== false && user.status !== "pending"
   }));
   normalized.forEach((user) => {
+    // 비밀번호 로그인은 로컬 개발용입니다. 배포 환경에서는 팀 데이터에 비밀번호를 남기지 않습니다.
+    if (!IS_LOCAL_ENV) delete user.password;
     if (user.username === "1" && !IS_LOCAL_ENV) {
       user.status = "inactive";
       user.approved = false;
@@ -2291,7 +2291,7 @@ function normalizeUsers(users) {
     }
   });
   if (!normalized.some((user) => user.username === "videoadmin")) {
-    normalized.unshift({ id: "user-admin", username: "videoadmin", email: "admin@videowork.io", password: "0314", name: "관리자", position: "관리자", role: "admin", status: "active", approved: true });
+    normalized.unshift({ id: "user-admin", username: "videoadmin", email: "admin@videowork.io", ...(IS_LOCAL_ENV ? { password: "0314" } : {}), name: "관리자", position: "관리자", role: "admin", status: "active", approved: true });
   }
   if (IS_LOCAL_ENV && !normalized.some((user) => user.username === "1")) {
     normalized.push({ id: "user-test-admin", username: "1", email: "", password: "1", name: "테스트 관리자", position: "관리자", role: "admin", status: "active", approved: true });
@@ -2525,6 +2525,11 @@ async function login(username, password) {
     renderAll();
     await openSharedLinkForSignedIn();
     setAuthMessage("");
+    return;
+  }
+  if (!IS_LOCAL_ENV) {
+    // Supabase를 불러오지 못한 배포 화면에서 예전 로컬 계정으로 들어가지 못하게 막습니다.
+    setAuthMessage("서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.");
     return;
   }
   const user = state.users.find((item) => (item.username === cleanId || item.email === cleanId) && item.password === password);
@@ -11377,13 +11382,10 @@ function renderAdmin() {
       });
   }
   if (!isAdminUser()) {
-    $("#adminLogin").classList.add("hidden");
     $("#adminContent").classList.add("open");
     $("#adminContent").innerHTML = `<div class="empty">관리자 권한 계정만 드롭다운과 계정을 관리할 수 있습니다.</div>`;
     return;
   }
-  isAdminUnlocked = true;
-  $("#adminLogin").classList.add("hidden");
   $("#adminContent").classList.add("open");
 
   const dropdownGroups = [
@@ -17827,20 +17829,6 @@ $("#recurringTrainingManageModal").addEventListener("click", (event) => {
   if (event.target.id === "recurringTrainingManageModal") closeRecurringTrainingManageModal();
   const deleteButton = event.target.closest("[data-delete-training-series]");
   if (deleteButton) confirmDelete(() => deleteRecurringTraining(deleteButton.dataset.deleteTrainingSeries));
-});
-
-$("#adminUnlockBtn").addEventListener("click", () => {
-  if (!isAdminUser()) {
-    $("#adminMessage").textContent = "관리자 권한 계정만 입장할 수 있습니다.";
-    return;
-  }
-  if ($("#adminPassword").value === ADMIN_PASSWORD) {
-    isAdminUnlocked = true;
-    $("#adminPassword").value = "";
-    renderAdmin();
-    return;
-  }
-  $("#adminMessage").textContent = "비밀번호가 맞지 않습니다.";
 });
 
 $("#adminContent").addEventListener("submit", async (event) => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "video-work-dashboard-v240";
+const CACHE_NAME = "video-work-dashboard-v241";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -30,7 +30,7 @@ const CORE_ASSETS = [
   "/lib/monthly-report-core.js?v=14",
   "/lib/monthly-report-docx.js?v=7",
   "/templates/monthly-report-template.docx?v=1",
-  "/app.js?v=197",
+  "/app.js?v=198",
   "/lib/dashboard-sync.js?v=3",
   "/dashboard-improvements.css?v=8",
   "/manifest.webmanifest",
