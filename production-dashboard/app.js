@@ -6539,7 +6539,8 @@ function propertyRow(icon, label, content, className = "") {
 
 function memoTextToHtml(value) {
   const raw = String(value || "");
-  if (/<\/?[a-z][\s\S]*>/i.test(raw)) return raw;
+  // 메모는 팀 전체·공유 링크 방문자에게 보이므로 서식 태그만 남기고 스크립트·이미지·링크·속성은 모두 제거한다.
+  if (/<\/?[a-z][\s\S]*>/i.test(raw)) return sanitizeRichHtml(raw);
   return esc(raw).replaceAll("\n", "<br>");
 }
 
@@ -6553,7 +6554,7 @@ function setRichMemoContent(targetId, value, editable) {
 
 function richMemoValue(editor) {
   if (!editor || !editor.textContent.trim()) return "";
-  return editor.innerHTML;
+  return sanitizeRichHtml(editor.innerHTML);
 }
 
 function selectionBelongsToEditor(editor) {
@@ -8791,20 +8792,33 @@ function stripHtml(html) {
   return template.content.textContent || "";
 }
 
-function sanitizeBoardHtml(html) {
+const RICH_HTML_ALLOWED_TAGS = new Set(["P", "BR", "H1", "H2", "H3", "H4", "STRONG", "B", "EM", "I", "U", "S", "STRIKE", "DEL", "DIV", "SPAN", "UL", "OL", "LI"]);
+const RICH_HTML_DROPPED_TAGS = new Set(["SCRIPT", "STYLE", "TEMPLATE", "NOSCRIPT", "IFRAME", "OBJECT", "EMBED", "SVG", "MATH", "TEXTAREA", "SELECT", "TITLE", "XMP", "NOEMBED", "NOFRAMES"]);
+
+// 팀원이 입력한 서식 HTML을 화면에 넣기 전에 정리한다. 허용한 서식 태그만 남기고 속성은 전부 지운다.
+// template 안에서 파싱하므로 정리하는 동안에는 스크립트 실행·이미지 요청이 일어나지 않는다.
+function sanitizeRichHtml(html) {
   const template = document.createElement("template");
-  template.innerHTML = html || "";
-  const allowed = new Set(["P", "BR", "H1", "H2", "H3", "H4", "STRONG", "B", "EM", "I", "U", "S", "STRIKE", "DEL", "DIV", "SPAN"]);
-  template.content.querySelectorAll("*").forEach((node) => {
-    if (!allowed.has(node.tagName)) {
-      node.replaceWith(...Array.from(node.childNodes));
-      return;
-    }
-    [...node.attributes].forEach((attr) => {
-      if (attr.name.startsWith("on") || ["style", "src", "href"].includes(attr.name)) node.removeAttribute(attr.name);
+  template.innerHTML = String(html || "");
+  const clean = (parent) => {
+    [...parent.childNodes].forEach((node) => {
+      if (node.nodeType === 3) return;
+      if (node.nodeType !== 1) { node.remove(); return; }
+      if (RICH_HTML_DROPPED_TAGS.has(node.tagName.toUpperCase())) { node.remove(); return; }
+      clean(node);
+      if (!RICH_HTML_ALLOWED_TAGS.has(node.tagName.toUpperCase())) {
+        node.replaceWith(...Array.from(node.childNodes));
+        return;
+      }
+      [...node.attributes].forEach((attr) => node.removeAttribute(attr.name));
     });
-  });
+  };
+  clean(template.content);
   return template.innerHTML;
+}
+
+function sanitizeBoardHtml(html) {
+  return sanitizeRichHtml(html);
 }
 
 function boardDateText(value, compact = false) {
