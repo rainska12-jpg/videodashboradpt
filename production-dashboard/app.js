@@ -9983,6 +9983,13 @@ function telegramDigestStatusMarkup() {
   return '<span class="telegram-connection connected"><i></i>텔레그램 봇 연결됨</span>';
 }
 
+function telegramRetryNote(status) {
+  if (!status || status.status !== "failed") return "";
+  return status.willRetry && Number.isInteger(status.nextRetryHour)
+    ? ` · ${String(status.nextRetryHour).padStart(2, "0")}:00에 다시 보냅니다`
+    : status.willRetry === false ? " · 다시 보내기 끝남, 필요하면 직접 보내 주세요" : "";
+}
+
 function telegramDigestLastRunMarkup() {
   const status = telegramDigestRuntimeStatus?.status;
   if (!status) return "아직 전송 기록이 없습니다.";
@@ -9994,8 +10001,8 @@ function telegramDigestLastRunMarkup() {
     hour: "2-digit",
     minute: "2-digit"
   }).format(date);
-  if (status.status === "failed") return `최근 예약 전송 실패 · ${dateLabel}`;
-  return `최근 ${status.type === "scheduled" ? "예약" : "직접"} 전송 · ${dateLabel}`;
+  if (status.status === "failed") return `최근 예약 전송 실패 · ${dateLabel}${telegramRetryNote(status)}`;
+  return `최근 ${status.type === "scheduled" ? (status.retried ? "예약(다시 보냄)" : "예약") : "직접"} 전송 · ${dateLabel}`;
 }
 
 function renderTelegramDigestManager() {
@@ -10184,8 +10191,8 @@ function studioTelegramStatusText() {
   const status = telegramDigestRuntimeStatus?.studioStatus;
   if (!status) return "아직 전송 기록이 없습니다.";
   const time = status.sentAt ? new Date(status.sentAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }) : "시간 미확인";
-  if (status.status === "failed") return `최근 예약 전송 실패 · ${status.error || time}`;
-  return `최근 ${status.type === "scheduled" ? "예약" : "수동"} 전송 · ${time}${status.ruleName ? ` · ${status.ruleName}` : ""}`;
+  if (status.status === "failed") return `최근 예약 전송 실패 · ${status.error || time}${telegramRetryNote(status)}`;
+  return `최근 ${status.type === "scheduled" ? (status.retried ? "예약(다시 보냄)" : "예약") : "수동"} 전송 · ${time}${status.ruleName ? ` · ${status.ruleName}` : ""}`;
 }
 
 function renderStudioTelegramEditorDropdowns(editor, types, weekdays, hours) {

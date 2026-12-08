@@ -1,6 +1,9 @@
 {
   "version": 2,
   "cleanUrls": true,
+  "functions": {
+    "api/telegram-digest-cron.js": { "maxDuration": 60 }
+  },
   "headers": [
     {
       "source": "/(.*)",

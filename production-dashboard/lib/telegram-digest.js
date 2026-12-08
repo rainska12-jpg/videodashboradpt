@@ -2,6 +2,13 @@ const SEOUL_TIME_ZONE = "Asia/Seoul";
 const DASHBOARD_STATE_ROW_ID = "main";
 const TELEGRAM_STATUS_ROW_ID = "telegram-digest-status";
 const TELEGRAM_STUDIO_STATUS_ROW_ID = "telegram-studio-status";
+// 예약 전송 다시 보내기: 한 번 실행 안에서 일시적 오류(네트워크·429·5xx)면 몇 초 뒤 다시 보내고,
+// 그래도 실패하면 다음 매시 실행에서 최대 SCHEDULED_RETRY_HOURS번 더 보냅니다.
+export const SCHEDULED_RETRY_HOURS = 2;
+const SEND_ATTEMPTS = 3;
+const SEND_RETRY_DELAYS_MS = [1000, 3000];
+const TELEGRAM_REQUEST_TIMEOUT_MS = 8000;
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export const TELEGRAM_DIGEST_DEFAULTS = {
   deliveryMode: "manual",
@@ -397,6 +404,74 @@ async function acquireRunLock(id, data = {}) {
   return { acquired: true, id };
 }
 
+// 이 시각이 예약 시각이면 "due", 예약 시각 뒤 SCHEDULED_RETRY_HOURS시간 안이면 "retry"(실패분만 다시 보냄)
+export function scheduledRunKind(scheduledHour, targetHour) {
+  const diff = Number(scheduledHour) - Number(targetHour);
+  if (diff === 0) return "due";
+  if (diff > 0 && diff <= SCHEDULED_RETRY_HOURS) return "retry";
+  return null;
+}
+
+// 실패로 남은 잠금만 다시 가져옵니다. updated_at이 그대로일 때만 바꿔서, 동시에 두 번 실행돼도 한 번만 보냅니다.
+async function claimRetryLock(id, scheduledHour) {
+  const row = await readDashboardRow(id, { privileged: true });
+  const data = row?.data;
+  if (!data || data.status !== "failed" || data.willRetry === false || Number(data.lastAttemptHour) === Number(scheduledHour)) {
+    return { acquired: false, id, previous: data || null };
+  }
+  const config = supabaseConfig({ privileged: true });
+  const attempt = (Number(data.attempt) || 1) + 1;
+  const next = { ...data, status: "sending", startedAt: new Date().toISOString(), attempt, lastAttemptHour: Number(scheduledHour) };
+  const response = await fetch(`${config.url}/rest/v1/dashboard_state?id=eq.${encodeURIComponent(id)}&updated_at=eq.${encodeURIComponent(row.updated_at)}`, {
+    method: "PATCH",
+    headers: { ...restHeaders(config.key), Prefer: "return=representation" },
+    body: JSON.stringify({ data: next, updated_at: new Date().toISOString() })
+  });
+  if (!response.ok) throw new Error(`예약 전송 재시도 잠금을 만들지 못했습니다. (${response.status})`);
+  const rows = await response.json().catch(() => []);
+  return { acquired: Array.isArray(rows) && rows.length === 1, id, attempt, previous: data };
+}
+
+// 관리자가 브리핑을 직접 보냈으면, 오늘 실패해서 다시 보낼 예정이던 예약 브리핑은 다시 보내지 않습니다(중복 방지).
+async function cancelPendingDigestRetry(todayKey) {
+  if (!supabaseConfig({ privileged: true }).secretKey) return;
+  const id = `telegram-digest-run-${todayKey}`;
+  const row = await readDashboardRow(id, { privileged: true });
+  if (row?.data?.status !== "failed" || row.data.willRetry === false) return;
+  await upsertDashboardRow(id, { ...row.data, willRetry: false, nextRetryHour: null, resolvedBy: "manual", resolvedAt: new Date().toISOString() }, { privileged: true });
+}
+
+async function writeStatusRow(id, status) {
+  try {
+    await upsertDashboardRow(id, status, { privileged: true });
+  } catch {
+    await upsertDashboardRow(id, status, { privileged: true }).catch((error) => console.error(error));
+  }
+}
+
+// 잠금을 잡은 뒤 실제로 보내고 결과를 남깁니다. 보내기에 성공한 뒤 상태 저장이 실패해도 "실패"로 남기지 않아 중복 전송을 막습니다.
+async function runScheduledSend({ lock, kind, scheduledHour, targetHour, deliveryTime, statusRowId, details = {}, buildMessage, wait }) {
+  const retry = kind === "retry";
+  const attempt = lock.attempt || 1;
+  const base = { type: "scheduled", date: details.date, deliveryTime, attempt, lastAttemptHour: Number(scheduledHour), ...details };
+  let telegramResult;
+  try {
+    const message = buildMessage();
+    telegramResult = await sendTelegramWithRetry(retry ? `⏰ ${deliveryTime} 예약 전송이 실패해 다시 보냅니다.\n\n${message}` : message, { wait });
+  } catch (error) {
+    const nextHour = Number(scheduledHour) + 1;
+    const willRetry = scheduledRunKind(nextHour, targetHour) === "retry" && nextHour <= 23;
+    const status = { ...base, status: "failed", failedAt: new Date().toISOString(), willRetry, nextRetryHour: willRetry ? nextHour : null, error: publicError(error) };
+    await upsertDashboardRow(lock.id, status, { privileged: true }).catch(() => {});
+    await upsertDashboardRow(statusRowId, status, { privileged: true }).catch(() => {});
+    return { ok: false, status };
+  }
+  const status = { ...base, status: "sent", sentAt: new Date().toISOString(), retried: retry, messageId: telegramResult.message_id || null };
+  await writeStatusRow(lock.id, status);
+  await writeStatusRow(statusRowId, status);
+  return { ok: true, status };
+}
+
 async function verifyAdminAccess(accessToken) {
   const { url, anonKey } = supabaseConfig();
   if (!url || !anonKey || !accessToken) return false;
@@ -431,14 +506,39 @@ async function sendTelegramMessage(text) {
   const token = envValue("TELEGRAM_BOT_TOKEN");
   const chatId = envValue("TELEGRAM_CHAT_ID");
   if (!token || !chatId) throw new Error("텔레그램 봇 토큰 또는 챗 아이디가 설정되지 않았습니다.");
-  const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: chatId, text: formatTelegramMessageHtml(text), parse_mode: "HTML" })
-  });
+  let response;
+  try {
+    response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chatId, text: formatTelegramMessageHtml(text), parse_mode: "HTML" }),
+      signal: AbortSignal.timeout(TELEGRAM_REQUEST_TIMEOUT_MS)
+    });
+  } catch (cause) {
+    const error = new Error("텔레그램 서버에 연결하지 못했습니다.");
+    error.retryable = true;
+    error.cause = cause;
+    throw error;
+  }
   const result = await response.json().catch(() => ({}));
-  if (!response.ok || result.ok === false) throw new Error(result.description || `텔레그램 전송에 실패했습니다. (${response.status})`);
+  if (!response.ok || result.ok === false) {
+    const error = new Error(result.description ? `텔레그램 전송 실패: ${cleanText(result.description, 200)}` : `텔레그램 전송에 실패했습니다. (${response.status})`);
+    error.retryable = response.status === 429 || response.status >= 500;
+    error.retryAfterMs = Math.min(Number(result.parameters?.retry_after) || 0, 5) * 1000;
+    throw error;
+  }
   return result.result || {};
+}
+
+export async function sendTelegramWithRetry(text, { wait = sleep, attempts = SEND_ATTEMPTS } = {}) {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await sendTelegramMessage(text);
+    } catch (error) {
+      if (!error.retryable || attempt >= attempts) throw error;
+      await wait(Math.max(error.retryAfterMs || 0, SEND_RETRY_DELAYS_MS[attempt - 1] ?? 3000));
+    }
+  }
 }
 
 function bearerToken(req) {
@@ -532,13 +632,14 @@ export async function handleTelegramDigestRequest(req, res) {
       messageId: telegramResult.message_id || null
     };
     await upsertDashboardRow(TELEGRAM_STATUS_ROW_ID, status, { accessToken });
+    await cancelPendingDigestRetry(seoulDateParts(new Date()).key).catch((error) => console.error(error));
     return res.status(200).json({ ok: true, message, status });
   } catch (error) {
     return res.status(500).json({ ok: false, error: publicError(error) });
   }
 }
 
-export async function handleScheduledTelegramDigest(req, res, scheduledHour) {
+export async function handleScheduledTelegramDigest(req, res, scheduledHour, { wait } = {}) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "GET") return res.status(405).json({ ok: false, error: "지원하지 않는 요청입니다." });
   const cronSecret = envValue("CRON_SECRET");
@@ -551,74 +652,55 @@ export async function handleScheduledTelegramDigest(req, res, scheduledHour) {
     const { key: todayKey } = seoulDateParts(now);
     const results = [];
     const failures = [];
+    const lockFor = (kind, id, lockData) => (kind === "due" ? acquireRunLock(id, { ...lockData, attempt: 1, lastAttemptHour: Number(scheduledHour) }) : claimRetryLock(id, scheduledHour));
 
     const digestSettings = normalizeTelegramDigestSettings(state.telegramDigest || {});
     const digestHour = Number(String(digestSettings.deliveryTime).slice(0, 2));
-    if (digestSettings.deliveryMode === "daily" && Number(scheduledHour) === digestHour) {
-      const lock = await acquireRunLock(`telegram-digest-run-${todayKey}`, { date: todayKey, kind: "digest" });
+    const digestKind = digestSettings.deliveryMode === "daily" ? scheduledRunKind(scheduledHour, digestHour) : null;
+    if (digestKind) {
+      const lock = await lockFor(digestKind, `telegram-digest-run-${todayKey}`, { date: todayKey, kind: "digest" });
       if (!lock.acquired) {
-        results.push({ kind: "digest", skipped: "already-sent" });
+        if (digestKind === "due") results.push({ kind: "digest", skipped: "already-sent" });
       } else {
-        try {
-          const message = buildTelegramDigest(state, digestSettings, { now, todayKey });
-          const telegramResult = await sendTelegramMessage(message);
-          const status = { type: "scheduled", status: "sent", sentAt: new Date().toISOString(), date: todayKey, deliveryTime: digestSettings.deliveryTime, messageId: telegramResult.message_id || null };
-          await upsertDashboardRow(lock.id, status, { privileged: true });
-          await upsertDashboardRow(TELEGRAM_STATUS_ROW_ID, status, { privileged: true });
-          results.push({ kind: "digest", status });
-        } catch (error) {
-          const status = { type: "scheduled", status: "failed", failedAt: new Date().toISOString(), date: todayKey, error: publicError(error) };
-          await upsertDashboardRow(lock.id, status, { privileged: true }).catch(() => {});
-          await upsertDashboardRow(TELEGRAM_STATUS_ROW_ID, status, { privileged: true }).catch(() => {});
-          failures.push({ kind: "digest", error: status.error });
-        }
+        const outcome = await runScheduledSend({
+          lock, kind: digestKind, scheduledHour, targetHour: digestHour, deliveryTime: digestSettings.deliveryTime,
+          statusRowId: TELEGRAM_STATUS_ROW_ID, details: { date: todayKey }, wait,
+          buildMessage: () => buildTelegramDigest(state, digestSettings, { now, todayKey })
+        });
+        if (outcome.ok) results.push({ kind: "digest", status: outcome.status });
+        else failures.push({ kind: "digest", error: outcome.status.error, willRetry: outcome.status.willRetry });
       }
     }
 
     const studioSettings = normalizeStudioTelegramSettings(state.studioTelegram || {});
     for (const rule of studioSettings.rules) {
       const ruleHour = Number(String(rule.deliveryTime).slice(0, 2));
-      if (!rule.enabled || Number(scheduledHour) !== ruleHour) continue;
+      const ruleKind = rule.enabled ? scheduledRunKind(scheduledHour, ruleHour) : null;
+      if (!ruleKind) continue;
       const events = studioEventsForRule(state, rule, todayKey);
       if (!events.length) {
-        results.push({ kind: "studio", ruleId: rule.id, skipped: "no-events" });
+        if (ruleKind === "due") results.push({ kind: "studio", ruleId: rule.id, skipped: "no-events" });
         continue;
       }
-      const lock = await acquireRunLock(`telegram-studio-run-${rule.id}-${todayKey}`, { date: todayKey, kind: "studio", ruleId: rule.id });
+      const lock = await lockFor(ruleKind, `telegram-studio-run-${rule.id}-${todayKey}`, { date: todayKey, kind: "studio", ruleId: rule.id });
       if (!lock.acquired) {
-        results.push({ kind: "studio", ruleId: rule.id, skipped: "already-sent" });
+        if (ruleKind === "due") results.push({ kind: "studio", ruleId: rule.id, skipped: "already-sent" });
         continue;
       }
-      try {
-        const message = buildStudioTelegramMessage(state, events, {
+      const outcome = await runScheduledSend({
+        lock, kind: ruleKind, scheduledHour, targetHour: ruleHour, deliveryTime: rule.deliveryTime,
+        statusRowId: TELEGRAM_STUDIO_STATUS_ROW_ID, details: { date: todayKey, ruleId: rule.id, ruleName: rule.name, eventCount: events.length }, wait,
+        buildMessage: () => buildStudioTelegramMessage(state, events, {
           mode: rule.mode,
           referenceDate: todayKey,
           includeCallTime: rule.includeCallTime,
           callTimeOffsetMinutes: rule.callTimeOffsetMinutes,
           fixedNotice: studioSettings.fixedNotice,
           notice: rule.notice
-        });
-        const telegramResult = await sendTelegramMessage(message);
-        const status = {
-          type: "scheduled",
-          status: "sent",
-          sentAt: new Date().toISOString(),
-          date: todayKey,
-          ruleId: rule.id,
-          ruleName: rule.name,
-          eventCount: events.length,
-          deliveryTime: rule.deliveryTime,
-          messageId: telegramResult.message_id || null
-        };
-        await upsertDashboardRow(lock.id, status, { privileged: true });
-        await upsertDashboardRow(TELEGRAM_STUDIO_STATUS_ROW_ID, status, { privileged: true });
-        results.push({ kind: "studio", ruleId: rule.id, status });
-      } catch (error) {
-        const status = { type: "scheduled", status: "failed", failedAt: new Date().toISOString(), date: todayKey, ruleId: rule.id, ruleName: rule.name, error: publicError(error) };
-        await upsertDashboardRow(lock.id, status, { privileged: true }).catch(() => {});
-        await upsertDashboardRow(TELEGRAM_STUDIO_STATUS_ROW_ID, status, { privileged: true }).catch(() => {});
-        failures.push({ kind: "studio", ruleId: rule.id, error: status.error });
-      }
+        })
+      });
+      if (outcome.ok) results.push({ kind: "studio", ruleId: rule.id, status: outcome.status });
+      else failures.push({ kind: "studio", ruleId: rule.id, error: outcome.status.error, willRetry: outcome.status.willRetry });
     }
 
     if (failures.length) return res.status(500).json({ ok: false, results, failures });
