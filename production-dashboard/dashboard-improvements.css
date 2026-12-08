@@ -26,3 +26,79 @@
 @media (max-width: 760px) {
   #projectDetail .memo-toolbar button, #workDetail .memo-toolbar button { min-height: 44px; padding-inline: 8px; }
 }
+
+/* 모바일 영상·업무·할 일 목록 검색 (2026-12-08). 색은 모바일 공통 변수(--mobile-video-*)를 써서 밝은·어두운 테마를 따라간다. */
+@media (max-width: 768px) {
+  .mobile-list-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    margin-top: 8px;
+    border: 1px solid var(--mobile-video-line, #e7e7e7);
+    border-radius: 6px;
+    background: var(--mobile-video-elevated, #fff);
+    box-shadow: var(--mobile-video-shadow, none);
+  }
+  .mobile-list-search:focus-within {
+    border-color: var(--mobile-video-accent-deep, #00b545);
+  }
+  .mobile-list-search svg {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin-left: 12px;
+    fill: none;
+    stroke: var(--mobile-video-mute, #8f8f8f);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .mobile-list-search input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 40px;
+    margin: 0;
+    padding: 0 8px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    color: var(--mobile-video-ink, #171717);
+    font-family: inherit;
+    /* 16px 미만이면 iPhone이 입력할 때 화면을 확대한다. */
+    font-size: 16px;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .mobile-list-search input::placeholder {
+    color: var(--mobile-video-faint, #a1a1a1);
+    font-size: 13px;
+  }
+  .mobile-list-search input::-webkit-search-cancel-button {
+    display: none;
+  }
+  .mobile-list-search button {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--mobile-video-mute, #8f8f8f);
+    font-size: 20px;
+    line-height: 1;
+  }
+  .mobile-list-search button[hidden],
+  .mobile-task-search-head[hidden] {
+    display: none;
+  }
+  .mobile-task-search-head {
+    justify-content: flex-end;
+  }
+  .mobile-list-search-empty small {
+    color: var(--mobile-video-mute, #8f8f8f);
+  }
+}

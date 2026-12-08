@@ -3706,12 +3706,35 @@ function renderUpcoming() {
     : `<div class="empty">예정된 프로젝트 일정이 없습니다.</div>`;
 }
 
+// 영상·업무·할 일 검색 조건. PC와 모바일 목록이 같은 기준으로 찾도록 한곳에 둔다.
+function normalizedSearchQuery(query) {
+  return String(query || "").trim().toLowerCase();
+}
+
+function projectMatchesSearch(project, query) {
+  const value = normalizedSearchQuery(query);
+  return !value || `${project.title} ${ownersLabel(project)} ${project.type} ${project.client} ${project.status}`.toLowerCase().includes(value);
+}
+
+function workMatchesSearch(work, query) {
+  const value = normalizedSearchQuery(query);
+  return !value || `${work.title} ${workOwnersLabel(work)} ${work.type} ${work.client} ${work.status}`.toLowerCase().includes(value);
+}
+
+function taskItemMatchesSearch(item, query) {
+  const value = normalizedSearchQuery(query);
+  if (!value) return true;
+  return [item.task.text, item.task.detail, item.task.type, item.sourceTitle, item.sourceLabel, taskOwnersLabel(item.task)]
+    .join(" ")
+    .toLowerCase()
+    .includes(value);
+}
+
 function renderProjectList() {
-  const query = projectSearchQuery.trim().toLowerCase();
   const filteredProjects = state.projects
     .filter((project) => {
       if (projectHideDone && project.broadcastCompleted) return false;
-      const matchesQuery = !query || `${project.title} ${ownersLabel(project)} ${project.type} ${project.client} ${project.status}`.toLowerCase().includes(query);
+      const matchesQuery = projectMatchesSearch(project, projectSearchQuery);
       const matchesType = !projectFilters.type || project.type === projectFilters.type;
       const matchesClient = !projectFilters.client || project.client === projectFilters.client;
       const matchesStatus = !projectFilters.status || project.status === projectFilters.status;
@@ -3915,10 +3938,9 @@ function renderProjectList() {
 }
 
 function renderWorkList() {
-  const query = workSearchQuery.trim().toLowerCase();
   const works = [...state.works]
     .filter((work) => !(workHideDone && work.status === "완료"))
-    .filter((work) => !query || `${work.title} ${workOwnersLabel(work)} ${work.type} ${work.client} ${work.status}`.toLowerCase().includes(query))
+    .filter((work) => workMatchesSearch(work, workSearchQuery))
     .sort((a, b) => {
       const direction = workSort.direction === "asc" ? 1 : -1;
       const getValue = (work) => {
@@ -6053,7 +6075,6 @@ function taskDdayInfo(item) {
 }
 
 function filteredTaskOverviewItems() {
-  const query = taskOverviewSearch.trim().toLowerCase();
   return taskOverviewItems()
     .filter((item) => {
       if (taskOverviewHideDone && item.task.done) return false;
@@ -6066,11 +6087,7 @@ function filteredTaskOverviewItems() {
       if (taskOverviewOwner && !taskOwners(item.task).includes(taskOverviewOwner)) return false;
       if (taskOverviewType && item.task.type !== taskOverviewType) return false;
       if (taskOverviewProject && taskOverviewProjectKey(item) !== taskOverviewProject) return false;
-      if (!query) return true;
-      return [item.task.text, item.task.detail, item.task.type, item.sourceTitle, item.sourceLabel, taskOwnersLabel(item.task)]
-        .join(" ")
-        .toLowerCase()
-        .includes(query);
+      return taskItemMatchesSearch(item, taskOverviewSearch);
     })
     .sort((a, b) => compareTaskOverviewItems(a, b, taskOverviewSort));
 }
@@ -11583,6 +11600,7 @@ function exportCsv() {
 
 let mobileActiveSection = viewPref("mobileStartSection", "overview");
 let mobileTaskFilter = viewPref("mobileTaskFilter", "all");
+let mobileTaskSearch = viewPref("mobileTaskSearch", "");
 let mobileTaskSort = viewPref("mobileTaskSort", taskOverviewSort);
 let mobileTaskHideDone = viewPref("mobileTaskHideDone", true);
 let mobileTaskOwner = viewPref("mobileTaskOwner", "");
@@ -12036,8 +12054,77 @@ function projectSortValue(project, key) {
   return project[key] || "";
 }
 
+// ── 모바일 목록 검색: 영상·업무는 PC와 같은 검색어를 쓰고, 할 일은 모바일 필터처럼 따로 둔다 ──
+// 입력할 때마다 화면 전체를 다시 그리면 휴대폰 키보드가 닫히므로 건수·목록 부분만 바꾼다.
+const MOBILE_LIST_SEARCH = {
+  projects: { placeholder: "영상 제목, 담당자, 분류, 발주부서 검색", parts: [".mobile-project-head", ".mobile-project-list"] },
+  works: { placeholder: "업무명, 담당자, 분류, 발주부서 검색", parts: [".mobile-work-head", ".mobile-work-list"] },
+  tasks: { placeholder: "할 일, 영상·업무명, 담당자 검색", parts: [".mobile-task-search-head", ".mobile-task-list"] }
+};
+
+function mobileListSearchValue(kind) {
+  if (kind === "projects") return projectSearchQuery;
+  if (kind === "works") return workSearchQuery;
+  if (kind === "tasks") return mobileTaskSearch;
+  return "";
+}
+
+function mobileListSearchMarkup(kind) {
+  const value = mobileListSearchValue(kind);
+  const { placeholder } = MOBILE_LIST_SEARCH[kind];
+  return `
+    <div class="mobile-list-search" role="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+      <input data-mobile-list-search="${kind}" type="search" value="${esc(value)}" placeholder="${esc(placeholder)}" aria-label="${esc(placeholder)}" autocomplete="off" enterkeyhint="search" />
+      <button data-mobile-list-search-clear="${kind}" type="button" aria-label="검색어 지우기" ${value ? "" : "hidden"}>×</button>
+    </div>
+  `;
+}
+
+function mobileListCountLabel(kind, count) {
+  const value = mobileListSearchValue(kind).trim();
+  return value ? `‘${value}’ 검색 결과 ${count}건` : `총 ${count}건`;
+}
+
+function mobileListSearchEmpty(kind) {
+  const value = mobileListSearchValue(kind).trim();
+  const label = { projects: "영상이", works: "업무가", tasks: "할 일이" }[kind];
+  return `<div class="empty mobile-list-search-empty">‘${esc(value)}’에 맞는 ${label} 없습니다.<br /><small>검색어를 지우거나 완료 항목 표시를 켜 보세요.</small></div>`;
+}
+
+function setMobileListSearch(kind, value) {
+  if (kind === "projects") {
+    projectSearchQuery = value;
+    saveViewPrefs({ projectSearchQuery });
+  } else if (kind === "works") {
+    workSearchQuery = value;
+    saveViewPrefs({ workSearchQuery });
+  } else if (kind === "tasks") {
+    mobileTaskSearch = value;
+    saveViewPrefs({ mobileTaskSearch });
+  } else {
+    return;
+  }
+  refreshMobileListResults(kind);
+}
+
+function refreshMobileListResults(kind) {
+  const app = $("#mobileApp");
+  const renderer = { projects: renderMobileProjectCards, works: renderMobileWorkCards, tasks: renderMobileTasks }[kind];
+  if (!app || !renderer || app.dataset.mobileSection !== kind) return;
+  const template = document.createElement("template");
+  template.innerHTML = renderer();
+  MOBILE_LIST_SEARCH[kind].parts.forEach((selector) => {
+    const current = app.querySelector(selector);
+    const next = template.content.querySelector(selector);
+    if (current && next) current.replaceWith(next);
+  });
+  const clear = app.querySelector(`[data-mobile-list-search-clear="${kind}"]`);
+  if (clear) clear.hidden = !mobileListSearchValue(kind);
+}
+
 function sortedMobileProjects() {
-  return state.projects.filter((project) => !(projectHideDone && project.broadcastCompleted)).sort((a, b) => {
+  return state.projects.filter((project) => !(projectHideDone && project.broadcastCompleted) && projectMatchesSearch(project, projectSearchQuery)).sort((a, b) => {
     const direction = projectSort.direction === "desc" ? -1 : 1;
     const aValue = projectSortValue(a, projectSort.key);
     const bValue = projectSortValue(b, projectSort.key);
@@ -12118,9 +12205,10 @@ function renderMobileProjectCards() {
         <b></b>
       </label>
     </div>
-    <div class="mobile-section-head mobile-project-head"><span>총 ${projects.length}건</span></div>
+    ${mobileListSearchMarkup("projects")}
+    <div class="mobile-section-head mobile-project-head"><span>${esc(mobileListCountLabel("projects", projects.length))}</span></div>
     <div class="mobile-card-list mobile-project-list">
-      ${projects.length ? projects.map((project) => {
+      ${!projects.length && projectSearchQuery.trim() ? mobileListSearchEmpty("projects") : projects.length ? projects.map((project) => {
         const due = mobileProjectDueInfo(project);
         const statusClassName = mobileProjectStatusClass(project.status);
         return `
@@ -12165,7 +12253,7 @@ function mobileWorkSortValue(work, key) {
 
 function sortedMobileWorks() {
   return state.works
-    .filter((work) => !(workHideDone && work.status === "완료"))
+    .filter((work) => !(workHideDone && work.status === "완료") && workMatchesSearch(work, workSearchQuery))
     .sort((a, b) => {
       const direction = workSort.direction === "desc" ? -1 : 1;
       const aValue = mobileWorkSortValue(a, workSort.key);
@@ -12238,9 +12326,10 @@ function renderMobileWorkCards() {
         <b></b>
       </label>
     </div>
-    <div class="mobile-section-head mobile-work-head"><span>총 ${works.length}건</span></div>
+    ${mobileListSearchMarkup("works")}
+    <div class="mobile-section-head mobile-work-head"><span>${esc(mobileListCountLabel("works", works.length))}</span></div>
     <div class="mobile-card-list mobile-work-list">
-      ${works.length ? works.map((work) => {
+      ${!works.length && workSearchQuery.trim() ? mobileListSearchEmpty("works") : works.length ? works.map((work) => {
         const due = mobileWorkDueInfo(work);
         const statusClassName = mobileWorkStatusClass(work.status);
         return `
@@ -12280,6 +12369,7 @@ function mobileFilteredTasks() {
   const matchingItems = allItems.filter((item) => {
     const due = item.task.dueDate || "";
     if (mobileTaskOwner && !taskOwners(item.task).includes(mobileTaskOwner)) return false;
+    if (!taskItemMatchesSearch(item, mobileTaskSearch)) return false;
     if (mobileTaskFilter === "today") return !item.task.done && due === today;
     if (mobileTaskFilter === "overdue") return !item.task.done && due && due < today;
     if (mobileTaskFilter === "week") return !item.task.done && due && due >= today && due <= week;
@@ -12564,8 +12654,10 @@ function renderMobileTasks() {
           <b></b>
         </label>
       </div>
+      ${mobileListSearchMarkup("tasks")}
+      <div class="mobile-section-head mobile-task-search-head"${mobileTaskSearch.trim() ? "" : " hidden"}><span>${esc(mobileListCountLabel("tasks", visibleItems.length))}</span></div>
       <div class="mobile-card-list mobile-task-list">
-        ${visibleItems.length ? visibleItems.map(renderMobileTaskCard).join("") : `<div class="mobile-task-empty"><div>✓</div><strong>${esc(emptyMessage)}</strong><span>새 할 일을 추가하거나 다른 필터를 확인해보세요.</span></div>`}
+        ${!visibleItems.length && mobileTaskSearch.trim() ? mobileListSearchEmpty("tasks") : visibleItems.length ? visibleItems.map(renderMobileTaskCard).join("") : `<div class="mobile-task-empty"><div>✓</div><strong>${esc(emptyMessage)}</strong><span>새 할 일을 추가하거나 다른 필터를 확인해보세요.</span></div>`}
       </div>
       ${renderMobileSortSheet()}
       ${renderMobileOwnerFilterSheet()}
@@ -13838,6 +13930,24 @@ function bindMobileCoreActions(app) {
     if (scope === "draft") invalidateMonthlyReportResult();
     renderMobileDashboard();
   }));
+  bind("[data-mobile-list-search-clear]", (button) => {
+    const kind = button.dataset.mobileListSearchClear;
+    setMobileListSearch(kind, "");
+    const input = app.querySelector(`[data-mobile-list-search="${kind}"]`);
+    if (input) {
+      input.value = "";
+      input.focus();
+    }
+  });
+  app.querySelectorAll("[data-mobile-list-search]").forEach((input) => {
+    input.addEventListener("keydown", (event) => {
+      // 검색 키를 누르면 키보드를 닫아 결과를 넓게 보여준다.
+      if (event.key === "Enter" && !event.isComposing) {
+        event.preventDefault();
+        input.blur();
+      }
+    });
+  });
   bind("[data-mobile-notifications-close]", () => openMobileSection(mobilePreviousSection === "notifications" ? "tasks" : mobilePreviousSection));
   app.querySelectorAll("[data-mobile-open-task-id]").forEach((card) => {
     card.addEventListener("click", (event) => {
@@ -15813,6 +15923,10 @@ function closeMobileCalendarFilter() {
 }
 
 $("#mobileApp")?.addEventListener("input", (event) => {
+  if (event.target.matches("[data-mobile-list-search]")) {
+    setMobileListSearch(event.target.dataset.mobileListSearch, event.target.value);
+    return;
+  }
   if (event.target.matches("[data-mobile-profile-form] input[name='phone']")) {
     mobileProfileDirty = true;
     return;
