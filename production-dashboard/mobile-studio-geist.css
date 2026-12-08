@@ -26,7 +26,7 @@
 
   body:has(#mobileApp[data-mobile-section="studio"]) .mobile-icon-btn {
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
     box-shadow: var(--mobile-video-shadow);
@@ -78,12 +78,12 @@
     min-width: 38px;
     min-height: 38px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
     padding: 0 8px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
     box-shadow: var(--mobile-video-shadow);
   }
@@ -95,7 +95,7 @@
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
@@ -129,7 +129,7 @@
     gap: 4px;
     margin: 10px 0 12px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--mobile-video-elevated);
     padding: 4px;
     box-shadow: var(--mobile-video-shadow);
@@ -142,7 +142,7 @@
     border-radius: 7px;
     background: transparent;
     color: var(--mobile-video-body);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -172,7 +172,7 @@
     place-items: center;
     min-height: 60px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-mute);
     scroll-snap-align: center;
@@ -180,7 +180,7 @@
   }
 
   .mobile-studio-date-strip button span {
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 500;
   }
 
@@ -197,11 +197,11 @@
   .mobile-studio-date-strip button.selected {
     border-color: var(--mobile-video-accent);
     background: var(--mobile-video-accent);
-    color: #06140a;
+    color: var(--color-on-green);
   }
 
   .mobile-studio-date-strip button.selected b {
-    color: #06140a;
+    color: var(--color-on-green);
   }
 
   .mobile-studio-day > header,
@@ -220,7 +220,7 @@
   .mobile-studio-day h3 {
     margin: 0;
     color: var(--mobile-video-ink);
-    font-size: 16px;
+    font-size: var(--text-xl);
     font-weight: 600;
     letter-spacing: -0.35px;
   }
@@ -228,7 +228,7 @@
   .mobile-studio-day > header span {
     color: var(--mobile-video-mute);
     font-family: "Geist Mono", monospace;
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 500;
   }
 
@@ -242,7 +242,7 @@
     gap: 8px;
     margin-bottom: 7px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
     padding: 11px 10px;
@@ -262,7 +262,7 @@
     padding-top: 2px;
     color: var(--mobile-video-body);
     font-family: "Geist Mono", monospace;
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 500;
     white-space: nowrap;
   }
@@ -279,7 +279,7 @@
     color: var(--mobile-video-ink);
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
-    font-size: 13px;
+    font-size: var(--text-md);
     font-weight: 600;
     line-height: 18px;
   }
@@ -290,7 +290,7 @@
     color: var(--mobile-video-mute);
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-style: normal;
   }
 
@@ -324,7 +324,7 @@
     gap: 8px;
     min-height: 220px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-mute);
     padding: 24px;
@@ -345,13 +345,13 @@
 
   .mobile-studio-empty strong {
     color: var(--mobile-video-ink);
-    font-size: 14px;
+    font-size: var(--text-lg);
     font-weight: 600;
   }
 
   .mobile-studio-empty small {
     color: var(--mobile-video-mute);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     line-height: 16px;
   }
 
@@ -360,11 +360,11 @@
   .mobile-studio-detail-staff > header button {
     min-height: 40px;
     border: 1px solid var(--mobile-video-accent);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-accent-soft);
     color: var(--mobile-video-accent-deep);
     padding: 0 13px;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
   }
 
@@ -376,7 +376,7 @@
   .mobile-studio-week-list > section {
     overflow: hidden;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--mobile-video-elevated);
     box-shadow: var(--mobile-video-shadow);
   }
@@ -398,14 +398,14 @@
     color: var(--mobile-video-ink);
     padding: 0 12px;
     text-align: left;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
   }
 
   .mobile-studio-week-date b,
   .mobile-studio-week-date em {
     color: var(--mobile-video-mute);
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-style: normal;
   }
 
@@ -417,7 +417,7 @@
     margin: 0;
     color: var(--mobile-video-mute);
     padding: 12px 4px;
-    font-size: 10px;
+    font-size: var(--text-2xs);
   }
 
   .mobile-studio-month {
@@ -425,7 +425,7 @@
     min-width: 0;
     padding: 9px 9px 10px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--mobile-video-elevated);
     box-shadow: var(--mobile-video-shadow);
   }
@@ -446,7 +446,7 @@
     display: grid;
     place-items: center;
     color: var(--mobile-video-mute);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
   }
 
@@ -466,7 +466,7 @@
     color: var(--mobile-video-body);
     padding: 2px 0 1px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -475,7 +475,7 @@
     place-items: center;
     width: 28px;
     height: 28px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
   }
 
   .mobile-studio-month-grid button.muted {
@@ -489,7 +489,7 @@
 
   .mobile-studio-month-grid button.selected b {
     background: var(--mobile-video-accent);
-    color: #06140a;
+    color: var(--color-on-green);
     box-shadow: none;
   }
 
@@ -537,14 +537,14 @@
     color: transparent;
     padding: 0;
     font-size: 0;
-    box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--mobile-video-accent) 80%, #000000);
+    box-shadow: 0 12px 28px -14px color-mix(in srgb, var(--mobile-video-accent) 80%, var(--color-black));
   }
 
   .mobile-studio-fab::before {
     content: "+";
     display: grid;
     place-items: center;
-    color: #06140a;
+    color: var(--color-on-green);
     font-size: 34px;
     font-weight: 400;
     line-height: 1;
@@ -600,7 +600,7 @@
   .mobile-studio-filter header h2 {
     margin: 0;
     color: var(--mobile-video-ink);
-    font-size: 20px;
+    font-size: var(--text-3xl);
     font-weight: 600;
   }
 
@@ -608,10 +608,10 @@
     width: 40px;
     height: 40px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    font-size: 18px;
+    font-size: var(--text-2xl);
   }
 
   .mobile-studio-filter-scroll {
@@ -630,7 +630,7 @@
 
   .mobile-studio-filter legend {
     color: var(--mobile-video-ink);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
@@ -639,7 +639,7 @@
     min-height: 44px;
     margin: 9px 0;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
     padding: 0 11px;
@@ -655,11 +655,11 @@
   .mobile-studio-filter-chips button {
     min-height: 38px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
     padding: 0 11px;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
   }
 
@@ -675,7 +675,7 @@
     gap: 8px;
     min-height: 44px;
     color: var(--mobile-video-body);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
   }
 
@@ -715,10 +715,10 @@
   .mobile-studio-fullscreen > footer button {
     min-height: 46px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
@@ -726,7 +726,7 @@
   .mobile-studio-fullscreen > footer button.primary {
     border-color: var(--mobile-video-accent);
     background: var(--mobile-video-accent);
-    color: #06140a;
+    color: var(--color-on-green);
   }
 
   .mobile-studio-fullscreen {
@@ -755,10 +755,10 @@
     min-width: 42px;
     min-height: 42px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
@@ -768,7 +768,7 @@
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 16px;
+    font-size: var(--text-xl);
     font-weight: 600;
     letter-spacing: -0.35px;
   }
@@ -777,7 +777,7 @@
     color: var(--mobile-video-accent-deep);
     text-align: center;
     font-family: "Geist Mono", monospace;
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 500;
   }
 
@@ -825,7 +825,7 @@
   .mobile-studio-form-step > p {
     margin: -4px 0 12px;
     color: var(--mobile-video-mute);
-    font-size: 10px;
+    font-size: var(--text-2xs);
   }
 
   .mobile-studio-form-section {
@@ -833,7 +833,7 @@
     gap: 10px;
     margin-bottom: 10px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--mobile-video-elevated);
     padding: 12px;
     box-shadow: var(--mobile-video-shadow);
@@ -842,7 +842,7 @@
   .mobile-studio-form-section h3 {
     margin: 0;
     color: var(--mobile-video-ink);
-    font-size: 14px;
+    font-size: var(--text-lg);
     font-weight: 600;
   }
 
@@ -851,7 +851,7 @@
     display: grid;
     gap: 5px;
     color: var(--mobile-video-body);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
   }
 
@@ -873,13 +873,13 @@
     justify-content: space-between;
     gap: 8px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
     padding: 0 11px;
     text-align: left;
     font-family: inherit;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
     box-shadow: none;
   }
@@ -915,7 +915,7 @@
 
   .mobile-studio-error {
     color: var(--mobile-video-danger);
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 500;
   }
 
@@ -930,7 +930,7 @@
     min-width: max-content;
     min-height: 44px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-soft);
     padding: 0 10px;
   }
@@ -973,10 +973,10 @@
     min-width: 0;
     min-height: 38px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    font-size: 10px;
+    font-size: var(--text-2xs);
   }
 
   .mobile-studio-repeat-days button.selected {
@@ -994,7 +994,7 @@
     display: grid;
     gap: 9px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--mobile-video-elevated);
     padding: 11px;
     box-shadow: var(--mobile-video-shadow);
@@ -1013,7 +1013,7 @@
 
   .mobile-studio-staff-cards article > header strong {
     color: var(--mobile-video-ink);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
@@ -1026,7 +1026,7 @@
     width: 34px;
     height: 34px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
   }
@@ -1057,7 +1057,7 @@
     grid-template-columns: 3px minmax(0, 1fr);
     gap: 5px 10px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--mobile-video-elevated);
     padding: 13px;
     box-shadow: var(--mobile-video-shadow);
@@ -1076,13 +1076,13 @@
 
   .mobile-studio-summary h2 {
     color: var(--mobile-video-ink);
-    font-size: 18px;
+    font-size: var(--text-2xl);
     font-weight: 600;
   }
 
   .mobile-studio-summary p {
     color: var(--mobile-video-mute);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     line-height: 16px;
   }
 
@@ -1091,7 +1091,7 @@
     margin-top: 5px;
     color: var(--mobile-video-body);
     padding-top: 9px;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     line-height: 16px;
   }
 
@@ -1110,14 +1110,14 @@
 
   .mobile-studio-detail-staff h2 {
     color: var(--mobile-video-ink);
-    font-size: 18px;
+    font-size: var(--text-2xl);
     font-weight: 600;
   }
 
   .mobile-studio-detail-staff p {
     margin-top: 3px;
     color: var(--mobile-video-mute);
-    font-size: 9px;
+    font-size: var(--text-3xs);
   }
 
   .mobile-studio-save-staff {
@@ -1125,10 +1125,10 @@
     min-height: 46px;
     margin-top: 9px;
     border: 1px solid var(--mobile-video-accent);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-accent);
-    color: #06140a;
-    font-size: 12px;
+    color: var(--color-on-green);
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
@@ -1143,7 +1143,7 @@
     gap: 10px;
     margin-top: 14px;
     border: 1px solid color-mix(in srgb, var(--mobile-video-accent) 45%, var(--mobile-video-line));
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--mobile-video-accent-soft);
     padding: 13px;
   }
@@ -1163,14 +1163,14 @@
   .mobile-studio-telegram-panel small {
     margin-top: 3px;
     color: var(--mobile-video-mute);
-    font-size: 9px;
+    font-size: var(--text-3xs);
   }
 
   .mobile-studio-telegram-panel > label:not(.mobile-studio-check) {
     display: grid;
     gap: 5px;
     color: var(--mobile-video-body);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
   }
 
@@ -1187,7 +1187,7 @@
     align-items: center;
     gap: 8px;
     color: var(--mobile-video-body);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
   }
 
@@ -1195,12 +1195,12 @@
     width: 104px;
     height: 38px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
     padding: 0 30px 0 10px;
     font: inherit;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
     box-shadow: none;
     outline: none;
@@ -1215,12 +1215,12 @@
     width: 100%;
     min-height: 82px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
     padding: 10px;
     font: inherit;
-    font-size: 12px;
+    font-size: var(--text-sm);
     line-height: 18px;
     resize: vertical;
   }
@@ -1229,21 +1229,21 @@
     display: grid;
     gap: 4px;
     border: 1px solid color-mix(in srgb, var(--mobile-video-accent) 28%, var(--mobile-video-line));
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: var(--mobile-video-elevated);
     padding: 10px;
   }
 
   .mobile-studio-telegram-panel .studio-auto-fixed-notice > span {
     color: var(--mobile-video-ink);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
   }
 
   .mobile-studio-telegram-panel .studio-auto-fixed-notice > p {
     margin: 0;
     color: var(--mobile-video-body);
-    font-size: 11px;
+    font-size: var(--text-xs);
     line-height: 1.5;
     white-space: pre-wrap;
   }
@@ -1251,17 +1251,17 @@
   .mobile-studio-telegram-panel .studio-auto-fixed-notice > small {
     margin: 0;
     color: var(--mobile-video-mute);
-    font-size: 9px;
+    font-size: var(--text-3xs);
   }
 
   .mobile-studio-telegram-send {
     width: 100%;
     min-height: 46px;
     border: 1px solid var(--mobile-video-accent);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-accent);
-    color: #06140a;
-    font-size: 12px;
+    color: var(--color-on-green);
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
@@ -1270,10 +1270,10 @@
     min-height: 46px;
     margin-top: 16px;
     border: 1px solid color-mix(in srgb, var(--mobile-video-danger) 38%, var(--mobile-video-line));
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-danger-soft);
     color: var(--mobile-video-danger);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
@@ -1297,7 +1297,7 @@
     display: grid;
     gap: 8px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
     padding: 16px;
@@ -1311,31 +1311,31 @@
 
   .mobile-studio-confirm h3 {
     color: var(--mobile-video-ink);
-    font-size: 18px;
+    font-size: var(--text-2xl);
     font-weight: 600;
   }
 
   .mobile-studio-confirm p {
     margin-bottom: 5px;
     color: var(--mobile-video-mute);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     line-height: 16px;
   }
 
   .mobile-studio-confirm button {
     min-height: 44px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
   .mobile-studio-confirm button.danger {
     border-color: var(--mobile-video-danger);
     background: var(--mobile-video-danger);
-    color: #ffffff;
+    color: var(--color-white);
   }
 
   body:has(#mobileApp[data-mobile-section="studio"]) :is(#dropdownLayer, #datePickerLayer, #timePickerLayer) {
@@ -1346,7 +1346,7 @@
     max-height: min(44vh, 340px);
     overflow-y: auto;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--mobile-video-elevated);
     padding: 5px;
     box-shadow: 0 16px 36px -18px rgba(0, 0, 0, 0.45);
@@ -1359,12 +1359,12 @@
     align-items: center;
     justify-content: space-between;
     border: 0;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: transparent;
     color: var(--mobile-video-body);
     padding: 0 10px;
     text-align: left;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
   }
 
@@ -1385,7 +1385,7 @@
     width: min(100%, 420px);
     margin: 0 auto;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
     padding: 14px;
@@ -1395,7 +1395,7 @@
   body:has(#mobileApp[data-mobile-section="studio"]) .date-picker-top strong,
   body:has(#mobileApp[data-mobile-section="studio"]) .time-picker-heading strong {
     color: var(--mobile-video-ink);
-    font-size: 16px;
+    font-size: var(--text-xl);
     font-weight: 600;
   }
 
@@ -1403,22 +1403,22 @@
     min-width: 42px;
     min-height: 42px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-body);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
   }
 
   body:has(#mobileApp[data-mobile-section="studio"]) .date-picker-weekdays {
     color: var(--mobile-video-mute);
-    font-size: 9px;
+    font-size: var(--text-3xs);
   }
 
   body:has(#mobileApp[data-mobile-section="studio"]) .date-picker-days button,
   body:has(#mobileApp[data-mobile-section="studio"]) .time-picker-column button {
     border: 0;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: transparent;
     color: var(--mobile-video-body);
   }
@@ -1426,7 +1426,7 @@
   body:has(#mobileApp[data-mobile-section="studio"]) :is(.date-picker-days button.selected, .time-picker-column button.selected, .date-picker-bottom [data-date-today], .time-picker-actions [data-time-apply]) {
     border-color: var(--mobile-video-accent);
     background: var(--mobile-video-accent);
-    color: #06140a;
+    color: var(--color-on-green);
   }
 
   body:has(#mobileApp[data-mobile-section="studio"]) .date-picker-days button.today:not(.selected) {
@@ -1445,7 +1445,7 @@
 
   body:has(#mobileApp[data-mobile-section="studio"]) .toast {
     border: 1px solid var(--mobile-video-line);
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
   }
@@ -1492,7 +1492,7 @@
   }
 
   body[data-theme="dark"] .mobile-studio-event-copy strong {
-    color: #f2f5f3;
+    color: var(--color-dark-text);
   }
 
   body[data-theme="dark"] .mobile-studio-event-copy :is(small, em) {

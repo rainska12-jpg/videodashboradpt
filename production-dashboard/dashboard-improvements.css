@@ -1,27 +1,27 @@
 .overview-scope { width: fit-content; margin: 16px 0; }
 .memo-toolbar { flex-wrap: wrap; gap: 6px; }
-.memo-toolbar button { min-width: 44px; width: auto; min-height: 36px; padding: 6px 10px; font-size: 12px; }
-.autosave-hint { color: var(--muted, #707a76); font-size: 12px; margin: 8px 0; }
-.save-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; color: var(--muted, #707a76); font-size: 12px; line-height: 1.5; }
+.memo-toolbar button { min-width: 44px; width: auto; min-height: 36px; padding: 6px 10px; font-size: var(--text-sm); }
+.autosave-hint { color: var(--muted, #707a76); font-size: var(--text-sm); margin: 8px 0; }
+.save-status { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; color: var(--muted, #707a76); font-size: var(--text-sm); line-height: 1.5; }
 .save-status[hidden], #saveLoadBlock[hidden] { display: none; }
 .save-status[data-status="error"], .save-status[data-status="conflict"], .save-status[data-status="storage-quota"], .save-status[data-status="storage-blocked"], .save-status[data-status="storage-error"] { color: #963c14; }
-.save-status button, .save-conflict-dialog button { background: #edf2ef; border: 1px solid #cbd8d0; border-radius: 8px; padding: 8px 12px; cursor: pointer; color: #234834; }
+.save-status button, .save-conflict-dialog button { background: #edf2ef; border: 1px solid #cbd8d0; border-radius: var(--radius-sm); padding: 8px 12px; cursor: pointer; color: #234834; }
 #saveLoadBlock { position: fixed; inset: 0; z-index: 19999; display: grid; place-items: center; background: #f6f9f7f2; color: #345044; }
-.save-conflict-dialog { width: min(600px, calc(100vw - 32px)); max-height: 80dvh; overflow: auto; padding: 24px; border: 1px solid #cbd8d0; border-radius: 16px; background: #fff; color: #20362c; }
+.save-conflict-dialog { width: min(600px, calc(100vw - 32px)); max-height: 80dvh; overflow: auto; padding: 24px; border: 1px solid #cbd8d0; border-radius: var(--radius-xl); background: var(--color-white); color: #20362c; }
 .save-conflict-dialog::backdrop { background: #0006; }
 .save-conflict-dialog h2 { font-size: 19px; }
-.save-conflict-dialog p { font-size: 14px; line-height: 1.6; }
+.save-conflict-dialog p { font-size: var(--text-lg); line-height: 1.6; }
 .save-conflict-dialog ul { padding: 0; list-style: none; }
-.save-conflict-dialog li { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; margin: 8px 0; background: #f5f8f6; border-radius: 8px; font-size: 13px; max-height: 240px; overflow: auto; }
+.save-conflict-dialog li { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; margin: 8px 0; background: #f5f8f6; border-radius: var(--radius-sm); font-size: var(--text-md); max-height: 240px; overflow: auto; }
 .save-conflict-dialog > div { display: flex; flex-wrap: wrap; gap: 8px; }
 @media (max-width: 760px) {
   .save-status button { min-height: 44px; }
   .memo-toolbar button { min-height: 44px; }
 }
 
-#projectDetail .memo-toolbar, #workDetail .memo-toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border: 1px solid #dce4df; border-radius: 10px; box-shadow: none; }
+#projectDetail .memo-toolbar, #workDetail .memo-toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border: 1px solid #dce4df; border-radius: var(--radius-md); box-shadow: none; }
 .detail-page.readonly .save-status { display: none; }
-#projectDetail .memo-toolbar button, #workDetail .memo-toolbar button { display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 44px; height: auto; min-height: 36px; padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+#projectDetail .memo-toolbar button, #workDetail .memo-toolbar button { display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 44px; height: auto; min-height: 36px; padding: 6px 10px; font-size: var(--text-sm); white-space: nowrap; }
 #projectDetail .memo-toolbar button::before, #workDetail .memo-toolbar button::before { display: none; }
 @media (max-width: 760px) {
   #projectDetail .memo-toolbar button, #workDetail .memo-toolbar button { min-height: 44px; padding-inline: 8px; }
@@ -36,8 +36,8 @@
     min-height: 42px;
     margin-top: 8px;
     border: 1px solid var(--mobile-video-line, #e7e7e7);
-    border-radius: 6px;
-    background: var(--mobile-video-elevated, #fff);
+    border-radius: var(--radius-xs);
+    background: var(--mobile-video-elevated, var(--color-white));
     box-shadow: var(--mobile-video-shadow, none);
   }
   .mobile-list-search:focus-within {
@@ -49,7 +49,7 @@
     height: 16px;
     margin-left: 12px;
     fill: none;
-    stroke: var(--mobile-video-mute, #8f8f8f);
+    stroke: var(--mobile-video-mute, var(--color-gray-500));
     stroke-width: 2;
     stroke-linecap: round;
   }
@@ -63,16 +63,16 @@
     outline: none;
     background: transparent;
     box-shadow: none;
-    color: var(--mobile-video-ink, #171717);
+    color: var(--mobile-video-ink, var(--color-gray-900));
     font-family: inherit;
     /* 16px 미만이면 iPhone이 입력할 때 화면을 확대한다. */
-    font-size: 16px;
+    font-size: var(--text-xl);
     -webkit-appearance: none;
     appearance: none;
   }
   .mobile-list-search input::placeholder {
     color: var(--mobile-video-faint, #a1a1a1);
-    font-size: 13px;
+    font-size: var(--text-md);
   }
   .mobile-list-search input::-webkit-search-cancel-button {
     display: none;
@@ -87,8 +87,8 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--mobile-video-mute, #8f8f8f);
-    font-size: 20px;
+    color: var(--mobile-video-mute, var(--color-gray-500));
+    font-size: var(--text-3xl);
     line-height: 1;
   }
   .mobile-list-search button[hidden],
@@ -99,7 +99,7 @@
     justify-content: flex-end;
   }
   .mobile-list-search-empty small {
-    color: var(--mobile-video-mute, #8f8f8f);
+    color: var(--mobile-video-mute, var(--color-gray-500));
   }
 }
 
@@ -119,9 +119,9 @@
     margin: 0;
     padding: 0;
     border: 1px solid var(--mobile-video-line, #e7e7e7);
-    border-radius: 6px;
-    background: var(--mobile-video-elevated, #fff);
-    color: var(--mobile-video-body, #4d4d4d);
+    border-radius: var(--radius-xs);
+    background: var(--mobile-video-elevated, var(--color-white));
+    color: var(--mobile-video-body, var(--color-gray-700));
     box-shadow: var(--mobile-video-shadow, none);
   }
   #mobileApp .mobile-project-filter-trigger svg {
@@ -146,10 +146,10 @@
     display: grid;
     place-items: center;
     padding: 0 4px;
-    border-radius: 999px;
-    background: var(--mobile-video-accent, #00ed64);
-    color: #06140a;
-    font-size: 10px;
+    border-radius: var(--radius-pill);
+    background: var(--mobile-video-accent, var(--color-green));
+    color: var(--color-on-green);
+    font-size: var(--text-2xs);
     font-weight: 700;
     line-height: 1;
   }
@@ -168,21 +168,21 @@
     margin: 0;
     padding: 0 10px;
     border: 1px solid var(--mobile-video-accent-deep, #00b545);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--mobile-video-accent-soft, #e8fff1);
-    color: var(--mobile-video-ink, #171717);
-    font-size: 12px;
+    color: var(--mobile-video-ink, var(--color-gray-900));
+    font-size: var(--text-sm);
     font-weight: 500;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   #mobileApp .mobile-active-filters button span {
-    color: var(--mobile-video-mute, #8f8f8f);
-    font-size: 11px;
+    color: var(--mobile-video-mute, var(--color-gray-500));
+    font-size: var(--text-xs);
   }
   #mobileApp .mobile-active-filters button b {
-    color: var(--mobile-video-mute, #8f8f8f);
+    color: var(--mobile-video-mute, var(--color-gray-500));
     font-size: 15px;
     font-weight: 400;
   }
@@ -196,14 +196,14 @@
   #mobileApp .mobile-project-filter-group h4 {
     margin: 0;
     padding: 0 4px;
-    color: var(--mobile-video-mute, #8f8f8f);
-    font-size: 12px;
+    color: var(--mobile-video-mute, var(--color-gray-500));
+    font-size: var(--text-sm);
     font-weight: 600;
   }
   body:has(#mobileApp[data-mobile-section="projects"]) .mobile-project-filter-sheet .mobile-owner-chip-grid button.active {
-    border-color: var(--mobile-video-accent, #00ed64);
-    background: var(--mobile-video-accent, #00ed64);
-    color: #06140a;
+    border-color: var(--mobile-video-accent, var(--color-green));
+    background: var(--mobile-video-accent, var(--color-green));
+    color: var(--color-on-green);
   }
   #mobileApp .mobile-project-filter-actions {
     position: sticky;
@@ -214,7 +214,7 @@
     margin: 0 -10px -10px;
     padding: 10px;
     border-top: 1px solid var(--mobile-video-line, #e7e7e7);
-    background: var(--mobile-video-elevated, #fff);
+    background: var(--mobile-video-elevated, var(--color-white));
   }
   body:has(#mobileApp[data-mobile-section="projects"]) .mobile-project-filter-actions button {
     min-height: 44px;
@@ -223,17 +223,17 @@
     place-items: center;
     padding: 0 10px;
     border: 1px solid var(--mobile-video-line, #e7e7e7);
-    border-radius: 6px;
-    background: var(--mobile-video-elevated, #fff);
-    color: var(--mobile-video-body, #4d4d4d);
+    border-radius: var(--radius-xs);
+    background: var(--mobile-video-elevated, var(--color-white));
+    color: var(--mobile-video-body, var(--color-gray-700));
     text-align: center;
-    font-size: 13px;
+    font-size: var(--text-md);
     font-weight: 600;
   }
   body:has(#mobileApp[data-mobile-section="projects"]) .mobile-project-filter-actions button.primary {
-    border-color: var(--mobile-video-accent, #00ed64);
-    background: var(--mobile-video-accent, #00ed64);
-    color: #06140a;
+    border-color: var(--mobile-video-accent, var(--color-green));
+    background: var(--mobile-video-accent, var(--color-green));
+    color: var(--color-on-green);
   }
   body:has(#mobileApp[data-mobile-section="projects"]) .mobile-project-filter-actions button:disabled {
     opacity: 0.45;
@@ -253,7 +253,7 @@
     height: 40px;
     margin-right: 4px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-mute);
     padding: 0 8px 0 10px;
@@ -276,7 +276,7 @@
     background: transparent;
     color: var(--geist-ink);
     padding: 0 6px 0 8px;
-    font-size: 13px;
+    font-size: var(--text-md);
     box-shadow: none;
   }
   #calendarView .calendar-search input::-webkit-search-cancel-button {
@@ -292,11 +292,11 @@
     height: 22px;
     min-height: 22px;
     border: 0;
-    border-radius: 999px;
-    background: var(--geist-soft, #f2f2f2);
+    border-radius: var(--radius-pill);
+    background: var(--geist-soft, var(--color-gray-100));
     color: var(--geist-body);
     padding: 0;
-    font-size: 14px;
+    font-size: var(--text-lg);
     line-height: 1;
   }
   #calendarView .calendar-search button[hidden] {
@@ -307,7 +307,7 @@
     height: 40px;
     margin-right: 4px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-canvas);
     padding: 3px;
     gap: 2px;
@@ -321,7 +321,7 @@
     background: transparent;
     color: var(--geist-mute);
     padding: 0 10px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
     box-shadow: none;
   }
@@ -339,7 +339,7 @@
     background: var(--geist-accent-soft);
     color: var(--geist-ink);
     padding: 9px 20px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
   #calendarView .calendar-search-status[hidden] {
@@ -353,7 +353,7 @@
   #calendarView .calendar-grid.is-week .calendar-event,
   #calendarView .calendar-grid.is-week .calendar-event.is-timed {
     min-height: 28px;
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
 
   /* 목록 보기: 날짜별로 묶어 자세히 */
@@ -383,45 +383,45 @@
   #calendarView .calendar-list-day h3 {
     margin: 0;
     color: var(--geist-ink);
-    font-size: 14px;
+    font-size: var(--text-lg);
     font-weight: 600;
   }
   #calendarView .calendar-list-day.is-holiday h3,
   #calendarView .calendar-list-day h3 em {
-    color: #c50000;
+    color: var(--color-red-text);
   }
   #calendarView .calendar-list-day h3 em {
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-style: normal;
     font-weight: 500;
   }
   #calendarView .calendar-list-day h3 span {
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--geist-accent);
-    color: #06140a;
+    color: var(--color-on-green);
     padding: 1px 7px;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     vertical-align: 2px;
   }
   #calendarView .calendar-list-day header small {
     color: var(--geist-mute);
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   #calendarView .calendar-list-add {
     min-height: 26px;
     margin-top: 2px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 9px;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
     box-shadow: none;
   }
   #calendarView .calendar-list-add:hover {
-    background: var(--geist-soft, #f2f2f2);
+    background: var(--geist-soft, var(--color-gray-100));
     color: var(--geist-ink);
   }
   #calendarView .calendar-list-events {
@@ -436,13 +436,13 @@
     min-height: 40px;
     margin: 0;
     padding: 7px 12px;
-    font-size: 13px;
+    font-size: var(--text-md);
     white-space: normal;
     cursor: pointer;
   }
   #calendarView .calendar-list-event .event-time {
     grid-row: span 2;
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
   #calendarView .calendar-list-event .calendar-list-event-title {
     overflow: hidden;
@@ -454,7 +454,7 @@
     overflow: hidden;
     grid-column: 2;
     opacity: 0.78;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -467,7 +467,7 @@
     color: var(--geist-mute);
     padding: 40px 20px;
     text-align: center;
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
   #calendarView .calendar-list-empty strong {
     color: var(--geist-ink);
@@ -482,13 +482,13 @@
   align-items: center;
   gap: 10px;
   margin: 0 0 12px;
-  border: 1px solid var(--geist-hairline, #ebebeb);
-  border-left: 3px solid #0070f3;
-  border-radius: 8px;
-  background: var(--geist-canvas, #fafafa);
-  color: var(--geist-body, #4d4d4d);
+  border: 1px solid var(--geist-hairline, var(--color-gray-200));
+  border-left: 3px solid var(--color-blue);
+  border-radius: var(--radius-sm);
+  background: var(--geist-canvas, var(--color-gray-50));
+  color: var(--geist-body, var(--color-gray-700));
   padding: 8px 10px 8px 12px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.45;
 }
 .share-link-status[hidden] {
@@ -500,18 +500,18 @@
 }
 .share-link-status strong {
   margin-right: 6px;
-  color: var(--geist-ink, #171717);
+  color: var(--geist-ink, var(--color-gray-900));
   font-weight: 600;
 }
 .share-link-status button {
   flex: 0 0 auto;
   min-height: 30px;
-  border: 1px solid var(--geist-hairline, #ebebeb);
-  border-radius: 6px;
-  background: var(--geist-elevated, #fff);
-  color: #c50000;
+  border: 1px solid var(--geist-hairline, var(--color-gray-200));
+  border-radius: var(--radius-xs);
+  background: var(--geist-elevated, var(--color-white));
+  color: var(--color-red-text);
   padding: 0 10px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
   box-shadow: none;
   cursor: pointer;
@@ -530,19 +530,19 @@ body[data-theme="dark"] .share-link-status button:hover {
 @media (max-width: 768px) {
   .share-link-status {
     border-color: var(--mobile-video-line, #e7e7e7);
-    border-left-color: #0070f3;
-    background: var(--mobile-video-canvas, #fafafa);
-    color: var(--mobile-video-body, #4d4d4d);
-    font-size: 12px;
+    border-left-color: var(--color-blue);
+    background: var(--mobile-video-canvas, var(--color-gray-50));
+    color: var(--mobile-video-body, var(--color-gray-700));
+    font-size: var(--text-sm);
   }
   .share-link-status strong {
     display: block;
-    color: var(--mobile-video-ink, #171717);
+    color: var(--mobile-video-ink, var(--color-gray-900));
   }
   .share-link-status button {
     min-height: 36px;
     border-color: var(--mobile-video-line, #e7e7e7);
-    background: var(--mobile-video-elevated, #fff);
+    background: var(--mobile-video-elevated, var(--color-white));
   }
 }
 
@@ -553,9 +553,9 @@ body[data-theme="dark"] .share-link-status button:hover {
   }
   .nav-group-label {
     margin: 12px 10px 2px;
-    color: var(--geist-mute, #8f8f8f);
+    color: var(--geist-mute, var(--color-gray-500));
     font-family: "Geist Mono", monospace;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
     letter-spacing: 0.04em;
   }
@@ -569,22 +569,22 @@ body[data-theme="dark"] .share-link-status button:hover {
   .schedule-tabs button {
     min-height: 36px;
     border: 1px solid transparent;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: transparent;
-    color: var(--geist-mute, #8f8f8f);
+    color: var(--geist-mute, var(--color-gray-500));
     padding: 0 14px;
-    font-size: 13px;
+    font-size: var(--text-md);
     font-weight: 600;
     box-shadow: none;
     cursor: pointer;
   }
   .schedule-tabs button:hover {
-    color: var(--geist-ink, #171717);
+    color: var(--geist-ink, var(--color-gray-900));
   }
   .schedule-tabs button.active {
-    border-color: var(--geist-hairline, #ebebeb);
-    background: var(--geist-elevated, #fff);
-    color: var(--geist-ink, #171717);
+    border-color: var(--geist-hairline, var(--color-gray-200));
+    background: var(--geist-elevated, var(--color-white));
+    color: var(--geist-ink, var(--color-gray-900));
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
   }
   .schedule-tabs button:focus-visible {
@@ -593,8 +593,8 @@ body[data-theme="dark"] .share-link-status button:hover {
   }
   .schedule-tabs-hint {
     margin-left: 10px;
-    color: var(--geist-mute, #8f8f8f);
-    font-size: 12px;
+    color: var(--geist-mute, var(--color-gray-500));
+    font-size: var(--text-sm);
   }
 }
 @media (max-width: 768px) {

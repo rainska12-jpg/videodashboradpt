@@ -21,7 +21,7 @@
   #worksView .project-board {
     overflow: visible;
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-elevated);
     padding: 0;
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.035);
@@ -45,7 +45,7 @@
   #worksView .project-board-description {
     margin-top: 4px;
     color: var(--geist-mute);
-    font-size: 12px;
+    font-size: var(--text-sm);
     line-height: 16px;
   }
 
@@ -56,11 +56,11 @@
   #worksView .overview-hide-done {
     min-height: 40px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 12px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -73,7 +73,7 @@
     min-width: 16px;
     height: 16px;
     min-height: 16px;
-    border-color: #c9c9c9;
+    border-color: var(--color-gray-400);
     background: var(--geist-elevated);
   }
 
@@ -85,11 +85,11 @@
   #worksView #addWorkBtn {
     min-height: 40px;
     border: 1px solid var(--geist-accent);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-accent);
-    color: #06140a;
+    color: var(--color-on-green);
     padding: 0 14px;
-    font-size: 13px;
+    font-size: var(--text-md);
     font-weight: 600;
     letter-spacing: -0.2px;
     text-transform: none;
@@ -110,7 +110,7 @@
     width: min(460px, 100%);
     min-height: 42px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-canvas);
     padding: 0 12px;
   }
@@ -138,7 +138,7 @@
     background: transparent;
     color: var(--geist-ink);
     padding: 0;
-    font-size: 13px;
+    font-size: var(--text-md);
     box-shadow: none;
     outline: none;
   }
@@ -162,7 +162,7 @@
     color: var(--geist-mute);
     padding: 0 18px;
     font-family: "Geist Mono", monospace;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
     letter-spacing: 0;
     text-transform: uppercase;
@@ -173,7 +173,7 @@
     color: var(--geist-mute);
     padding: 0;
     font-family: inherit;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
   }
 
@@ -196,7 +196,7 @@
     background: var(--geist-elevated);
     color: var(--geist-ink);
     padding: 10px 18px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 400;
     transition: background 160ms ease;
   }
@@ -213,7 +213,7 @@
   #worksView .project-title-cell {
     overflow: hidden;
     color: var(--geist-ink);
-    font-size: 13px;
+    font-size: var(--text-md);
     font-weight: 600;
     line-height: 20px;
     text-overflow: ellipsis;
@@ -224,11 +224,11 @@
   #worksView .work-row .date-button.compact {
     min-height: 32px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 8px;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
     box-shadow: none;
   }
@@ -243,7 +243,7 @@
 
   #worksView .mini-toggle {
     color: var(--geist-body);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
   }
 
@@ -253,7 +253,7 @@
     min-width: 16px;
     height: 16px;
     min-height: 16px;
-    border: 1px solid #c9c9c9;
+    border: 1px solid var(--color-gray-400);
     border-radius: 4px;
     background: var(--geist-elevated);
   }
@@ -270,12 +270,12 @@
     border-radius: 0 0 12px 12px;
     background: var(--geist-elevated);
     color: var(--geist-mute);
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
 
   body:has(#worksView.active) .dropdown-layer {
     border: 1px solid var(--geist-hairline);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--geist-elevated);
     padding: 6px;
     box-shadow: 0 2px 2px rgba(0, 0, 0, 0.04), 0 14px 32px -10px rgba(0, 0, 0, 0.24);
@@ -283,10 +283,10 @@
 
   body:has(#worksView.active) .dropdown-option {
     min-height: 38px;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     color: var(--geist-body);
     padding: 0 10px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -302,7 +302,7 @@
 
   body:has(#worksView.active) .date-picker-card {
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-elevated);
     color: var(--geist-ink);
     padding: 16px;
@@ -320,10 +320,10 @@
     width: 36px;
     height: 36px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
-    font-size: 20px;
+    font-size: var(--text-3xl);
     font-weight: 500;
   }
 
@@ -336,7 +336,7 @@
   body:has(#worksView.active) .date-picker-weekdays {
     color: var(--geist-mute);
     font-family: "Geist Mono", monospace;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
   }
 
@@ -345,10 +345,10 @@
   }
 
   body:has(#worksView.active) .date-picker-days button {
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: transparent;
     color: var(--geist-body);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -358,12 +358,12 @@
 
   body:has(#worksView.active) .date-picker-days button.today {
     color: var(--geist-ink);
-    box-shadow: 0 0 0 1px #c9c9c9 inset;
+    box-shadow: 0 0 0 1px var(--color-gray-400) inset;
   }
 
   body:has(#worksView.active) .date-picker-days button.selected {
     background: var(--geist-accent);
-    color: #06140a;
+    color: var(--color-on-green);
     box-shadow: none;
     font-weight: 600;
   }
@@ -377,18 +377,18 @@
   body:has(#worksView.active) .date-picker-bottom button {
     min-height: 36px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 12px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
   body:has(#worksView.active) .date-picker-bottom [data-date-today] {
     border-color: var(--geist-accent);
     background: var(--geist-accent);
-    color: #06140a;
+    color: var(--color-on-green);
     font-weight: 600;
   }
 
@@ -409,7 +409,7 @@
     overflow: auto;
     margin: 0;
     border: 1px solid var(--geist-hairline);
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
     background: var(--geist-elevated);
     color: var(--geist-ink);
     padding: 28px 32px 36px;
@@ -425,9 +425,9 @@
 
   #workDetail .detail-actions .pill {
     min-height: 40px;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     padding: 0 14px;
-    font-size: 13px;
+    font-size: var(--text-md);
     font-weight: 600;
     letter-spacing: -0.2px;
     text-transform: none;
@@ -443,7 +443,7 @@
   #workDetail #saveWorkBasicBtn {
     border: 1px solid var(--geist-accent);
     background: var(--geist-accent);
-    color: #06140a;
+    color: var(--color-on-green);
   }
 
   #workDetail #saveWorkBasicBtn:disabled {
@@ -455,7 +455,7 @@
   #workDetail #deleteWorkDetailBtn {
     border: 1px solid #ffd7d7;
     background: #fff5f5;
-    color: #c50000;
+    color: var(--color-red-text);
   }
 
   #workDetail .detail-title {
@@ -482,7 +482,7 @@
     gap: 4px;
     margin: 0 0 20px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--geist-soft);
     padding: 4px;
     box-shadow: none;
@@ -490,10 +490,10 @@
 
   #workDetail .detail-tab {
     min-height: 40px;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: transparent;
     color: var(--geist-mute);
-    font-size: 13px;
+    font-size: var(--text-md);
     font-weight: 500;
   }
 
@@ -509,7 +509,7 @@
     gap: 0 24px;
     margin-top: 0;
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-canvas);
     padding: 10px 16px;
   }
@@ -528,7 +528,7 @@
   #workDetail .property-label {
     gap: 6px;
     color: var(--geist-mute);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -536,7 +536,7 @@
     width: 18px;
     color: var(--geist-mute);
     font-family: "Geist Mono", monospace;
-    font-size: 11px;
+    font-size: var(--text-xs);
   }
 
   #workDetail .property-value {
@@ -548,11 +548,11 @@
   #workDetail .notion-input {
     min-height: 36px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 10px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
     box-shadow: none;
   }
@@ -572,18 +572,18 @@
   #workDetail .task-option-row .calendar-toggle {
     min-height: 36px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-mute);
     padding: 0 9px;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
   }
 
   #workDetail .calendar-toggle:has(input:checked) {
     border-color: rgba(0, 237, 100, 0.34);
     background: var(--geist-accent-soft);
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   #workDetail .calendar-toggle input,
@@ -593,7 +593,7 @@
     min-width: 16px;
     height: 16px;
     min-height: 16px;
-    border: 1px solid #c9c9c9;
+    border: 1px solid var(--color-gray-400);
     border-radius: 4px;
     background: var(--geist-elevated);
     box-shadow: none;
@@ -606,23 +606,23 @@
   }
 
   #workDetail .owner-chip {
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-soft);
     color: var(--geist-body);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
   #workDetail .owner-chip.selected {
     background: var(--geist-accent-soft);
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   #workDetail .memo-toolbar {
     gap: 3px;
     margin-top: 16px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--geist-soft);
     padding: 5px;
     box-shadow: none;
@@ -630,11 +630,11 @@
 
   #workDetail .memo-toolbar button {
     min-height: 34px;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: transparent;
     color: var(--geist-mute);
     padding: 0 9px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -649,11 +649,11 @@
     min-height: 190px;
     margin-top: 10px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 16px;
-    font-size: 14px;
+    font-size: var(--text-lg);
     font-weight: 400;
     line-height: 1.65;
     box-shadow: none;
@@ -683,7 +683,7 @@
   #workDetail .studio-memo-toggle,
   #workDetail .studio-staff-table {
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-elevated);
     color: var(--geist-ink);
     box-shadow: none;
@@ -703,7 +703,7 @@
   #workDetail .studio-staff-row input,
   #workDetail .studio-staff-row .custom-select {
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-canvas);
     color: var(--geist-ink);
     box-shadow: none;
@@ -715,7 +715,7 @@
   #workDetail .studio-compact-toggle span,
   #workDetail .studio-reservation-basic label {
     color: var(--geist-mute);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -728,11 +728,11 @@
   #workDetail .record-control {
     min-height: 34px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 10px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -745,7 +745,7 @@
   #workDetail .record-control.danger {
     border-color: #ffd7d7;
     background: #fff5f5;
-    color: #c50000;
+    color: var(--color-red-text);
   }
 
   #workDetail .task-add-head:hover {
@@ -753,9 +753,9 @@
   }
 
   #workDetail .task-add-icon {
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: var(--geist-accent);
-    color: #06140a;
+    color: var(--color-on-green);
     box-shadow: none;
   }
 
@@ -777,11 +777,11 @@
   #workDetail .task-type-chip[class*="type-"] {
     min-height: 34px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 11px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -789,7 +789,7 @@
   #workDetail .task-type-chip:hover {
     border-color: rgba(0, 237, 100, 0.34);
     background: var(--geist-accent-soft);
-    color: #087231;
+    color: var(--color-green-text);
     box-shadow: none;
   }
 
@@ -797,9 +797,9 @@
   #workDetail .task-form-footer .pill.primary,
   #workDetail .work-studio-actions .pill.primary {
     border: 1px solid var(--geist-accent);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-accent);
-    color: #06140a;
+    color: var(--color-on-green);
     box-shadow: none;
   }
 
@@ -810,7 +810,7 @@
   #workDetail .task-row {
     min-height: 84px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-canvas);
     color: var(--geist-ink);
     padding: 14px 16px;
@@ -818,20 +818,20 @@
 
   #workDetail .task-main h3 {
     color: var(--geist-ink);
-    font-size: 14px;
+    font-size: var(--text-lg);
     font-weight: 600;
   }
 
   #workDetail .task-main small {
     color: var(--geist-mute);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 400;
   }
 
   #workDetail .task-row-actions .badge.ok {
     border-color: #9aebba;
     background: #dffbea;
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   #workDetail .task-row-actions .badge.warn {
@@ -843,12 +843,12 @@
   #workDetail .task-row-actions .badge.danger {
     border-color: #ffbcbc;
     background: #ffe8e8;
-    color: #c50000;
+    color: var(--color-red-text);
   }
 
   #workDetail .records-section .empty {
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-canvas);
     color: var(--geist-mute);
   }
@@ -863,7 +863,7 @@
   }
 
   #workDetail .studio-reservation-all-day input {
-    border: 1px solid #c9c9c9;
+    border: 1px solid var(--color-gray-400);
     background: var(--geist-elevated);
   }
 
@@ -876,7 +876,7 @@
     background: var(--geist-canvas);
     color: var(--geist-mute);
     font-family: "Geist Mono", monospace;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
   }
 
@@ -893,7 +893,7 @@
   #workDetail .studio-row-delete {
     border: 1px solid #ffd7d7;
     background: #fff5f5;
-    color: #c50000;
+    color: var(--color-red-text);
     box-shadow: none;
   }
 
@@ -938,7 +938,7 @@
   color: var(--geist-body);
   padding: 0 4px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
   line-height: 17px;
   text-align: left;
@@ -958,7 +958,7 @@
 :is(#workDetail, #projectDetail) .work-task-recurrence-label,
 :is(#workDetail, #projectDetail) .work-task-custom-panel > strong {
   color: var(--geist-ink);
-  font-size: 14px;
+  font-size: var(--text-lg);
   font-weight: 600;
   line-height: 20px;
 }
@@ -982,12 +982,12 @@
 :is(#workDetail, #projectDetail) :is(.work-task-recurrence-type-options, .work-task-custom-frequency, .work-task-month-mode) button {
   min-height: 40px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--geist-elevated);
   color: var(--geist-body);
   padding: 0 14px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 600;
   cursor: pointer;
 }
@@ -995,7 +995,7 @@
 :is(#workDetail, #projectDetail) :is(.work-task-recurrence-type-options, .work-task-custom-frequency, .work-task-month-mode) button:is(:hover, .is-selected) {
   border-color: var(--geist-accent);
   background: var(--geist-accent-soft);
-  color: var(--geist-accent-deep, #087231);
+  color: var(--geist-accent-deep, var(--color-green-text));
 }
 
 :is(#workDetail, #projectDetail) .work-task-count-inline {
@@ -1006,7 +1006,7 @@
   width: max-content;
   min-height: 40px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 0 12px;
@@ -1014,7 +1014,7 @@
 
 :is(#workDetail, #projectDetail) .work-task-count-inline strong,
 :is(#workDetail, #projectDetail) .work-task-count-inline b {
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -1037,7 +1037,7 @@
 :is(#workDetail, #projectDetail) .work-task-custom-panel {
   display: grid;
   gap: 18px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--geist-soft);
   padding: 22px;
 }
@@ -1064,7 +1064,7 @@
   width: 100%;
   min-height: 40px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   box-shadow: none;
@@ -1079,7 +1079,7 @@
 :is(#workDetail, #projectDetail) :is(.work-task-weekdays, .work-task-month-days) > span,
 :is(#workDetail, #projectDetail) .work-task-recurrence-summary > span {
   color: var(--geist-mute);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 500;
 }
 
@@ -1100,30 +1100,30 @@
   min-width: 0;
   height: 36px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
 :is(#workDetail, #projectDetail) :is(.work-task-weekdays, .work-task-month-days) button.is-selected {
   border-color: var(--geist-accent);
   background: var(--geist-accent-soft);
-  color: var(--geist-accent-deep, #087231);
+  color: var(--geist-accent-deep, var(--color-green-text));
 }
 
 :is(#workDetail, #projectDetail) .work-task-weekdays button {
   width: 40px;
   height: 40px;
   justify-self: start;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 :is(#workDetail, #projectDetail) .work-task-weekdays button.is-selected {
   background: var(--geist-accent);
-  color: #06140a;
+  color: var(--color-on-green);
 }
 
 :is(#workDetail, #projectDetail) .work-task-count-input {
@@ -1152,15 +1152,15 @@
 
 :is(#workDetail, #projectDetail) .work-task-count-input b {
   color: var(--geist-mute);
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 
 :is(#workDetail, #projectDetail) .work-task-recurrence-summary,
 :is(#workDetail, #projectDetail) .work-task-recurrence-note {
   margin: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 18px;
 }
 
@@ -1190,7 +1190,7 @@
 
 .work-task-scope-icon {
   background: var(--geist-accent-soft);
-  color: var(--geist-accent-deep, #087231);
+  color: var(--geist-accent-deep, var(--color-green-text));
 }
 
 .work-task-scope-actions {
@@ -1219,7 +1219,7 @@
   gap: 12px 16px;
   width: min(500px, 100%);
   border: 1px solid var(--geist-hairline);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 28px;
@@ -1230,17 +1230,17 @@
   width: 48px;
   height: 48px;
   border: 1px solid rgba(0, 237, 100, 0.34);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--geist-accent-soft);
-  color: var(--geist-accent-deep, #087231);
-  font-size: 22px;
+  color: var(--geist-accent-deep, var(--color-green-text));
+  font-size: var(--text-4xl);
   font-weight: 600;
 }
 
 #workTaskScopeModal .work-task-scope-card h3 {
   margin: 0 0 7px;
   color: var(--geist-ink);
-  font-size: 20px;
+  font-size: var(--text-3xl);
   font-weight: 600;
   line-height: 28px;
   letter-spacing: -0.5px;
@@ -1249,7 +1249,7 @@
 #workTaskScopeModal .work-task-scope-card p {
   margin: 0;
   color: var(--geist-body);
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 400;
   line-height: 20px;
 }
@@ -1262,20 +1262,20 @@
   min-width: 0;
   min-height: 42px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 0 12px;
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 600;
   letter-spacing: -0.2px;
   box-shadow: none;
 }
 
 #workTaskScopeModal .work-task-scope-actions .danger-pill {
-  border-color: #ee0000;
-  background: #ee0000;
-  color: #ffffff;
+  border-color: var(--color-red);
+  background: var(--color-red);
+  color: var(--color-white);
 }
 
 /* Figma task composer layout. Presentation only; task values and persistence stay unchanged. */
@@ -1283,7 +1283,7 @@
   #workDetail .record-composer.task-add-card {
     overflow: hidden;
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-elevated);
   }
 
@@ -1303,13 +1303,13 @@
     width: 38px;
     min-width: 38px;
     height: 38px;
-    border-radius: 10px;
-    font-size: 18px;
+    border-radius: var(--radius-md);
+    font-size: var(--text-2xl);
     font-weight: 600;
   }
 
   #workDetail .task-add-title h3 {
-    font-size: 20px;
+    font-size: var(--text-3xl);
     font-weight: 600;
     line-height: 26px;
     letter-spacing: -0.4px;
@@ -1318,14 +1318,14 @@
   #workDetail .task-add-title small {
     margin-top: 3px;
     color: var(--geist-mute);
-    font-size: 13px;
+    font-size: var(--text-md);
     font-weight: 400;
     line-height: 18px;
   }
 
   #workDetail .task-add-chevron {
     color: var(--geist-mute);
-    font-size: 20px;
+    font-size: var(--text-3xl);
   }
 
   #workDetail .project-task-composer.task-composer-expanded {
@@ -1370,7 +1370,7 @@
 
   #workDetail .task-field > span {
     color: var(--geist-ink);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
     line-height: 17px;
   }
@@ -1389,7 +1389,7 @@
     background: var(--geist-elevated);
     color: var(--geist-ink);
     padding: 7px 10px;
-    font-size: 13px;
+    font-size: var(--text-md);
     font-weight: 500;
   }
 
@@ -1423,7 +1423,7 @@
 
   #workDetail .task-time-range > span {
     color: var(--geist-mute);
-    font-size: 14px;
+    font-size: var(--text-lg);
     font-weight: 600;
     text-align: center;
   }
@@ -1448,7 +1448,7 @@
     background: transparent;
     color: var(--geist-body);
     padding: 0;
-    font-size: 11px;
+    font-size: var(--text-xs);
     white-space: nowrap;
   }
 
@@ -1466,7 +1466,7 @@
     color: var(--geist-body);
     padding: 0 4px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
     line-height: 17px;
     cursor: pointer;
@@ -1511,7 +1511,7 @@
     min-height: 38px;
     border-radius: 9px;
     padding: 7px 16px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
@@ -1581,7 +1581,7 @@
 
   #workDetail .work-schedule-time-range > span {
     color: var(--geist-mute);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
     text-align: center;
   }
@@ -1591,12 +1591,12 @@
     min-width: 0;
     min-height: 36px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 9px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
     white-space: nowrap;
     box-shadow: none;

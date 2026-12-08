@@ -1,0 +1,56 @@
+/*
+  공통 디자인 값(토큰)
+  - 여러 화면에 똑같이 쓰던 색·둥글기·글자 크기를 이름으로 모았습니다.
+  - 다른 CSS 파일은 값을 직접 쓰지 말고 var(--이름)을 씁니다. 여기 값을 바꾸면 쓰는 곳이 모두 바뀝니다.
+  - 이 값들은 밝은/어두운 화면에 따라 바뀌지 않습니다. 화면 모드별로 바뀌는 값은
+    styles.css의 --geist-* / --accent 같은 이름과 mobile-video-geist.css의 --mobile-video-* 를 씁니다.
+  - 9px·14px 둥글기, 15px·17px 글자처럼 몇 곳에만 쓰는 값은 아직 그대로 두었습니다.
+*/
+:root {
+  /* 색 */
+  --color-white: #ffffff; /* 흰색 (배경·글자) */
+  --color-black: #000000; /* 검정 */
+  --color-gray-50: #fafafa; /* 가장 옅은 회색 배경 */
+  --color-gray-100: #f2f2f2; /* 옅은 회색 배경 */
+  --color-gray-200: #ebebeb; /* 기본 테두리 */
+  --color-gray-300: #dddddd; /* 진한 테두리 */
+  --color-gray-400: #c9c9c9; /* 입력칸 테두리 */
+  --color-gray-500: #8f8f8f; /* 흐린 글자 */
+  --color-gray-600: #777777; /* 보조 글자 */
+  --color-gray-700: #4d4d4d; /* 본문 글자 */
+  --color-gray-900: #171717; /* 진한 글자 */
+  --color-gray-950: #111111; /* 가장 진한 글자·배경 */
+  --color-green: #00ed64; /* 강조 초록 (버튼·표시) */
+  --color-green-text: #087231; /* 초록 글자 */
+  --color-on-green: #06140a; /* 초록 배경 위 글자 */
+  --color-on-green-alt: #061007; /* 초록 배경 위 글자 (예전 화면) */
+  --color-red: #ee0000; /* 경고 빨강 */
+  --color-red-text: #c50000; /* 빨간 글자 */
+  --color-red-line: #ffd4d4; /* 빨간 테두리 */
+  --color-red-bg: #fff3f3; /* 빨간 옅은 배경 */
+  --color-blue: #0070f3; /* 파랑 */
+  --color-purple: #7165e8; /* 보라 */
+  --color-dark-surface: #111512; /* 어두운 화면 카드 배경 */
+  --color-dark-line: #29302c; /* 어두운 화면 테두리 */
+  --color-dark-text: #f2f5f3; /* 어두운 화면 글자 */
+
+  /* 둥글기 */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* 글자 크기 */
+  --text-3xs: 9px;
+  --text-2xs: 10px;
+  --text-xs: 11px;
+  --text-sm: 12px;
+  --text-md: 13px;
+  --text-lg: 14px;
+  --text-xl: 16px;
+  --text-2xl: 18px;
+  --text-3xl: 20px;
+  --text-4xl: 22px;
+}

@@ -6,7 +6,7 @@
     width: 204px;
     overflow: hidden;
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-elevated);
     padding: 6px;
     color: var(--geist-ink);
@@ -25,12 +25,12 @@
     align-items: center;
     gap: 9px;
     border: 1px solid transparent;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: transparent;
     color: var(--geist-body);
     padding: 0 10px;
     text-align: left;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
     box-shadow: none;
   }
@@ -63,7 +63,7 @@
     margin-top: 4px;
     border-top-color: var(--geist-hairline);
     border-radius: 0 0 6px 6px;
-    color: #c50000;
+    color: var(--color-red-text);
   }
 
   .modal-shell.desktop-organization-modal,
@@ -80,7 +80,7 @@
   .desktop-profile-card,
   .notification-center-card {
     border: 1px solid var(--geist-hairline);
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
     background: var(--geist-elevated);
     color: var(--geist-ink);
     box-shadow: 0 2px 2px rgba(0, 0, 0, 0.05), 0 28px 72px -24px rgba(0, 0, 0, 0.45);
@@ -121,7 +121,7 @@
     margin: 0 0 2px;
     color: var(--geist-mute);
     font-family: "Geist Mono", monospace;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
     letter-spacing: 0.04em;
   }
@@ -131,7 +131,7 @@
   .notification-center-head h2 {
     margin: 0;
     color: var(--geist-ink);
-    font-size: 22px;
+    font-size: var(--text-4xl);
     font-weight: 600;
     line-height: 30px;
     letter-spacing: -0.7px;
@@ -142,7 +142,7 @@
   .notification-center-copy > p:last-child {
     margin: 0;
     color: var(--geist-mute);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 400;
     line-height: 17px;
   }
@@ -155,10 +155,10 @@
     min-height: 36px;
     flex: 0 0 36px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
-    font-size: 20px;
+    font-size: var(--text-3xl);
     font-weight: 400;
     box-shadow: none;
   }
@@ -190,12 +190,12 @@
   .desktop-organization-search input {
     min-height: 40px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-ink);
     padding: 0 11px;
     font-family: inherit;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 400;
     outline: none;
   }
@@ -223,7 +223,7 @@
     min-height: 54px;
     gap: 8px;
     color: var(--geist-ink);
-    font-size: 13px;
+    font-size: var(--text-md);
     font-weight: 600;
   }
 
@@ -237,11 +237,11 @@
     min-height: 22px;
     place-items: center;
     border: 1px solid rgba(0, 237, 100, 0.28);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--geist-accent-soft);
-    color: #087231;
+    color: var(--color-green-text);
     padding: 0 7px;
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 600;
   }
 
@@ -256,7 +256,7 @@
     gap: 10px;
     min-height: 56px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: var(--geist-elevated);
     color: var(--geist-ink);
     padding: 7px 9px;
@@ -270,13 +270,13 @@
 
   .desktop-organization-member strong {
     color: var(--geist-ink);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
   }
 
   .desktop-organization-member small {
     color: var(--geist-mute);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 400;
   }
 
@@ -284,14 +284,14 @@
   .desktop-profile-photo-card .mobile-profile-avatar {
     border: 1px solid var(--geist-hairline);
     background: var(--geist-soft);
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   .desktop-organization-member .mobile-profile-avatar {
     width: 38px;
     height: 38px;
     flex-basis: 38px;
-    font-size: 13px;
+    font-size: var(--text-md);
   }
 
   .desktop-profile-card {
@@ -315,7 +315,7 @@
     align-content: center;
     gap: 10px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--geist-elevated);
     padding: 20px 14px;
   }
@@ -329,14 +329,14 @@
 
   .desktop-profile-photo-card > strong {
     color: var(--geist-ink);
-    font-size: 13px;
+    font-size: var(--text-md);
     font-weight: 600;
   }
 
   .desktop-profile-photo-card > small {
     min-height: 16px;
     color: var(--geist-mute);
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 400;
     text-align: center;
   }
@@ -362,11 +362,11 @@
   .desktop-profile-photo-card button {
     min-height: 34px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 9px;
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 600;
     box-shadow: none;
   }
@@ -380,13 +380,13 @@
   .desktop-profile-photo-card button.primary {
     border-color: var(--geist-accent);
     background: var(--geist-accent);
-    color: #06140a;
+    color: var(--color-on-green);
   }
 
   .desktop-profile-photo-card button.danger {
-    border-color: #ffd4d4;
-    background: #fff3f3;
-    color: #c50000;
+    border-color: var(--color-red-line);
+    background: var(--color-red-bg);
+    color: var(--color-red-text);
   }
 
   .desktop-profile-photo-card button:disabled {
@@ -397,7 +397,7 @@
   .desktop-profile-info {
     overflow: hidden;
     border: 1px solid var(--geist-hairline);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--geist-elevated);
   }
 
@@ -408,19 +408,19 @@
     border-bottom: 1px solid var(--geist-hairline);
     color: var(--geist-mute);
     padding: 0 12px;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
   }
 
   .desktop-profile-info b {
     color: var(--geist-ink);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
   }
 
   .desktop-profile-contact {
     border: 1px solid var(--geist-hairline);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--geist-elevated);
   }
 
@@ -428,12 +428,12 @@
     min-width: 0;
     min-height: 34px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-ink);
     padding: 0 9px;
     font-family: inherit;
-    font-size: 11px;
+    font-size: var(--text-xs);
     text-align: left;
     outline: none;
     box-shadow: none;
@@ -449,11 +449,11 @@
     min-height: 40px;
     justify-self: end;
     border: 1px solid var(--geist-accent);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-accent);
-    color: #06140a;
+    color: var(--color-on-green);
     padding: 0 14px;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
     text-transform: none;
     box-shadow: none;
@@ -464,7 +464,7 @@
     width: min(390px, calc(100vw - 32px));
     max-height: min(600px, calc(100vh - 88px));
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-elevated);
     color: var(--geist-ink);
     box-shadow: 0 2px 2px rgba(0, 0, 0, 0.04), 0 22px 52px -18px rgba(0, 0, 0, 0.34);
@@ -479,7 +479,7 @@
 
   .web-notification-popup h3 {
     color: var(--geist-ink);
-    font-size: 16px;
+    font-size: var(--text-xl);
     font-weight: 600;
     letter-spacing: -0.35px;
   }
@@ -490,7 +490,7 @@
     border-radius: 5px;
     color: var(--geist-mute);
     padding: 0 7px;
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 600;
   }
 
@@ -503,8 +503,8 @@
   .web-notification-all {
     min-height: 44px;
     border-top: 1px solid var(--geist-hairline);
-    color: #087231;
-    font-size: 11px;
+    color: var(--color-green-text);
+    font-size: var(--text-xs);
     font-weight: 600;
   }
 
@@ -543,10 +543,10 @@
     width: 38px;
     height: 38px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: var(--geist-soft);
     color: var(--geist-ink);
-    font-size: 13px;
+    font-size: var(--text-md);
     font-weight: 600;
   }
 
@@ -558,7 +558,7 @@
     border: 1px solid var(--geist-hairline);
     border-radius: 5px;
     background: var(--geist-elevated);
-    color: #087231;
+    color: var(--color-green-text);
     font-size: 8px;
   }
 
@@ -568,20 +568,20 @@
 
   .notification-copy strong {
     color: var(--geist-ink);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
   }
 
   .notification-copy > span {
     color: var(--geist-body);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 400;
     line-height: 1.45;
   }
 
   .notification-copy small {
     color: var(--geist-mute);
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 400;
   }
 
@@ -599,7 +599,7 @@
   .notification-empty span {
     border: 1px solid rgba(0, 237, 100, 0.25);
     background: var(--geist-accent-soft);
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   .notification-empty strong {
@@ -611,7 +611,7 @@
     width: min(760px, calc(100vw - 48px));
     height: min(620px, calc(100vh - 64px));
     grid-template-rows: auto auto auto minmax(0, 1fr);
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
     padding: 0;
   }
 
@@ -637,11 +637,11 @@
   .notification-center-head .pill {
     min-height: 36px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 10px;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: none;
     box-shadow: none;
@@ -659,7 +659,7 @@
     border-bottom: 1px solid var(--geist-hairline);
     color: var(--geist-mute);
     padding: 0 18px;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
   }
 
@@ -689,7 +689,7 @@
     background: var(--geist-elevated);
     color: var(--geist-mute);
     font-family: "Geist Mono", monospace;
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 500;
     text-transform: uppercase;
   }
@@ -697,7 +697,7 @@
   .notification-date-group .notification-item {
     margin-bottom: 6px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: var(--geist-elevated);
     box-shadow: none;
   }
@@ -716,25 +716,25 @@
 
   .notification-settings h3 {
     color: var(--geist-ink);
-    font-size: 14px;
+    font-size: var(--text-lg);
     font-weight: 600;
     letter-spacing: -0.3px;
   }
 
   .notification-settings header span {
     color: var(--geist-mute);
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 400;
   }
 
   .notification-settings label {
     min-height: 40px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 10px;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
   }
 
@@ -743,7 +743,7 @@
     margin-top: 3px;
     color: var(--geist-mute);
     font-family: "Geist Mono", monospace;
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 500;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -761,13 +761,13 @@
 
   .notification-theme-setting b {
     color: var(--geist-ink);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
   }
 
   .notification-theme-setting small {
     color: var(--geist-mute);
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 400;
   }
 
@@ -805,22 +805,22 @@
 @media (min-width: 769px) {
   body[data-theme="dark"] {
     --geist-canvas: #0b0e0c !important;
-    --geist-elevated: #111512 !important;
-    --geist-ink: #f2f5f3 !important;
+    --geist-elevated: var(--color-dark-surface) !important;
+    --geist-ink: var(--color-dark-text) !important;
     --geist-body: #c1c8c4 !important;
     --geist-mute: #89928d !important;
     --geist-faint: #69736e !important;
-    --geist-hairline: #29302c !important;
+    --geist-hairline: var(--color-dark-line) !important;
     --geist-soft: #191e1b !important;
     --geist-accent-soft: #0d2b18 !important;
     --bg: #0b0e0c !important;
-    --surface: #111512 !important;
+    --surface: var(--color-dark-surface) !important;
     --surface-2: #191e1b !important;
     --surface-3: #222824 !important;
-    --text: #f2f5f3 !important;
+    --text: var(--color-dark-text) !important;
     --muted: #89928d !important;
     --near: #c1c8c4 !important;
-    --border: #29302c !important;
+    --border: var(--color-dark-line) !important;
     background: var(--geist-canvas);
     color: var(--geist-ink);
   }
@@ -940,9 +940,9 @@
     #calendarView .calendar-event.is-all-day.project,
     #calendarView .calendar-event.is-all-day.projectTask
   ) {
-    border-color: #0070f3;
-    background: #0070f3;
-    color: #ffffff;
+    border-color: var(--color-blue);
+    background: var(--color-blue);
+    color: var(--color-white);
   }
 
   body[data-theme="dark"] :is(
@@ -951,13 +951,13 @@
   ) {
     border-color: var(--geist-accent);
     background: var(--geist-accent);
-    color: #06140a;
+    color: var(--color-on-green);
   }
 
   body[data-theme="dark"] #calendarView .calendar-event.is-all-day.schedule {
     border-color: #f5a623;
     background: #f5a623;
-    color: #171717;
+    color: var(--color-gray-900);
   }
 
   body[data-theme="dark"] :is(
@@ -967,7 +967,7 @@
   ) {
     border-color: #7928ca;
     background: #7928ca;
-    color: #ffffff;
+    color: var(--color-white);
   }
 
   body[data-theme="dark"] :is(
@@ -1039,13 +1039,13 @@
   body[data-theme="dark"] #adminView .role-chip.active {
     border-color: #dfe5e1;
     background: #dfe5e1;
-    color: #111512;
+    color: var(--color-dark-surface);
   }
 
   body[data-theme="dark"] #adminView .role-chip[data-set-role="admin"].active {
     border-color: var(--geist-accent);
     background: var(--geist-accent);
-    color: #06140a;
+    color: var(--color-on-green);
   }
 
   body[data-theme="dark"] :is(

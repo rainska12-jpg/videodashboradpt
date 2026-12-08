@@ -35,7 +35,7 @@
     gap: 0;
     overflow: hidden;
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-elevated);
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.035);
   }
@@ -53,7 +53,7 @@
     margin: 0 0 5px;
     color: var(--geist-mute);
     font-family: "Geist Mono", monospace;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -71,7 +71,7 @@
   #studioView .studio-manage-head p:last-child {
     margin: 4px 0 0;
     color: var(--geist-mute);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 400;
     line-height: 18px;
   }
@@ -100,11 +100,11 @@
   #studioView #studioAddStaffBtn {
     min-height: 38px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 12px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
     box-shadow: none;
   }
@@ -113,7 +113,7 @@
     width: 38px;
     min-width: 38px;
     padding: 0;
-    font-size: 20px;
+    font-size: var(--text-3xl);
   }
 
   #studioView .studio-week-nav .circle:hover,
@@ -125,7 +125,7 @@
 
   #studioView .studio-week-nav #studioTodayBtn {
     order: 3;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
   }
 
   #studioView .studio-week-nav #studioWeekTitle {
@@ -133,7 +133,7 @@
     min-width: 0;
     margin-left: 8px;
     color: var(--geist-ink);
-    font-size: 14px;
+    font-size: var(--text-lg);
     font-weight: 600;
     letter-spacing: -0.25px;
   }
@@ -141,14 +141,14 @@
   #studioView .studio-toolbar-actions .record-control.active {
     border-color: rgba(0, 237, 100, 0.34);
     background: var(--geist-accent-soft);
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   #studioView .studio-toolbar-actions #studioAddStaffBtn {
     margin-left: 4px;
     border-color: var(--geist-accent);
     background: var(--geist-accent);
-    color: #06140a;
+    color: var(--color-on-green);
     padding-inline: 14px;
     font-weight: 600;
   }
@@ -184,7 +184,7 @@
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 10px 14px;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
   }
 
@@ -195,7 +195,7 @@
   #studioView .studio-dot {
     width: 8px;
     height: 8px;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     background: var(--studio-type-color, var(--geist-accent));
   }
 
@@ -226,23 +226,23 @@
   #studioView .studio-day-head span {
     color: var(--geist-mute);
     font-family: "Geist Mono", monospace;
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 500;
   }
 
   #studioView .studio-day-head strong {
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
   #studioView .studio-day-head.today {
     background: #f7fff9;
-    color: #087231;
+    color: var(--color-green-text);
     box-shadow: 0 -2px 0 var(--geist-accent) inset;
   }
 
   #studioView .studio-day-head.today span {
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   #studioView .studio-day-head.sunday,
@@ -250,7 +250,7 @@
   #studioView .studio-day-head.sunday span,
   #studioView .studio-day-head.holiday span,
   #studioView .studio-day-head em {
-    color: #c50000;
+    color: var(--color-red-text);
   }
 
   #studioView .studio-corner {
@@ -270,7 +270,7 @@
     color: var(--geist-mute);
     padding: 10px 8px;
     font-family: "Geist Mono", monospace;
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 500;
   }
 
@@ -279,7 +279,7 @@
   }
 
   #studioView .studio-time-cell.drag-selecting::after {
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: rgba(0, 237, 100, 0.1);
     box-shadow: inset 0 0 0 1px rgba(0, 237, 100, 0.38);
   }
@@ -290,30 +290,30 @@
     min-height: 28px;
     border: 1px solid color-mix(in srgb, var(--studio-type-color) 38%, #d7d7d7);
     border-left-width: 3px;
-    border-radius: 6px;
-    background: color-mix(in srgb, var(--studio-type-color) 11%, #ffffff);
+    border-radius: var(--radius-xs);
+    background: color-mix(in srgb, var(--studio-type-color) 11%, var(--color-white));
     color: var(--geist-ink);
     padding: 5px 7px;
     box-shadow: none;
   }
 
   #studioView .studio-week-event.typed {
-    background: color-mix(in srgb, var(--studio-type-color) 11%, #ffffff);
+    background: color-mix(in srgb, var(--studio-type-color) 11%, var(--color-white));
   }
 
   #studioView .studio-week-event:hover {
-    background: color-mix(in srgb, var(--studio-type-color) 17%, #ffffff);
+    background: color-mix(in srgb, var(--studio-type-color) 17%, var(--color-white));
   }
 
   #studioView .studio-week-event span {
     color: var(--geist-body);
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 500;
   }
 
   #studioView .studio-week-event strong {
     color: var(--geist-ink);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
   }
 
@@ -321,10 +321,10 @@
     width: 18px;
     height: 18px;
     border-radius: 5px;
-    background: #ee0000;
-    color: #fff;
-    box-shadow: 0 0 0 2px #fff;
-    font-size: 10px;
+    background: var(--color-red);
+    color: var(--color-white);
+    box-shadow: 0 0 0 2px var(--color-white);
+    font-size: var(--text-2xs);
     font-weight: 600;
   }
 
@@ -337,7 +337,7 @@
   #studioView .studio-check-panel h3 {
     margin: 0 0 4px;
     color: var(--geist-ink);
-    font-size: 16px;
+    font-size: var(--text-xl);
     font-weight: 600;
     letter-spacing: -0.35px;
   }
@@ -345,7 +345,7 @@
   #studioView .studio-check-panel > p {
     margin: 0 0 16px;
     color: var(--geist-mute);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 400;
     line-height: 17px;
   }
@@ -358,7 +358,7 @@
   #studioView .studio-filter-section summary {
     min-height: 28px;
     color: var(--geist-body);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
   }
 
@@ -378,11 +378,11 @@
     align-items: center;
     gap: 8px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 9px;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
   }
 
@@ -390,7 +390,7 @@
   #studioView .studio-owner-filters label:has(input:checked) {
     border-color: rgba(0, 237, 100, 0.34);
     background: var(--geist-accent-soft);
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   #studioView .studio-training-filter input,
@@ -399,7 +399,7 @@
     width: 15px;
     min-width: 15px;
     height: 15px;
-    border: 1px solid #c9c9c9;
+    border: 1px solid var(--color-gray-400);
     border-radius: 4px;
     background: var(--geist-elevated);
   }
@@ -418,11 +418,11 @@
     gap: 8px;
     margin: 12px 0 0;
     border: 1px solid #f3d7a5;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: #fff8e8;
     color: #855b00;
     padding: 11px;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
   }
 
@@ -433,11 +433,11 @@
   #studioView .studio-unassigned-alert button {
     min-height: 32px;
     border: 1px solid #edcc8d;
-    border-radius: 6px;
-    background: #fff;
+    border-radius: var(--radius-xs);
+    background: var(--color-white);
     color: #855b00;
     padding: 0 9px;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
   }
 
@@ -450,12 +450,12 @@
     background: var(--geist-canvas);
     color: var(--geist-mute);
     font-family: "Geist Mono", monospace;
-    font-size: 9px;
+    font-size: var(--text-3xs);
     font-weight: 500;
   }
 
   #studioView .studio-month-head.sunday {
-    color: #c50000;
+    color: var(--color-red-text);
   }
 
   #studioView .studio-month-day {
@@ -486,14 +486,14 @@
 
   #studioView .studio-month-day > span {
     color: var(--geist-body);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
   }
 
   #studioView .studio-month-day > span em,
   #studioView .studio-month-day.sunday > span b,
   #studioView .studio-month-day.holiday > span b {
-    color: #c50000;
+    color: var(--color-red-text);
   }
 
   #studioView .studio-month-event,
@@ -501,15 +501,15 @@
     border: 1px solid color-mix(in srgb, var(--studio-type-color) 38%, #d7d7d7);
     border-left-width: 3px;
     border-radius: 5px;
-    background: color-mix(in srgb, var(--studio-type-color) 11%, #ffffff);
+    background: color-mix(in srgb, var(--studio-type-color) 11%, var(--color-white));
     color: var(--geist-ink);
     padding: 5px 6px;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
   }
 
   #studioView .studio-month-event:hover {
-    background: color-mix(in srgb, var(--studio-type-color) 17%, #ffffff);
+    background: color-mix(in srgb, var(--studio-type-color) 17%, var(--color-white));
   }
 }
 
@@ -528,7 +528,7 @@
 #recurringTrainingModal .recurring-training-card,
 #recurringTrainingManageModal .recurring-training-manage-card {
   border: 1px solid var(--geist-hairline);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   box-shadow: 0 2px 2px rgba(0, 0, 0, 0.05), 0 28px 72px -24px rgba(0, 0, 0, 0.45);
@@ -546,7 +546,7 @@
   width: 38px;
   height: 38px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
   font-size: 21px;
@@ -566,7 +566,7 @@
 #staffScheduleModal .studio-modal-title h2 {
   margin: 0 0 4px;
   color: var(--geist-ink);
-  font-size: 22px;
+  font-size: var(--text-4xl);
   font-weight: 600;
   line-height: 30px;
   letter-spacing: -0.65px;
@@ -575,7 +575,7 @@
 #staffScheduleModal .studio-modal-title p,
 #staffScheduleModal .studio-staff-head p {
   color: var(--geist-mute);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 400;
   line-height: 17px;
 }
@@ -590,7 +590,7 @@
   min-height: 0;
   gap: 13px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--geist-canvas);
   padding: 17px;
   box-shadow: none;
@@ -605,7 +605,7 @@
 }
 
 #staffScheduleModal .studio-section-icon {
-  color: #087231;
+  color: var(--color-green-text);
   font-weight: 600;
 }
 
@@ -613,7 +613,7 @@
 #recurringTrainingModal label {
   gap: 7px;
   color: var(--geist-body);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 500;
 }
 
@@ -629,11 +629,11 @@
 #recurringTrainingModal textarea {
   min-height: 40px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 0 12px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
   box-shadow: none;
 }
@@ -671,11 +671,11 @@
 #recurringTrainingModal .check-line {
   min-height: 40px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body) !important;
   padding: 0 10px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 500;
 }
 
@@ -685,7 +685,7 @@
   width: 16px;
   min-width: 16px;
   height: 16px;
-  border: 1px solid #c9c9c9;
+  border: 1px solid var(--color-gray-400);
   border-radius: 4px;
   background: var(--geist-elevated);
 }
@@ -698,13 +698,13 @@
 
 #staffScheduleModal .studio-field-grid.time > span {
   color: var(--geist-mute);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
 #staffScheduleModal .studio-memo-count {
   color: var(--geist-mute);
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 500;
 }
 
@@ -721,7 +721,7 @@
 #staffScheduleModal .studio-repeat-toggle span,
 #staffScheduleModal .studio-repeat-toggle b {
   color: var(--geist-body);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
@@ -733,7 +733,7 @@
 }
 
 #staffScheduleModal .studio-repeat-toggle input::after {
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
 }
 
@@ -744,7 +744,7 @@
 #staffScheduleModal .studio-repeat-controls {
   gap: 12px;
   border: 1px solid rgba(0, 237, 100, 0.22);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--geist-accent-soft);
   padding: 10px;
 }
@@ -759,7 +759,7 @@
 #staffScheduleModal .studio-repeat-days,
 #staffScheduleModal .studio-repeat-count {
   color: var(--geist-body);
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 500;
 }
 
@@ -767,17 +767,17 @@
   min-width: 32px;
   min-height: 32px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 500;
 }
 
 #staffScheduleModal .studio-repeat-days button.active {
   border-color: var(--geist-accent);
   background: var(--geist-accent);
-  color: #06140a;
+  color: var(--color-on-green);
   font-weight: 600;
 }
 
@@ -789,17 +789,17 @@
 #staffScheduleModal .pill.small {
   min-height: 36px;
   border: 1px solid rgba(0, 237, 100, 0.36);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-accent-soft);
-  color: #087231;
+  color: var(--color-green-text);
   padding: 0 11px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
 #staffScheduleModal .studio-staff-table {
   border: 1px solid var(--geist-hairline);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--geist-elevated);
 }
 
@@ -807,7 +807,7 @@
   background: var(--geist-soft);
   color: var(--geist-mute);
   font-family: "Geist Mono", monospace;
-  font-size: 9px;
+  font-size: var(--text-3xs);
   font-weight: 500;
 }
 
@@ -822,26 +822,26 @@
 
 #staffScheduleModal .studio-row-number {
   color: var(--geist-body);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 500;
 }
 
 #staffScheduleModal .studio-row-delete {
   width: 34px;
   height: 34px;
-  border: 1px solid #ffd4d4;
-  border-radius: 6px;
-  background: #fff3f3;
-  color: #c50000;
+  border: 1px solid var(--color-red-line);
+  border-radius: var(--radius-xs);
+  background: var(--color-red-bg);
+  color: var(--color-red-text);
   box-shadow: none;
 }
 
 #staffScheduleModal .studio-add-row {
   border: 1px dashed rgba(0, 181, 69, 0.42);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: #f7fff9;
-  color: #087231;
-  font-size: 11px;
+  color: var(--color-green-text);
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
@@ -858,11 +858,11 @@
 #recurringTrainingManageModal .training-card .pill {
   min-height: 40px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 0 14px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
   text-transform: none;
   box-shadow: none;
@@ -872,7 +872,7 @@
 #recurringTrainingModal > form > .pill.primary {
   border-color: var(--geist-accent);
   background: var(--geist-accent);
-  color: #06140a;
+  color: var(--color-on-green);
 }
 
 #staffScheduleModal .time-button:disabled,
@@ -911,7 +911,7 @@
 #recurringTrainingManageModal .section-head .eyebrow {
   color: var(--geist-mute);
   font-family: "Geist Mono", monospace;
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -931,7 +931,7 @@
   width: 38px;
   height: 38px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
 }
@@ -959,7 +959,7 @@
   align-items: center;
   gap: 14px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--geist-canvas);
   padding: 14px;
 }
@@ -973,31 +973,31 @@
 
 #recurringTrainingManageModal .training-card strong {
   color: var(--geist-ink);
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 600;
 }
 
 #recurringTrainingManageModal .training-card span,
 #recurringTrainingManageModal .training-card small {
   color: var(--geist-mute);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 400;
 }
 
 #recurringTrainingManageModal .training-card .danger-pill {
   min-width: 72px;
-  border-color: #ffd4d4;
-  background: #fff3f3;
-  color: #c50000;
+  border-color: var(--color-red-line);
+  background: var(--color-red-bg);
+  color: var(--color-red-text);
 }
 
 #recurringTrainingManageModal .empty-state {
   border: 1px dashed var(--geist-hairline);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--geist-canvas);
   color: var(--geist-mute);
   padding: 28px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 400;
   text-align: center;
 }
@@ -1015,7 +1015,7 @@
 /* Studio dropdown and date picker layers. */
 body:has(#studioView.active) .dropdown-layer {
   border: 1px solid var(--geist-hairline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--geist-elevated);
   padding: 6px;
   box-shadow: 0 2px 2px rgba(0, 0, 0, 0.04), 0 14px 32px -10px rgba(0, 0, 0, 0.24);
@@ -1023,10 +1023,10 @@ body:has(#studioView.active) .dropdown-layer {
 
 body:has(#studioView.active) .dropdown-option {
   min-height: 38px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   color: var(--geist-body);
   padding: 0 10px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
@@ -1042,7 +1042,7 @@ body:has(#studioView.active) .dropdown-option.selected i {
 
 body:has(#studioView.active) .date-picker-card {
   border: 1px solid var(--geist-hairline);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 16px;
@@ -1059,23 +1059,23 @@ body:has(#studioView.active) .date-picker-top button,
 body:has(#studioView.active) .date-picker-bottom button {
   min-height: 36px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
 body:has(#studioView.active) .date-picker-top button {
   width: 36px;
   height: 36px;
-  font-size: 20px;
+  font-size: var(--text-3xl);
 }
 
 body:has(#studioView.active) .date-picker-weekdays {
   color: var(--geist-mute);
   font-family: "Geist Mono", monospace;
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 500;
 }
 
@@ -1084,10 +1084,10 @@ body:has(#studioView.active) .date-picker-days {
 }
 
 body:has(#studioView.active) .date-picker-days button {
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: transparent;
   color: var(--geist-body);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
@@ -1102,14 +1102,14 @@ body:has(#studioView.active) .date-picker-days button.muted {
 }
 
 body:has(#studioView.active) .date-picker-days button.today {
-  box-shadow: 0 0 0 1px #c9c9c9 inset;
+  box-shadow: 0 0 0 1px var(--color-gray-400) inset;
 }
 
 body:has(#studioView.active) .date-picker-days button.selected,
 body:has(#studioView.active) .date-picker-bottom [data-date-today] {
   border-color: var(--geist-accent);
   background: var(--geist-accent);
-  color: #06140a;
+  color: var(--color-on-green);
   box-shadow: none;
   font-weight: 600;
 }
@@ -1152,7 +1152,7 @@ body:has(#studioView.active) .date-picker-bottom {
   #recurringTrainingManageModal .recurring-training-manage-card {
     width: 100%;
     max-height: calc(100vh - 24px);
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
     padding: 20px 16px;
   }
 
@@ -1190,7 +1190,7 @@ body:has(#studioView.active) .date-picker-bottom {
   max-height: calc(100dvh - 48px);
   gap: 14px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 24px;
@@ -1206,7 +1206,7 @@ body:has(#studioView.active) .date-picker-bottom {
 #studioTelegramModal .studio-telegram-intro {
   margin: 0;
   color: var(--geist-mute);
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.6;
 }
 
@@ -1221,7 +1221,7 @@ body:has(#studioView.active) .date-picker-bottom {
 #studioTelegramModal .studio-rule-summary,
 #studioTelegramModal .studio-rule-editor {
   border: 1px solid var(--geist-hairline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--geist-canvas);
 }
 
@@ -1253,7 +1253,7 @@ body:has(#studioView.active) .date-picker-bottom {
   max-width: 220px;
   overflow: hidden;
   color: var(--geist-ink);
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 650;
   text-overflow: ellipsis;
 }
@@ -1261,11 +1261,11 @@ body:has(#studioView.active) .date-picker-bottom {
 #studioTelegramModal .studio-rule-summary-main > span {
   flex: 0 0 auto;
   border: 1px solid var(--geist-hairline);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--geist-elevated);
   color: var(--geist-mute);
   padding: 4px 8px;
-  font-size: 10px;
+  font-size: var(--text-2xs);
   line-height: 1;
 }
 
@@ -1278,18 +1278,18 @@ body:has(#studioView.active) .date-picker-bottom {
 #studioTelegramModal .studio-rule-summary-actions button {
   min-height: 30px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
   padding: 0 10px;
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 600;
 }
 
 #studioTelegramModal .studio-rule-summary-actions button.danger {
   border-color: #ffd2d2;
   background: #fff7f7;
-  color: #c50000;
+  color: var(--color-red-text);
 }
 
 #studioTelegramModal .studio-rule-editor {
@@ -1314,13 +1314,13 @@ body:has(#studioView.active) .date-picker-bottom {
 #studioTelegramModal .studio-rule-grid > label,
 #studioTelegramModal .studio-rule-everyday > span {
   color: var(--geist-mute);
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 500;
 }
 
 #studioTelegramModal .studio-rule-editor > header strong {
   color: var(--geist-ink);
-  font-size: 14px;
+  font-size: var(--text-lg);
   font-weight: 600;
 }
 
@@ -1328,10 +1328,10 @@ body:has(#studioView.active) .date-picker-bottom {
   width: 30px;
   height: 30px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: transparent;
   color: var(--geist-mute);
-  font-size: 20px;
+  font-size: var(--text-3xl);
 }
 
 .studio-switch {
@@ -1361,7 +1361,7 @@ body:has(#studioView.active) .date-picker-bottom {
   inset: 0;
   display: block;
   border: 1px solid #c7c7c7;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #d8d8d8;
   transition: background 160ms ease, border-color 160ms ease;
 }
@@ -1374,7 +1374,7 @@ body:has(#studioView.active) .date-picker-bottom {
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-white);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
   transition: transform 160ms ease;
 }
@@ -1408,13 +1408,13 @@ body:has(#studioView.active) .date-picker-bottom {
 
 .studio-switch-row > span:first-child strong {
   color: var(--geist-ink);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 .studio-switch-row > span:first-child small {
   color: var(--geist-mute);
-  font-size: 10px;
+  font-size: var(--text-2xs);
   line-height: 1.45;
 }
 
@@ -1438,12 +1438,12 @@ body:has(#studioView.active) .date-picker-bottom {
   min-width: 0;
   min-height: 40px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 0 10px;
   font: inherit;
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 
 #studioTelegramModal .studio-telegram-dropdown {
@@ -1455,12 +1455,12 @@ body:has(#studioView.active) .date-picker-bottom {
   min-width: 0;
   min-height: 42px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 0 11px;
   font-family: "Geist", "Inter", Arial, sans-serif;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 400;
   box-shadow: none;
 }
@@ -1486,11 +1486,11 @@ body:has(#studioView.active) .date-picker-bottom {
   display: flex;
   align-items: center;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
   padding: 0 10px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
@@ -1504,7 +1504,7 @@ body:has(#studioView.active) .date-picker-bottom {
 
 #studioTelegramModal .studio-rule-editor-options > label {
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   padding: 11px;
 }
@@ -1514,7 +1514,7 @@ body:has(#studioView.active) .date-picker-bottom {
   display: grid;
   gap: 6px;
   color: var(--geist-mute);
-  font-size: 10px;
+  font-size: var(--text-2xs);
 }
 
 #studioTelegramModal .studio-rule-notice textarea {
@@ -1527,7 +1527,7 @@ body:has(#studioView.active) .date-picker-bottom {
 #studioTelegramModal .studio-rule-notice > small {
   justify-self: end;
   color: var(--geist-mute);
-  font-size: 9px;
+  font-size: var(--text-3xs);
 }
 
 #studioTelegramModal .studio-rule-editor > footer {
@@ -1541,17 +1541,17 @@ body:has(#studioView.active) .date-picker-bottom {
   min-width: 80px;
   min-height: 36px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
 #studioTelegramModal .studio-rule-editor > footer button.primary {
   border-color: #00c95b;
-  background: #00ed64;
-  color: #06140a;
+  background: var(--color-green);
+  color: var(--color-on-green);
 }
 
 #studioTelegramModal .studio-telegram-empty {
@@ -1561,7 +1561,7 @@ body:has(#studioView.active) .date-picker-bottom {
   align-content: center;
   gap: 5px;
   border: 1px dashed var(--geist-hairline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   color: var(--geist-mute);
   text-align: center;
 }
@@ -1572,20 +1572,20 @@ body:has(#studioView.active) .date-picker-bottom {
 
 #studioTelegramModal .studio-telegram-empty strong {
   color: var(--geist-ink);
-  font-size: 14px;
+  font-size: var(--text-lg);
 }
 
 #studioTelegramModal .studio-telegram-empty small,
 #studioTelegramModal .studio-telegram-message {
   color: var(--geist-mute);
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 
 #studioTelegramModal .studio-telegram-add {
   justify-self: start;
   min-height: 40px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   box-shadow: none;
@@ -1604,7 +1604,7 @@ body:has(#studioView.active) .date-picker-bottom {
   min-width: 112px;
   min-height: 40px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   box-shadow: none;
@@ -1612,8 +1612,8 @@ body:has(#studioView.active) .date-picker-bottom {
 
 #studioTelegramModal .studio-modal-actions .pill.primary {
   border-color: #00c95b;
-  background: #00ed64;
-  color: #06140a;
+  background: var(--color-green);
+  color: var(--color-on-green);
 }
 
 #staffEventDetailModal .event-detail-card:has(.studio-event-telegram) .event-detail {
@@ -1627,7 +1627,7 @@ body:has(#studioView.active) .date-picker-bottom {
   grid-template-columns: 1fr;
   gap: 10px;
   border: 1px solid #b8eacb;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: #f3fff7;
   padding: 14px;
 }
@@ -1655,20 +1655,20 @@ body:has(#studioView.active) .date-picker-bottom {
   align-items: center;
   gap: 9px;
   color: var(--geist-body);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   cursor: pointer;
 }
 
 #staffEventDetailModal .studio-event-telegram strong {
   color: var(--geist-ink);
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 
 #staffEventDetailModal .studio-event-telegram small,
 #staffEventDetailModal .studio-event-telegram label {
   color: var(--geist-mute);
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 
 #staffEventDetailModal .studio-event-telegram label:last-of-type {
@@ -1685,8 +1685,8 @@ body:has(#studioView.active) .date-picker-bottom {
 
 #staffEventDetailModal .event-detail-actions .telegram-pill {
   border-color: #00c95b;
-  background: #00ed64;
-  color: #06140a;
+  background: var(--color-green);
+  color: var(--color-on-green);
 }
 
 body[data-theme="dark"] #studioTelegramModal .studio-rule-summary-actions button.danger {
@@ -1781,11 +1781,11 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
   #studioView #studioTelegramManageBtn {
     min-height: 38px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 12px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
     letter-spacing: 0;
     text-transform: none;
@@ -1809,7 +1809,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
   width: min(960px, 100%);
   max-height: calc(100dvh - 48px);
   gap: 16px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 22px;
   box-shadow: 0 2px 2px rgba(0, 0, 0, 0.04), 0 18px 44px -18px rgba(0, 0, 0, 0.28);
 }
@@ -1824,7 +1824,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
   margin: 0 0 5px;
   color: var(--geist-mute);
   font-family: "Geist Mono", monospace;
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1844,10 +1844,10 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
   min-width: 36px;
   height: 36px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
-  font-size: 20px;
+  font-size: var(--text-3xl);
   box-shadow: none;
 }
 
@@ -1859,7 +1859,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
 #studioTelegramModal .studio-telegram-intro {
   max-width: 760px;
   color: var(--geist-body);
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.6;
 }
 
@@ -1869,7 +1869,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
   align-items: center;
   gap: 14px;
   border: 1px solid color-mix(in srgb, var(--geist-accent) 24%, var(--geist-hairline));
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: color-mix(in srgb, var(--geist-accent) 5%, var(--geist-elevated));
   padding: 12px 14px;
 }
@@ -1883,13 +1883,13 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
 
 #studioTelegramModal .studio-global-fixed-notice strong {
   color: var(--geist-ink);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 #studioTelegramModal .studio-global-fixed-notice small {
   color: var(--geist-mute);
-  font-size: 9px;
+  font-size: var(--text-3xs);
   line-height: 1.45;
 }
 
@@ -1897,12 +1897,12 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
   width: 100%;
   min-height: 64px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 9px 10px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-style: normal;
   font-weight: 400;
   line-height: 1.5;
@@ -1921,7 +1921,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
 
 #studioTelegramModal .studio-rule-summary,
 #studioTelegramModal .studio-rule-editor {
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--geist-elevated);
 }
 
@@ -1931,7 +1931,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
 }
 
 #studioTelegramModal .studio-rule-summary-main strong {
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 600;
 }
 
@@ -1939,14 +1939,14 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
   border-radius: 100px;
   background: var(--geist-canvas);
   padding: 5px 8px;
-  font-size: 10px;
+  font-size: var(--text-2xs);
 }
 
 #studioTelegramModal .studio-rule-summary-actions button,
 #studioTelegramModal .studio-rule-editor > footer button {
   min-height: 34px;
-  border-radius: 6px;
-  font-size: 11px;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-xs);
   letter-spacing: 0;
   text-transform: none;
   box-shadow: none;
@@ -1979,7 +1979,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
 #studioTelegramModal .studio-rule-everyday,
 #studioTelegramModal .studio-rule-notice {
   color: var(--geist-body);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 500;
 }
 
@@ -1988,12 +1988,12 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
 #staffEventDetailModal .studio-event-telegram textarea {
   min-height: 42px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 0 11px;
   font-family: "Geist", "Inter", Arial, sans-serif;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 400;
   letter-spacing: 0;
   box-shadow: none;
@@ -2017,7 +2017,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
 #studioTelegramModal .studio-rule-editor-options > label {
   min-height: 138px;
   height: 100%;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--geist-elevated);
   padding: 13px;
 }
@@ -2036,13 +2036,13 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
 
 #studioTelegramModal .studio-calltime-option strong {
   color: var(--geist-ink);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 #studioTelegramModal .studio-calltime-option small {
   color: var(--geist-mute);
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 400;
   line-height: 1.45;
 }
@@ -2058,12 +2058,12 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
   min-width: 0;
   height: 42px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 0 34px 0 11px;
   font-family: "Geist", "Inter", Arial, sans-serif;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
   box-shadow: none;
   outline: none;
@@ -2083,7 +2083,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
 #studioTelegramModal .studio-telegram-add {
   min-height: 38px;
   padding: 0 12px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -2103,7 +2103,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
   min-width: 104px;
   min-height: 40px;
   padding: 0 14px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -2116,7 +2116,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
 #staffEventDetailModal .studio-event-telegram {
   gap: 12px;
   border-color: var(--geist-hairline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--geist-elevated);
   padding: 16px;
 }
@@ -2140,14 +2140,14 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
 }
 
 #staffEventDetailModal .studio-event-telegram strong {
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 600;
 }
 
 #staffEventDetailModal .studio-event-telegram small,
 #staffEventDetailModal .studio-event-telegram label {
   color: var(--geist-mute);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 500;
 }
 
@@ -2163,21 +2163,21 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
   display: grid;
   gap: 5px;
   border: 1px solid color-mix(in srgb, var(--geist-accent) 28%, var(--geist-hairline));
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: color-mix(in srgb, var(--geist-accent) 7%, var(--geist-elevated));
   padding: 11px 12px;
 }
 
 #staffEventDetailModal .studio-auto-fixed-notice > span {
   color: var(--geist-ink);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
 }
 
 #staffEventDetailModal .studio-auto-fixed-notice > p {
   margin: 0;
   color: var(--geist-body);
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.55;
   white-space: pre-wrap;
 }
@@ -2185,7 +2185,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram {
 #staffEventDetailModal .studio-auto-fixed-notice > small {
   margin: 0;
   color: var(--geist-mute);
-  font-size: 10px;
+  font-size: var(--text-2xs);
 }
 
 #staffEventDetailModal .event-detail-actions .telegram-pill {
@@ -2199,12 +2199,12 @@ body[data-theme="dark"] #studioTelegramModal .studio-rule-editor-options > label
 body[data-theme="dark"] #studioTelegramModal .studio-global-fixed-notice,
 body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram,
 body[data-theme="dark"] #staffEventDetailModal .studio-auto-fixed-notice {
-  border-color: #29302c;
-  background: #111512;
+  border-color: var(--color-dark-line);
+  background: var(--color-dark-surface);
 }
 
 body[data-theme="dark"] #studioTelegramModal .studio-rule-editor {
-  border-color: #29302c;
+  border-color: var(--color-dark-line);
   background: #0b0f0d;
 }
 
@@ -2214,14 +2214,14 @@ body[data-theme="dark"] #studioTelegramModal .studio-global-fixed-notice textare
 body[data-theme="dark"] #studioTelegramModal .custom-select.studio-telegram-select,
 body[data-theme="dark"] #staffEventDetailModal .studio-inline-calltime select,
 body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram textarea {
-  border-color: #29302c;
+  border-color: var(--color-dark-line);
   background: #0b0f0d;
-  color: #f2f5f3;
+  color: var(--color-dark-text);
 }
 
 body[data-theme="dark"] #studioTelegramModal :is(.section-head h2, .studio-rule-summary-main strong, .studio-rule-editor > header strong, .studio-rule-everyday strong, .studio-switch-row strong, .studio-telegram-empty strong, .studio-global-fixed-notice strong),
 body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram strong {
-  color: #f2f5f3;
+  color: var(--color-dark-text);
 }
 
 body[data-theme="dark"] #studioTelegramModal :is(.studio-telegram-intro, .studio-rule-grid > label, .studio-rule-everyday, .studio-rule-notice, .studio-rule-summary-main > span, .studio-telegram-message),
@@ -2231,7 +2231,7 @@ body[data-theme="dark"] #staffEventDetailModal .studio-event-telegram :is(small,
 
 body[data-theme="dark"] #studioTelegramModal :is(#closeStudioTelegramBtn, .studio-rule-summary-actions button, .studio-rule-editor > footer button, .studio-telegram-add, .studio-modal-actions .pill),
 body[data-theme="dark"] #studioTelegramModal .studio-rule-summary-main > span {
-  border-color: #29302c;
+  border-color: var(--color-dark-line);
   background: #151a17;
   color: #d8ddda;
 }
@@ -2239,9 +2239,9 @@ body[data-theme="dark"] #studioTelegramModal .studio-rule-summary-main > span {
 body[data-theme="dark"] #studioTelegramModal .studio-modal-actions .pill.primary,
 body[data-theme="dark"] #studioTelegramModal .studio-rule-editor > footer button.primary,
 body[data-theme="dark"] #staffEventDetailModal .event-detail-actions .telegram-pill {
-  border-color: #00ed64;
-  background: #00ed64;
-  color: #06140a;
+  border-color: var(--color-green);
+  background: var(--color-green);
+  color: var(--color-on-green);
 }
 
 #studioTelegramPreviewModal {
@@ -2279,7 +2279,7 @@ body[data-theme="dark"] #staffEventDetailModal .event-detail-actions .telegram-p
   margin: 0 0 4px;
   color: var(--geist-mute);
   font-family: "Geist Mono", monospace;
-  font-size: 9px;
+  font-size: var(--text-3xs);
   font-weight: 500;
 }
 
@@ -2290,7 +2290,7 @@ body[data-theme="dark"] #staffEventDetailModal .event-detail-actions .telegram-p
 
 #studioTelegramPreviewModal .studio-telegram-preview-card h2 {
   color: var(--geist-ink);
-  font-size: 20px;
+  font-size: var(--text-3xl);
   font-weight: 600;
   letter-spacing: -0.5px;
 }
@@ -2298,7 +2298,7 @@ body[data-theme="dark"] #staffEventDetailModal .event-detail-actions .telegram-p
 #studioTelegramPreviewModal .studio-telegram-preview-card > header p:last-child {
   margin-top: 4px;
   color: var(--geist-mute);
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 
 #studioTelegramPreviewModal #closeStudioTelegramPreviewBtn {
@@ -2306,10 +2306,10 @@ body[data-theme="dark"] #staffEventDetailModal .event-detail-actions .telegram-p
   min-width: 36px;
   height: 36px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
-  font-size: 20px;
+  font-size: var(--text-3xl);
 }
 
 #studioTelegramPreviewModal #studioTelegramPreviewContent {
@@ -2317,12 +2317,12 @@ body[data-theme="dark"] #staffEventDetailModal .event-detail-actions .telegram-p
   overflow: auto;
   margin: 0;
   border: 1px solid var(--geist-hairline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--geist-canvas);
   color: var(--geist-ink);
   padding: 16px;
   font-family: "Geist", "Inter", Arial, sans-serif;
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.65;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -2330,8 +2330,8 @@ body[data-theme="dark"] #staffEventDetailModal .event-detail-actions .telegram-p
 
 #studioTelegramPreviewModal .studio-telegram-preview-message {
   min-height: 16px;
-  color: #c50000;
-  font-size: 10px;
+  color: var(--color-red-text);
+  font-size: var(--text-2xs);
 }
 
 #studioTelegramPreviewModal .studio-telegram-preview-card > footer {
@@ -2344,32 +2344,32 @@ body[data-theme="dark"] #staffEventDetailModal .event-detail-actions .telegram-p
   min-width: 112px;
   min-height: 42px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-ink);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 #studioTelegramPreviewModal .studio-telegram-preview-card > footer button.primary {
   border-color: var(--geist-accent);
   background: var(--geist-accent);
-  color: #06140a;
+  color: var(--color-on-green);
 }
 
 body[data-theme="dark"] #studioTelegramPreviewModal .studio-telegram-preview-card {
-  border-color: #29302c;
+  border-color: var(--color-dark-line);
   background: #0b0f0d;
 }
 
 body[data-theme="dark"] #studioTelegramPreviewModal :is(#closeStudioTelegramPreviewBtn, #studioTelegramPreviewContent, .studio-telegram-preview-card > footer button) {
-  border-color: #29302c;
-  background: #111512;
-  color: #f2f5f3;
+  border-color: var(--color-dark-line);
+  background: var(--color-dark-surface);
+  color: var(--color-dark-text);
 }
 
 body[data-theme="dark"] #studioTelegramPreviewModal .studio-telegram-preview-card h2 {
-  color: #f2f5f3;
+  color: var(--color-dark-text);
 }
 
 @media (max-width: 900px) {
@@ -2395,7 +2395,7 @@ body[data-theme="dark"] #studioTelegramPreviewModal .studio-telegram-preview-car
   }
 
   #studioTelegramModal .section-head h2 {
-    font-size: 20px;
+    font-size: var(--text-3xl);
     line-height: 28px;
     letter-spacing: -0.5px;
   }
@@ -2462,12 +2462,12 @@ body[data-theme="dark"] #studioTelegramPreviewModal .studio-telegram-preview-car
 @media (min-width: 769px) {
   body[data-theme="dark"] #studioView :is(.studio-week-event, .studio-week-event.typed) {
     border-color: color-mix(in srgb, var(--studio-type-color) 64%, #39423d);
-    background: color-mix(in srgb, var(--studio-type-color) 20%, #111512);
-    color: #f2f5f3;
+    background: color-mix(in srgb, var(--studio-type-color) 20%, var(--color-dark-surface));
+    color: var(--color-dark-text);
   }
 
   body[data-theme="dark"] #studioView :is(.studio-week-event, .studio-week-event.typed):hover {
-    background: color-mix(in srgb, var(--studio-type-color) 28%, #111512);
+    background: color-mix(in srgb, var(--studio-type-color) 28%, var(--color-dark-surface));
   }
 
   body[data-theme="dark"] #studioView .studio-week-event span {
@@ -2480,11 +2480,11 @@ body[data-theme="dark"] #studioTelegramPreviewModal .studio-telegram-preview-car
 
   body[data-theme="dark"] #studioView :is(.studio-month-event, .studio-month-event.typed) {
     border-color: color-mix(in srgb, var(--studio-type-color) 64%, #39423d);
-    background: color-mix(in srgb, var(--studio-type-color) 20%, #111512);
-    color: #f2f5f3;
+    background: color-mix(in srgb, var(--studio-type-color) 20%, var(--color-dark-surface));
+    color: var(--color-dark-text);
   }
 
   body[data-theme="dark"] #studioView :is(.studio-month-event, .studio-month-event.typed):hover {
-    background: color-mix(in srgb, var(--studio-type-color) 28%, #111512);
+    background: color-mix(in srgb, var(--studio-type-color) 28%, var(--color-dark-surface));
   }
 }

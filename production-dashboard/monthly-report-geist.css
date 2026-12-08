@@ -4,7 +4,7 @@
  */
 
 #adminView .monthly-report-manager {
-  --report-accent: var(--geist-accent, #00ed64);
+  --report-accent: var(--geist-accent, var(--color-green));
   --report-accent-ink: #063516;
   --report-radius-control: 6px;
   --report-radius-card: 12px;
@@ -13,7 +13,7 @@
   max-width: 1440px;
   margin: 0 auto;
   padding: 24px;
-  color: var(--geist-ink, #171717);
+  color: var(--geist-ink, var(--color-gray-900));
 }
 
 /* Step navigation */
@@ -21,9 +21,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
   overflow: visible;
-  border: 1px solid var(--geist-hairline, #ebebeb);
+  border: 1px solid var(--geist-hairline, var(--color-gray-200));
   border-radius: var(--report-radius-card);
-  background: var(--geist-elevated, #fff);
+  background: var(--geist-elevated, var(--color-white));
   padding: 8px;
   box-shadow: var(--report-shadow);
 }
@@ -37,21 +37,21 @@
   grid-template-columns: 30px minmax(0, 1fr);
   gap: 10px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   padding: 0 14px;
   transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 
 #adminView .monthly-report-stepper > button:not(:disabled):hover {
-  background: var(--geist-soft, #f2f2f2);
+  background: var(--geist-soft, var(--color-gray-100));
 }
 
 #adminView .monthly-report-stepper > button > i {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--geist-soft, #f2f2f2);
-  font-size: 11px;
+  background: var(--geist-soft, var(--color-gray-100));
+  font-size: var(--text-xs);
   box-shadow: none;
 }
 
@@ -60,18 +60,18 @@
 }
 
 #adminView .monthly-report-stepper > button strong {
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 600;
   letter-spacing: -0.2px;
 }
 
 #adminView .monthly-report-stepper > button small {
-  font-size: 10px;
+  font-size: var(--text-2xs);
 }
 
 #adminView .monthly-report-stepper > button.is-current {
-  border-color: color-mix(in srgb, var(--report-accent) 42%, var(--geist-hairline, #ebebeb));
-  background: color-mix(in srgb, var(--report-accent) 9%, var(--geist-elevated, #fff));
+  border-color: color-mix(in srgb, var(--report-accent) 42%, var(--geist-hairline, var(--color-gray-200)));
+  background: color-mix(in srgb, var(--report-accent) 9%, var(--geist-elevated, var(--color-white)));
 }
 
 #adminView .monthly-report-stepper > button.is-current > i {
@@ -82,9 +82,9 @@
 }
 
 #adminView .monthly-report-stepper > button.is-complete > i {
-  border-color: color-mix(in srgb, var(--report-accent) 48%, var(--geist-hairline, #ebebeb));
-  background: color-mix(in srgb, var(--report-accent) 14%, var(--geist-elevated, #fff));
-  color: color-mix(in srgb, var(--report-accent) 68%, var(--geist-ink, #171717));
+  border-color: color-mix(in srgb, var(--report-accent) 48%, var(--geist-hairline, var(--color-gray-200)));
+  background: color-mix(in srgb, var(--report-accent) 14%, var(--geist-elevated, var(--color-white)));
+  color: color-mix(in srgb, var(--report-accent) 68%, var(--geist-ink, var(--color-gray-900)));
 }
 
 /* Common controls */
@@ -92,21 +92,21 @@
   min-height: 42px;
   border-radius: var(--report-radius-control);
   padding: 0 15px;
-  font-size: 13px;
+  font-size: var(--text-md);
   font-weight: 600;
   letter-spacing: -0.15px;
   box-shadow: none;
 }
 
 #adminView .monthly-report-manager .pill.ghost {
-  border: 1px solid var(--geist-hairline, #ebebeb);
-  background: var(--geist-elevated, #fff);
-  color: var(--geist-ink, #171717);
+  border: 1px solid var(--geist-hairline, var(--color-gray-200));
+  background: var(--geist-elevated, var(--color-white));
+  color: var(--geist-ink, var(--color-gray-900));
 }
 
 #adminView .monthly-report-manager .pill.ghost:hover {
   border-color: var(--geist-faint, #a1a1a1);
-  background: var(--geist-soft, #f2f2f2);
+  background: var(--geist-soft, var(--color-gray-100));
 }
 
 #adminView .monthly-report-manager .pill.primary {
@@ -116,13 +116,13 @@
 }
 
 #adminView .monthly-report-manager .pill.primary:hover {
-  border-color: color-mix(in srgb, var(--report-accent) 82%, #000);
-  background: color-mix(in srgb, var(--report-accent) 90%, #000);
+  border-color: color-mix(in srgb, var(--report-accent) 82%, var(--color-black));
+  background: color-mix(in srgb, var(--report-accent) 90%, var(--color-black));
 }
 
 #adminView .monthly-report-manager .pill:disabled {
-  border-color: var(--geist-hairline, #ebebeb);
-  background: var(--geist-soft, #f2f2f2);
+  border-color: var(--geist-hairline, var(--color-gray-200));
+  background: var(--geist-soft, var(--color-gray-100));
   color: var(--geist-faint, #a1a1a1);
   opacity: 1;
 }
@@ -134,9 +134,9 @@
 
 #adminView .monthly-report-toolbar {
   min-height: 64px;
-  border: 1px solid var(--geist-hairline, #ebebeb);
+  border: 1px solid var(--geist-hairline, var(--color-gray-200));
   border-radius: var(--report-radius-card);
-  background: var(--geist-elevated, #fff);
+  background: var(--geist-elevated, var(--color-white));
   padding: 10px 12px;
   box-shadow: var(--report-shadow);
 }
@@ -149,18 +149,18 @@
 #adminView .monthly-report-toolbar label,
 #adminView .monthly-report-month-control {
   gap: 7px;
-  color: var(--geist-mute, #8f8f8f);
-  font-size: 11px;
+  color: var(--geist-mute, var(--color-gray-500));
+  font-size: var(--text-xs);
   font-weight: 500;
 }
 
 #adminView .monthly-report-month-trigger {
   min-width: 196px;
   min-height: 42px;
-  border-color: var(--geist-hairline, #ebebeb);
+  border-color: var(--geist-hairline, var(--color-gray-200));
   border-radius: var(--report-radius-control);
   padding: 0 12px;
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 
 #adminView .monthly-report-month-trigger:hover,
@@ -176,7 +176,7 @@
 
 #adminView .monthly-report-month-popover {
   width: 300px;
-  border-color: var(--geist-hairline, #ebebeb);
+  border-color: var(--geist-hairline, var(--color-gray-200));
   border-radius: var(--report-radius-card);
   box-shadow: 0 2px 2px rgba(0, 0, 0, 0.04), 0 12px 28px -8px rgba(0, 0, 0, 0.18);
 }
@@ -187,16 +187,16 @@
 }
 
 #adminView .monthly-report-month-popover > header strong {
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 
 #adminView .monthly-report-month-popover > header button {
   width: 32px;
   height: 32px;
-  border: 1px solid var(--geist-hairline, #ebebeb);
+  border: 1px solid var(--geist-hairline, var(--color-gray-200));
   border-radius: var(--report-radius-control);
-  background: var(--geist-elevated, #fff);
-  font-size: 18px;
+  background: var(--geist-elevated, var(--color-white));
+  font-size: var(--text-2xl);
 }
 
 #adminView .monthly-report-month-grid {
@@ -207,7 +207,7 @@
 #adminView .monthly-report-month-grid button {
   min-height: 40px;
   border-radius: var(--report-radius-control);
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 
 #adminView .monthly-report-month-grid button.selected {
@@ -217,13 +217,13 @@
 }
 
 #adminView .monthly-report-month-popover > footer button {
-  color: color-mix(in srgb, var(--report-accent) 68%, var(--geist-ink, #171717));
-  font-size: 11px;
+  color: color-mix(in srgb, var(--report-accent) 68%, var(--geist-ink, var(--color-gray-900)));
+  font-size: var(--text-xs);
 }
 
 /* Summary and notices */
 #adminView .monthly-report-source-summary {
-  border-color: var(--geist-hairline, #ebebeb);
+  border-color: var(--geist-hairline, var(--color-gray-200));
   border-radius: var(--report-radius-card);
   box-shadow: var(--report-shadow);
 }
@@ -236,34 +236,34 @@
 }
 
 #adminView .monthly-report-source-summary span {
-  color: var(--geist-mute, #8f8f8f);
-  font-size: 11px;
+  color: var(--geist-mute, var(--color-gray-500));
+  font-size: var(--text-xs);
 }
 
 #adminView .monthly-report-source-summary b {
-  font-size: 22px;
+  font-size: var(--text-4xl);
   font-weight: 600;
   letter-spacing: -0.6px;
 }
 
 #adminView .monthly-report-notice {
   min-height: 44px;
-  border-color: var(--geist-hairline, #ebebeb);
-  border-radius: 8px;
-  background: var(--geist-soft, #f2f2f2);
+  border-color: var(--geist-hairline, var(--color-gray-200));
+  border-radius: var(--radius-sm);
+  background: var(--geist-soft, var(--color-gray-100));
   padding: 11px 14px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.5;
 }
 
 #adminView .monthly-report-notice strong {
   flex: 0 0 auto;
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 
 #adminView .monthly-report-notice.is-gpt {
-  border-color: color-mix(in srgb, var(--report-accent) 35%, var(--geist-hairline, #ebebeb));
-  background: color-mix(in srgb, var(--report-accent) 8%, var(--geist-elevated, #fff));
+  border-color: color-mix(in srgb, var(--report-accent) 35%, var(--geist-hairline, var(--color-gray-200)));
+  background: color-mix(in srgb, var(--report-accent) 8%, var(--geist-elevated, var(--color-white)));
 }
 
 /* Prompt, source list and cards */
@@ -271,9 +271,9 @@
 #adminView .monthly-report-prompt-card,
 #adminView .monthly-report-output-card {
   overflow: hidden;
-  border-color: var(--geist-hairline, #ebebeb);
+  border-color: var(--geist-hairline, var(--color-gray-200));
   border-radius: var(--report-radius-card);
-  background: var(--geist-elevated, #fff);
+  background: var(--geist-elevated, var(--color-white));
   box-shadow: var(--report-shadow);
 }
 
@@ -291,7 +291,7 @@
 #adminView .monthly-report-card-head h3,
 #adminView .monthly-report-output-card h3 {
   margin-top: 3px;
-  color: var(--geist-ink, #171717);
+  color: var(--geist-ink, var(--color-gray-900));
   font-size: 17px;
   font-weight: 600;
   letter-spacing: -0.45px;
@@ -299,8 +299,8 @@
 
 #adminView .monthly-report-prompt-card summary > span,
 #adminView .monthly-report-card-head > small {
-  color: var(--geist-mute, #8f8f8f);
-  font-size: 11px;
+  color: var(--geist-mute, var(--color-gray-500));
+  font-size: var(--text-xs);
   line-height: 1.55;
 }
 
@@ -314,29 +314,29 @@
 }
 
 #adminView .monthly-report-prompt-card p {
-  font-size: 11px;
+  font-size: var(--text-xs);
   line-height: 1.6;
 }
 
 #adminView .monthly-report-prompt-card textarea {
   min-height: 220px;
-  border-color: var(--geist-hairline, #ebebeb);
-  border-radius: 8px;
-  background: var(--geist-canvas, #fafafa);
-  color: var(--geist-body, #4d4d4d);
+  border-color: var(--geist-hairline, var(--color-gray-200));
+  border-radius: var(--radius-sm);
+  background: var(--geist-canvas, var(--color-gray-50));
+  color: var(--geist-body, var(--color-gray-700));
   padding: 14px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.7;
 }
 
 #adminView .monthly-report-prompt-card textarea:focus {
-  border-color: color-mix(in srgb, var(--report-accent) 58%, var(--geist-hairline, #ebebeb));
+  border-color: color-mix(in srgb, var(--report-accent) 58%, var(--geist-hairline, var(--color-gray-200)));
   outline: 0;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--report-accent) 10%, transparent);
 }
 
 #adminView .monthly-report-prompt-card footer small {
-  font-size: 10px;
+  font-size: var(--text-2xs);
 }
 
 #adminView .monthly-report-preview-section {
@@ -349,34 +349,34 @@
 
 #adminView .monthly-report-preview-section h4 {
   margin-bottom: 4px;
-  font-size: 14px;
+  font-size: var(--text-lg);
 }
 
 #adminView .monthly-report-preview-section header small {
-  font-size: 10px;
+  font-size: var(--text-2xs);
   line-height: 1.45;
 }
 
 #adminView .monthly-report-section-actions > span,
 #adminView .monthly-report-type-group > header > aside > span,
 #adminView .monthly-report-document-editor header > span {
-  border: 1px solid var(--geist-hairline, #ebebeb);
-  background: var(--geist-elevated, #fff);
-  color: var(--geist-body, #4d4d4d);
-  font-size: 9px;
+  border: 1px solid var(--geist-hairline, var(--color-gray-200));
+  background: var(--geist-elevated, var(--color-white));
+  color: var(--geist-body, var(--color-gray-700));
+  font-size: var(--text-3xs);
 }
 
 #adminView .monthly-report-collapse-toggle {
   min-height: 30px;
   border-radius: var(--report-radius-control);
-  font-size: 9px;
+  font-size: var(--text-3xs);
 }
 
 #adminView .monthly-report-type-group,
 #adminView .monthly-report-task-group {
-  border-color: var(--geist-hairline, #ebebeb);
-  border-radius: 10px;
-  background: var(--geist-canvas, #fafafa);
+  border-color: var(--geist-hairline, var(--color-gray-200));
+  border-radius: var(--radius-md);
+  background: var(--geist-canvas, var(--color-gray-50));
 }
 
 #adminView .monthly-report-type-group {
@@ -385,25 +385,25 @@
 }
 
 #adminView .monthly-report-type-group > header strong {
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 
 #adminView .monthly-report-type-group > header small,
 #adminView .monthly-report-department-group > header :is(span, em) {
-  font-size: 10px;
+  font-size: var(--text-2xs);
 }
 
 #adminView .monthly-report-department-group > header strong {
-  font-size: 11px;
+  font-size: var(--text-xs);
 }
 
 #adminView .monthly-report-preview-item {
   min-height: 42px;
   grid-template-columns: 18px minmax(0, 1fr) auto;
   gap: 10px;
-  border-color: var(--geist-hairline, #ebebeb);
+  border-color: var(--geist-hairline, var(--color-gray-200));
   border-radius: 7px;
-  background: var(--geist-elevated, #fff);
+  background: var(--geist-elevated, var(--color-white));
   padding: 8px 11px;
 }
 
@@ -427,45 +427,45 @@
 }
 
 #adminView .monthly-report-preview-item > :is(input[type="text"], span) {
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.5;
 }
 
 #adminView .monthly-report-preview-item:focus-within {
-  border-color: color-mix(in srgb, var(--report-accent) 50%, var(--geist-hairline, #ebebeb));
+  border-color: color-mix(in srgb, var(--report-accent) 50%, var(--geist-hairline, var(--color-gray-200)));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--report-accent) 8%, transparent);
 }
 
 #adminView .monthly-report-owner-badge,
 #adminView .monthly-report-recurrence-badge {
-  border-color: var(--geist-hairline, #ebebeb);
-  background: var(--geist-soft, #f2f2f2);
-  color: var(--geist-body, #4d4d4d);
+  border-color: var(--geist-hairline, var(--color-gray-200));
+  background: var(--geist-soft, var(--color-gray-100));
+  color: var(--geist-body, var(--color-gray-700));
   padding: 3px 7px;
-  font-size: 9px;
+  font-size: var(--text-3xs);
 }
 
 #adminView .monthly-report-recurrence-badge {
-  border-color: color-mix(in srgb, var(--report-accent) 34%, var(--geist-hairline, #ebebeb));
-  background: color-mix(in srgb, var(--report-accent) 8%, var(--geist-elevated, #fff));
-  color: color-mix(in srgb, var(--report-accent) 66%, var(--geist-ink, #171717));
+  border-color: color-mix(in srgb, var(--report-accent) 34%, var(--geist-hairline, var(--color-gray-200)));
+  background: color-mix(in srgb, var(--report-accent) 8%, var(--geist-elevated, var(--color-white)));
+  color: color-mix(in srgb, var(--report-accent) 66%, var(--geist-ink, var(--color-gray-900)));
 }
 
 #adminView .monthly-report-stage-actions {
   min-height: 66px;
   gap: 10px;
-  border-top: 1px solid var(--geist-hairline, #ebebeb);
-  background: var(--geist-canvas, #fafafa);
+  border-top: 1px solid var(--geist-hairline, var(--color-gray-200));
+  background: var(--geist-canvas, var(--color-gray-50));
   padding: 12px 18px;
 }
 
 #adminView .monthly-report-stage-actions > span {
-  color: var(--geist-mute, #8f8f8f);
-  font-size: 11px;
+  color: var(--geist-mute, var(--color-gray-500));
+  font-size: var(--text-xs);
 }
 
 #adminView .monthly-report-stage-actions > span b {
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 
 /* Preview editors and output */
@@ -475,32 +475,32 @@
 }
 
 #adminView .monthly-report-document-editor {
-  border-color: var(--geist-hairline, #ebebeb);
-  border-radius: 10px;
-  background: var(--geist-elevated, #fff);
+  border-color: var(--geist-hairline, var(--color-gray-200));
+  border-radius: var(--radius-md);
+  background: var(--geist-elevated, var(--color-white));
 }
 
 #adminView .monthly-report-document-editor > header {
   min-height: 62px;
-  border-color: var(--geist-hairline, #ebebeb);
-  background: var(--geist-canvas, #fafafa);
+  border-color: var(--geist-hairline, var(--color-gray-200));
+  background: var(--geist-canvas, var(--color-gray-50));
   padding: 12px 14px;
 }
 
 #adminView .monthly-report-document-editor h4 {
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 
 #adminView .monthly-report-document-editor header small {
-  font-size: 10px;
+  font-size: var(--text-2xs);
 }
 
 #adminView .monthly-report-document-editor textarea {
   min-height: 210px;
-  background: var(--geist-elevated, #fff);
-  color: var(--geist-ink, #171717);
+  background: var(--geist-elevated, var(--color-white));
+  color: var(--geist-ink, var(--color-gray-900));
   padding: 15px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   line-height: 1.75;
 }
 
@@ -524,7 +524,7 @@
 
 #adminView .monthly-report-output-grid span,
 #adminView .monthly-report-output-file span {
-  font-size: 10px;
+  font-size: var(--text-2xs);
 }
 
 #adminView .monthly-report-output-grid strong {
@@ -537,7 +537,7 @@
 }
 
 #adminView .monthly-report-output-file strong {
-  font-size: 13px;
+  font-size: var(--text-md);
 }
 
 /* Generation feedback */
@@ -547,25 +547,25 @@
 
 #adminView .monthly-report-generation-card {
   max-width: 680px;
-  border-color: var(--geist-hairline, #ebebeb);
+  border-color: var(--geist-hairline, var(--color-gray-200));
   border-radius: var(--report-radius-card);
-  background: var(--geist-elevated, #fff);
+  background: var(--geist-elevated, var(--color-white));
   padding: 48px 42px 38px;
   box-shadow: var(--report-shadow);
 }
 
 #adminView .monthly-report-generation-copy h3 {
-  font-size: 22px;
+  font-size: var(--text-4xl);
   letter-spacing: -0.65px;
 }
 
 #adminView .monthly-report-generation-copy > p:last-child {
-  font-size: 12px;
+  font-size: var(--text-sm);
 }
 
 #adminView .monthly-report-progress {
   height: 7px;
-  background: var(--geist-soft, #f2f2f2);
+  background: var(--geist-soft, var(--color-gray-100));
 }
 
 #adminView .monthly-report-progress > i {
@@ -574,7 +574,7 @@
 
 #adminView .monthly-report-confirmation,
 #adminView .monthly-report-output-card {
-  border-color: var(--geist-hairline, #ebebeb);
+  border-color: var(--geist-hairline, var(--color-gray-200));
   box-shadow: var(--report-shadow);
 }
 
@@ -643,12 +643,12 @@ body[data-theme="dark"] #adminView .monthly-report-notice.is-gpt {
   #adminView .monthly-report-stepper > button > i {
     width: 24px;
     height: 24px;
-    font-size: 9px;
+    font-size: var(--text-3xs);
   }
 
   #adminView .monthly-report-stepper > button strong {
     overflow: hidden;
-    font-size: 11px;
+    font-size: var(--text-xs);
     text-overflow: ellipsis;
   }
 
@@ -685,7 +685,7 @@ body[data-theme="dark"] #adminView .monthly-report-notice.is-gpt {
   }
 
   #adminView .monthly-report-source-summary article:nth-child(odd) {
-    border-right: 1px solid var(--geist-hairline, #ebebeb);
+    border-right: 1px solid var(--geist-hairline, var(--color-gray-200));
   }
 
   #adminView .monthly-report-source-summary article:nth-child(even) {
@@ -698,7 +698,7 @@ body[data-theme="dark"] #adminView .monthly-report-notice.is-gpt {
   }
 
   #adminView .monthly-report-source-summary span {
-    font-size: 10px;
+    font-size: var(--text-2xs);
   }
 
   #adminView .monthly-report-source-summary b {
@@ -731,7 +731,7 @@ body[data-theme="dark"] #adminView .monthly-report-notice.is-gpt {
   #adminView .monthly-report-prompt-card h3,
   #adminView .monthly-report-card-head h3,
   #adminView .monthly-report-output-card h3 {
-    font-size: 16px;
+    font-size: var(--text-xl);
   }
 
   #adminView .monthly-report-prompt-card > div {
@@ -740,7 +740,7 @@ body[data-theme="dark"] #adminView .monthly-report-notice.is-gpt {
 
   #adminView .monthly-report-prompt-card textarea {
     min-height: 190px;
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
 
   #adminView .monthly-report-prompt-card footer {
@@ -803,7 +803,7 @@ body[data-theme="dark"] #adminView .monthly-report-notice.is-gpt {
   #adminView .monthly-report-document-editor textarea,
   #adminView .monthly-report-document-editor:first-child textarea {
     min-height: 260px;
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
 
   #adminView .monthly-report-output-card > header {

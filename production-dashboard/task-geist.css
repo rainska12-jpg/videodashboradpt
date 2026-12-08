@@ -22,7 +22,7 @@
     align-items: flex-end;
     min-height: 132px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-elevated);
     padding: 24px;
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.035);
@@ -32,7 +32,7 @@
     margin-bottom: 6px;
     color: var(--geist-mute);
     font-family: "Geist Mono", monospace;
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 500;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -49,7 +49,7 @@
   #tasksView .task-overview-hero p:last-child {
     margin-top: 4px;
     color: var(--geist-mute);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 400;
     line-height: 18px;
   }
@@ -57,18 +57,18 @@
   #tasksView .overview-hide-done {
     min-height: 40px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 12px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
   #tasksView .overview-hide-done:has(input:checked) {
     border-color: rgba(0, 237, 100, 0.34);
     background: var(--geist-accent-soft);
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   #tasksView .overview-hide-done input {
@@ -77,7 +77,7 @@
     min-width: 16px;
     height: 16px;
     min-height: 16px;
-    border: 1px solid #c9c9c9;
+    border: 1px solid var(--color-gray-400);
     border-radius: 4px;
     background: var(--geist-elevated);
   }
@@ -94,7 +94,7 @@
   #tasksView .task-stat {
     min-height: 108px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-elevated);
     color: var(--geist-ink);
     padding: 16px;
@@ -105,14 +105,14 @@
   #tasksView .task-overview-group h3 span {
     width: 24px;
     height: 24px;
-    border-radius: 6px;
-    font-size: 12px;
+    border-radius: var(--radius-xs);
+    font-size: var(--text-sm);
     font-weight: 600;
   }
 
   #tasksView .task-stat strong {
     color: var(--geist-body);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -128,7 +128,7 @@
   #tasksView .task-stat.overdue span,
   #tasksView .task-overview-group.overdue h3 span {
     background: #ffe8e8;
-    color: #c50000;
+    color: var(--color-red-text);
   }
 
   #tasksView .task-stat.today span,
@@ -149,7 +149,7 @@
   #tasksView .task-overview-group.later h3 span,
   #tasksView .task-overview-group.done h3 span {
     background: #dffbea;
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   #tasksView .task-overview-controls,
@@ -181,11 +181,11 @@
   #tasksView .task-overview-filters .record-control {
     min-height: 38px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 12px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -197,7 +197,7 @@
   #tasksView .task-overview-filters .record-control.active {
     border-color: rgba(0, 237, 100, 0.34);
     background: var(--geist-accent-soft);
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   #tasksView .task-overview-search {
@@ -207,7 +207,7 @@
     gap: 8px;
     min-height: 40px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-canvas);
     padding: 0 12px;
   }
@@ -235,7 +235,7 @@
     background: transparent;
     color: var(--geist-ink);
     padding: 0;
-    font-size: 12px;
+    font-size: var(--text-sm);
     box-shadow: none;
     outline: none;
   }
@@ -248,12 +248,12 @@
   #tasksView .task-filter-trigger {
     min-height: 40px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     box-shadow: none;
     font-family: "Geist", "Inter", Arial, sans-serif;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -271,7 +271,7 @@
 
   #tasksView .task-overview-sort .custom-select i {
     color: var(--geist-mute);
-    font-size: 14px;
+    font-size: var(--text-lg);
     font-style: normal;
   }
 
@@ -289,12 +289,12 @@
   #tasksView .task-filter-trigger.active {
     border-color: rgba(0, 237, 100, 0.34);
     background: var(--geist-accent-soft);
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   body:has(#tasksView.active) .dropdown-layer {
     border: 1px solid var(--geist-hairline);
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     background: var(--geist-elevated);
     padding: 6px;
     box-shadow: 0 2px 2px rgba(0, 0, 0, 0.04), 0 14px 32px -10px rgba(0, 0, 0, 0.24);
@@ -302,11 +302,11 @@
 
   body:has(#tasksView.active) .dropdown-option {
     min-height: 38px;
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     color: var(--geist-body);
     padding: 0 10px;
     font-family: "Geist", "Inter", Arial, sans-serif;
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -327,7 +327,7 @@
   #tasksView .task-overview-group {
     overflow: hidden;
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-elevated);
     color: var(--geist-ink);
     box-shadow: 0 1px 1px rgba(0, 0, 0, 0.025);
@@ -341,14 +341,14 @@
     background: var(--geist-canvas);
     color: var(--geist-ink);
     padding: 10px 16px;
-    font-size: 14px;
+    font-size: var(--text-lg);
     font-weight: 600;
   }
 
   #tasksView .task-overview-group h3 small {
     margin-left: 4px;
     color: var(--geist-mute);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 400;
   }
 
@@ -370,14 +370,14 @@
 
   #tasksView .overview-task-row h4 {
     color: var(--geist-ink);
-    font-size: 14px;
+    font-size: var(--text-lg);
     font-weight: 600;
     line-height: 20px;
   }
 
   #tasksView .overview-task-row small {
     color: var(--geist-mute);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 400;
     line-height: 18px;
   }
@@ -401,13 +401,13 @@
 
   #tasksView .overview-task-meta {
     color: var(--geist-mute);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 500;
   }
 
   #tasksView .overview-task-meta b {
     color: var(--geist-body);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
@@ -417,16 +417,16 @@
     display: inline-grid;
     place-items: center;
     border: 1px solid var(--geist-hairline);
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     padding: 0 11px;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
   }
 
   #tasksView .overview-due.overdue {
     border-color: #ffbcbc;
     background: #ffe8e8;
-    color: #c50000;
+    color: var(--color-red-text);
   }
 
   #tasksView .overview-due.today {
@@ -439,7 +439,7 @@
   #tasksView .overview-due.done {
     border-color: #9aebba;
     background: #dffbea;
-    color: #087231;
+    color: var(--color-green-text);
   }
 
   #tasksView .overview-due.none {
@@ -453,10 +453,10 @@
     display: grid;
     place-items: center;
     border: 1px solid var(--geist-hairline);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--geist-elevated);
     color: var(--geist-mute);
-    font-size: 12px;
+    font-size: var(--text-sm);
   }
 }
 
@@ -473,7 +473,7 @@
   max-height: min(720px, calc(100vh - 48px));
   gap: 16px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 16px;
+  border-radius: var(--radius-xl);
   background: var(--geist-elevated);
   color: var(--geist-ink);
   padding: 24px;
@@ -483,7 +483,7 @@
 #taskOverviewFilterModal .task-filter-head .eyebrow {
   color: var(--geist-mute);
   font-family: "Geist Mono", monospace;
-  font-size: 10px;
+  font-size: var(--text-2xs);
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -492,7 +492,7 @@
 #taskOverviewFilterModal .task-filter-head h3 {
   margin-top: 3px;
   color: var(--geist-ink);
-  font-size: 20px;
+  font-size: var(--text-3xl);
   font-weight: 600;
   line-height: 28px;
   letter-spacing: -0.5px;
@@ -501,21 +501,21 @@
 #taskOverviewFilterModal #closeTaskOverviewFilterBtn {
   min-height: 38px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
   padding: 0 12px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
 #taskOverviewFilterModal .task-filter-summary {
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-canvas);
   color: var(--geist-mute);
   padding: 10px 12px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 400;
 }
 
@@ -530,7 +530,7 @@
 
 #taskOverviewFilterModal .task-filter-section h4 {
   color: var(--geist-body);
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
@@ -541,11 +541,11 @@
 #taskOverviewFilterModal .task-filter-chip {
   min-height: 36px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated);
   color: var(--geist-body);
   padding: 0 12px;
-  font-size: 12px;
+  font-size: var(--text-sm);
   font-weight: 500;
 }
 
@@ -557,7 +557,7 @@
 #taskOverviewFilterModal .task-filter-chip.active {
   border-color: rgba(0, 237, 100, 0.34);
   background: var(--geist-accent-soft);
-  color: #087231;
+  color: var(--color-green-text);
 }
 
 @media (max-width: 768px) {
@@ -569,7 +569,7 @@
   #taskOverviewFilterModal .task-filter-card {
     width: 100%;
     max-height: min(78dvh, 720px);
-    border-radius: 16px;
+    border-radius: var(--radius-xl);
     padding: 20px 16px;
   }
 }

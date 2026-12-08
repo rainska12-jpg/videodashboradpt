@@ -1,12 +1,12 @@
 /* Overview v3 refinement. Functional selectors and bindings are unchanged. */
 #overviewView.overview-dashboard {
-  --ov-surface: #fff;
+  --ov-surface: var(--color-white);
   --ov-soft: #f4f4f4;
-  --ov-ink: #171717;
-  --ov-body: #4d4d4d;
-  --ov-muted: #8f8f8f;
-  --ov-line: #ebebeb;
-  --ov-accent: #00ed64;
+  --ov-ink: var(--color-gray-900);
+  --ov-body: var(--color-gray-700);
+  --ov-muted: var(--color-gray-500);
+  --ov-line: var(--color-gray-200);
+  --ov-accent: var(--color-green);
   --ov-accent-deep: #00a849;
   --ov-accent-soft: #eafff2;
   --ov-danger: #d93036;
@@ -16,12 +16,12 @@
 }
 
 body[data-theme="dark"] #overviewView.overview-dashboard {
-  --ov-surface: #111512;
+  --ov-surface: var(--color-dark-surface);
   --ov-soft: #191e1b;
-  --ov-ink: #f2f5f3;
+  --ov-ink: var(--color-dark-text);
   --ov-body: #c1c8c4;
   --ov-muted: #89928d;
-  --ov-line: #29302c;
+  --ov-line: var(--color-dark-line);
   --ov-accent-soft: #0d2b18;
   --ov-danger: #ff7b80;
   --ov-danger-soft: #2b1719;
@@ -36,7 +36,7 @@ body[data-theme="dark"] #overviewView.overview-dashboard {
 #overviewView .overview-greeting,
 #overviewView .overview-panel{
   border-color: var(--ov-line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--ov-surface);
   box-shadow: 0 1px 1px rgba(0, 0, 0, .035);
 }
@@ -76,7 +76,7 @@ body[data-theme="dark"] #overviewView.overview-dashboard {
 #overviewView .overview-greeting > p:last-child { color: var(--ov-body); line-height: 1.55; }
 #overviewView .overview-heading { margin-bottom: 12px; }
 #overviewView .overview-heading .eyebrow,
-#overviewView .overview-greeting .eyebrow { color: var(--ov-muted); font-size: 10px; letter-spacing: .04em; }
+#overviewView .overview-greeting .eyebrow { color: var(--ov-muted); font-size: var(--text-2xs); letter-spacing: .04em; }
 #overviewView .overview-heading h3 { color: var(--ov-ink); font-weight: 600; }
 #overviewView .overview-summary-cards { gap: 8px; }
 #overviewView .overview-summary-card {
@@ -84,7 +84,7 @@ body[data-theme="dark"] #overviewView.overview-dashboard {
   padding: 14px 15px;
   gap: 6px;
   border-color: var(--ov-line);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--ov-surface);
   color: var(--ov-ink);
   box-shadow: 0 1px 1px rgba(0, 0, 0, .025);
@@ -108,7 +108,7 @@ body[data-theme="dark"] #overviewView.overview-dashboard {
   min-height: 32px;
   padding: 0 9px;
   border: 1px solid var(--ov-line);
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   background: var(--ov-surface);
   color: var(--ov-body);
 }
@@ -149,7 +149,7 @@ body[data-theme="dark"] #overviewView .overview-task-check input { color-scheme:
 #overviewView .overview-quick-actions button {
   min-height: 64px;
   border-color: var(--ov-line);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--ov-surface);
   color: var(--ov-ink);
 }
@@ -160,7 +160,7 @@ body[data-theme="dark"] #overviewView .overview-task-check input { color-scheme:
 }
 
 #overviewView .overview-quick-actions button > span {
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--ov-accent-soft);
   color: var(--ov-accent-deep);
 }
@@ -180,14 +180,14 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
 /* Explicit mobile tokens prevent the old dark-only fallback. */
 @media (max-width: 768px) {
   body:has(#mobileApp[data-mobile-section="overview"]) {
-    --ov-canvas: #fafafa;
-    --ov-surface: #fff;
+    --ov-canvas: var(--color-gray-50);
+    --ov-surface: var(--color-white);
     --ov-soft: #f3f3f3;
-    --ov-ink: #171717;
-    --ov-body: #4d4d4d;
-    --ov-muted: #8f8f8f;
+    --ov-ink: var(--color-gray-900);
+    --ov-body: var(--color-gray-700);
+    --ov-muted: var(--color-gray-500);
     --ov-line: #e8e8e8;
-    --ov-accent: #00ed64;
+    --ov-accent: var(--color-green);
     --ov-accent-deep: #00a849;
     --ov-accent-soft: #eafff2;
     --ov-danger: #d93036;
@@ -197,12 +197,12 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
 
   body[data-theme="dark"]:has(#mobileApp[data-mobile-section="overview"]) {
     --ov-canvas: #0b0e0c;
-    --ov-surface: #111512;
+    --ov-surface: var(--color-dark-surface);
     --ov-soft: #191e1b;
-    --ov-ink: #f2f5f3;
+    --ov-ink: var(--color-dark-text);
     --ov-body: #c1c8c4;
     --ov-muted: #89928d;
-    --ov-line: #29302c;
+    --ov-line: var(--color-dark-line);
     --ov-accent-soft: #0d2b18;
     --ov-danger: #ff7b80;
   }
@@ -234,7 +234,7 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
     min-width: 58px;
     min-height: 40px;
     border: 1px solid var(--ov-line);
-    border-radius: 6px;
+    border-radius: var(--radius-xs);
     background: var(--ov-surface);
     color: var(--ov-body);
     box-shadow: 0 1px 1px rgba(0, 0, 0, .03);
@@ -263,7 +263,7 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
   #mobileApp .mobile-overview-panel,
   #mobileApp .mobile-overview-summary button {
     border-color: var(--ov-line);
-    border-radius: 12px;
+    border-radius: var(--radius-lg);
     background: var(--ov-surface);
     color: var(--ov-ink);
     box-shadow: 0 1px 1px rgba(0, 0, 0, .035);
@@ -292,7 +292,7 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
   #mobileApp .mobile-overview-greeting > span,
   #mobileApp .mobile-overview-panel header > span{
     color: var(--ov-muted);
-    font-size: 9px;
+    font-size: var(--text-3xs);
     letter-spacing: .06em;
   }
 
@@ -323,7 +323,7 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
   #mobileApp .mobile-overview-row { background: transparent; color: var(--ov-ink); }
   #mobileApp .mobile-overview-quick button {
     border-color: var(--ov-line);
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     background: var(--ov-surface);
     color: var(--ov-ink);
     font-weight: 600;
@@ -357,7 +357,7 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
     max-height: 20px !important;
     margin: 0 !important;
     padding: 0 !important;
-    border: 1.5px solid #8f8f8f !important;
+    border: 1.5px solid var(--color-gray-500) !important;
     border-radius: 5px !important;
     background: var(--ov-surface) !important;
     color: var(--ov-ink) !important;
@@ -389,7 +389,7 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
 
   body[data-theme="dark"]:has(#mobileApp[data-mobile-section="overview"]) #mobileApp .mobile-overview-task > input[type="checkbox"] {
     border-color: #66716b !important;
-    background: #111512 !important;
+    background: var(--color-dark-surface) !important;
     color-scheme: dark !important;
   }
 }
