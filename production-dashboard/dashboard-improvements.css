@@ -545,3 +545,60 @@ body[data-theme="dark"] .share-link-status button:hover {
     background: var(--mobile-video-elevated, #fff);
   }
 }
+
+/* 2026-12-08 메뉴 정리: 묶음 이름, 캘린더·방송실 탭 */
+@media (min-width: 769px) {
+  .sidebar {
+    overflow-y: auto;
+  }
+  .nav-group-label {
+    margin: 12px 10px 2px;
+    color: var(--geist-mute, #8f8f8f);
+    font-family: "Geist Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+  .schedule-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    width: min(1200px, 100%);
+    margin: 0 auto 12px;
+  }
+  .schedule-tabs button {
+    min-height: 36px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--geist-mute, #8f8f8f);
+    padding: 0 14px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none;
+    cursor: pointer;
+  }
+  .schedule-tabs button:hover {
+    color: var(--geist-ink, #171717);
+  }
+  .schedule-tabs button.active {
+    border-color: var(--geist-hairline, #ebebeb);
+    background: var(--geist-elevated, #fff);
+    color: var(--geist-ink, #171717);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+  .schedule-tabs button:focus-visible {
+    outline: 2px solid rgba(0, 237, 100, 0.48);
+    outline-offset: 1px;
+  }
+  .schedule-tabs-hint {
+    margin-left: 10px;
+    color: var(--geist-mute, #8f8f8f);
+    font-size: 12px;
+  }
+}
+@media (max-width: 768px) {
+  .schedule-tabs {
+    display: none;
+  }
+}

@@ -39,7 +39,7 @@
     <link rel="stylesheet" href="./mobile-studio-geist.css?v=9" />
     <link rel="stylesheet" href="./overview-refined.css?v=5" />
     <link rel="stylesheet" href="./mobile-responsive.css?v=1" />
-    <link rel="stylesheet" href="./dashboard-improvements.css?v=8" />
+    <link rel="stylesheet" href="./dashboard-improvements.css?v=9" />
   </head>
   <body>
     <div id="authOverlay" class="auth-overlay auth-loading">
@@ -101,13 +101,15 @@
 
         <nav class="nav" aria-label="대시보드 메뉴">
           <button class="nav-item active" data-view="overview"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></span><span>개요</span></button>
+          <p class="nav-group-label">제작</p>
           <button class="nav-item" data-view="projects"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 4v16M16 4v16M4 8h4M4 16h4M16 8h4M16 16h4"/></svg></span><span>영상</span></button>
           <button class="nav-item" data-view="works"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1"/><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 11h16"/></svg></span><span>업무</span></button>
           <button class="nav-item" data-view="tasks"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7l8-4Z"/><path d="m8.5 12 2.2 2.2L15.8 9"/></svg></span><span>할 일</span></button>
-          <button class="nav-item" data-view="calendar"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><span>일정 캘린더</span></button>
-          <button class="nav-item" data-view="studio"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8Z"/><path d="M8 8V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3"/><path d="M9 14h6M12 11v6"/></svg></span><span>방송실 일정</span></button>
+          <p class="nav-group-label">일정</p>
+          <button class="nav-item" data-view="calendar" title="모든 일정과 방송실 일정"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span><span>캘린더</span></button>
+          <p class="nav-group-label">팀</p>
           <button class="nav-item" data-view="board"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5M6 19l3-3"/></svg></span><span>게시판</span></button>
-          <button class="nav-item" data-view="admin"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 3.4-.2-.1a1.7 1.7 0 0 0-2 .1 7 7 0 0 1-1.7.7 1.7 1.7 0 0 0-1.2 1.6V23H9.3v-.3A1.7 1.7 0 0 0 8.1 21a7 7 0 0 1-1.7-.7 1.7 1.7 0 0 0-2-.1l-.2.1-2-3.4.1-.1A1.7 1.7 0 0 0 2.6 15a7 7 0 0 1 0-2 1.7 1.7 0 0 0-.3-1.9l-.1-.1 2-3.4.2.1a1.7 1.7 0 0 0 2-.1A7 7 0 0 1 8.1 7a1.7 1.7 0 0 0 1.2-1.6V5h3.4v.3A1.7 1.7 0 0 0 13.9 7a7 7 0 0 1 1.7.7 1.7 1.7 0 0 0 2 .1l.2-.1 2 3.4-.1.1a1.7 1.7 0 0 0-.3 1.9 7 7 0 0 1 0 2Z"/></svg></span><span>관리자 모드</span></button>
+          <button class="nav-item hidden" data-view="admin"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 3.4-.2-.1a1.7 1.7 0 0 0-2 .1 7 7 0 0 1-1.7.7 1.7 1.7 0 0 0-1.2 1.6V23H9.3v-.3A1.7 1.7 0 0 0 8.1 21a7 7 0 0 1-1.7-.7 1.7 1.7 0 0 0-2-.1l-.2.1-2-3.4.1-.1A1.7 1.7 0 0 0 2.6 15a7 7 0 0 1 0-2 1.7 1.7 0 0 0-.3-1.9l-.1-.1 2-3.4.2.1a1.7 1.7 0 0 0 2-.1A7 7 0 0 1 8.1 7a1.7 1.7 0 0 0 1.2-1.6V5h3.4v.3A1.7 1.7 0 0 0 13.9 7a7 7 0 0 1 1.7.7 1.7 1.7 0 0 0 2 .1l.2-.1 2 3.4-.1.1a1.7 1.7 0 0 0-.3 1.9 7 7 0 0 1 0 2Z"/></svg></span><span>관리자</span></button>
         </nav>
 
         <div class="sidebar-note">
@@ -325,7 +327,12 @@
           </div>
         </section>
 
-        <section id="calendarView" class="view" aria-label="일정 캘린더">
+        <section id="calendarView" class="view" aria-label="캘린더 · 전체 일정">
+          <div class="schedule-tabs" role="tablist" aria-label="일정 보기">
+            <button type="button" role="tab" data-schedule-tab="calendar" aria-selected="true" class="active">전체 일정</button>
+            <button type="button" role="tab" data-schedule-tab="studio" aria-selected="false">방송실</button>
+            <span class="schedule-tabs-hint">영상·업무·할 일·간단 일정·방송실 일정을 한 달력에서 봅니다.</span>
+          </div>
           <div class="panel">
             <div class="section-head">
               <div>
@@ -378,7 +385,12 @@
           </div>
         </section>
 
-        <section id="studioView" class="view" aria-label="방송실 일정">
+        <section id="studioView" class="view" aria-label="캘린더 · 방송실">
+          <div class="schedule-tabs" role="tablist" aria-label="일정 보기">
+            <button type="button" role="tab" data-schedule-tab="calendar" aria-selected="false">전체 일정</button>
+            <button type="button" role="tab" data-schedule-tab="studio" aria-selected="true" class="active">방송실</button>
+            <span class="schedule-tabs-hint">방송실 사용 일정과 스탭 배정을 관리합니다.</span>
+          </div>
           <div class="studio-manage-page">
             <div class="studio-manage-head">
               <div>
@@ -1018,6 +1030,6 @@
       <div><button data-conflict-choice="" type="button">나중에 확인</button><button data-conflict-choice="remote" type="button">서버 내용 유지</button><button data-conflict-choice="local" type="button">이 기기 내용 적용</button></div>
     </dialog>
     <script src="./lib/dashboard-sync.js?v=3"></script>
-    <script src="./app.js?v=198"></script>
+    <script src="./app.js?v=199"></script>
   </body>
 </html>

@@ -2466,6 +2466,7 @@ function renderAuth() {
   $("#logoutBtn").classList.toggle("hidden", !signedIn);
   $("#currentUserPanel").classList.toggle("hidden", !signedIn);
   $("#seedBtn")?.classList.toggle("hidden", !isAdminUser());
+  $('.nav-item[data-view="admin"]')?.classList.toggle("hidden", !isAdminUser());
   $("#currentUserBadge").textContent = AUTH_DISABLED ? "테스트 모드" : user ? (user.name || user.username || "사용자") : "";
   $("#currentUserMeta").textContent = AUTH_DISABLED ? "개발 확인용" : user ? (user.position || "과원") : "";
 }
@@ -2893,15 +2894,19 @@ function projectName(projectId) {
   return state.projects.find((project) => project.id === projectId)?.title || "미지정";
 }
 
+const NAV_PARENT_VIEW = { studio: "calendar" };
+
 function setView(view) {
-  const titles = { overview: "개요", projects: "영상", works: "업무", tasks: "할 일", calendar: "일정 캘린더", studio: "방송실 일정", board: "게시판", admin: "관리자 모드" };
+  const titles = { overview: "개요", projects: "영상", works: "업무", tasks: "할 일", calendar: "캘린더", studio: "캘린더 · 방송실", board: "게시판", admin: "관리자" };
   const eyebrows = { projects: "VIDEO", works: "WORK", tasks: "TASK", calendar: "CALENDAR", studio: "STUDIO", board: "BOARD", admin: "ADMIN" };
   $$(".view").forEach((section) => section.classList.remove("active"));
   const targetView = $(`#${view}View`) ? view : "overview";
   $(`#${targetView}View`).classList.add("active");
   activeView = targetView;
   $(".main")?.classList.toggle("studio-mode", targetView === "studio");
-  $$(".nav-item").forEach((button) => button.classList.toggle("active", button.dataset.view === targetView));
+  // 방송실은 캘린더 메뉴 안의 탭이라, 방송실 화면에서도 캘린더 메뉴를 켜 둡니다.
+  const navView = NAV_PARENT_VIEW[targetView] || targetView;
+  $$(".nav-item").forEach((button) => button.classList.toggle("active", button.dataset.view === navView));
   $("#viewEyebrow").textContent = eyebrows[targetView] || "VIDEO WORK DASHBOARD";
   $("#viewTitle").textContent = titles[targetView];
   location.hash = targetView;
@@ -15553,6 +15558,7 @@ $("#timePickerLayer").addEventListener("click", (event) => {
   layer.addEventListener("touchmove", (event) => event.stopPropagation(), { passive: false });
 });
 $$(".nav-item").forEach((button) => button.addEventListener("click", () => setView(button.dataset.view)));
+$$("[data-schedule-tab]").forEach((button) => button.addEventListener("click", () => setView(button.dataset.scheduleTab)));
 $$("[data-mobile-section]").forEach((button) => button.addEventListener("click", () => { openMobileSection(button.dataset.mobileSection); openMobileMoreSheet(false); toggleMobileFab(false); }));
 $("[data-mobile-more]")?.addEventListener("click", () => {
   openMobileSection("settings");
