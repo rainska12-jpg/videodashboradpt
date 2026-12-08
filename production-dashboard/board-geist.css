@@ -72,7 +72,7 @@
   #boardView .board-editor-heading h2 {
     margin: 0;
     color: var(--geist-ink);
-    font-size: 24px;
+    font-size: var(--text-5xl);
     font-weight: 600;
     line-height: 32px;
     letter-spacing: -0.8px;
@@ -229,11 +229,11 @@
   }
 
   #boardView .board-table-row:hover {
-    background: #fcfcfc;
+    background: var(--color-gray-50);
   }
 
   #boardView .board-table-row.notice {
-    background: #f7fff9;
+    background: var(--color-green-bg);
   }
 
   #boardView .board-table-row.notice:hover {
@@ -267,7 +267,7 @@
     min-width: 0;
     min-height: 24px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 5px;
+    border-radius: var(--radius-2xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 7px;
@@ -411,7 +411,7 @@
     width: 16px;
     height: 16px;
     border: 1px solid var(--color-gray-400);
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     background: var(--geist-elevated);
   }
 
@@ -462,7 +462,7 @@
     min-width: 36px;
     min-height: 32px;
     border: 1px solid transparent;
-    border-radius: 5px;
+    border-radius: var(--radius-2xs);
     background: transparent;
     color: var(--geist-body);
     padding: 0 8px;
@@ -518,7 +518,7 @@
     min-height: 24px;
     place-items: center;
     border: 1px solid var(--geist-hairline);
-    border-radius: 5px;
+    border-radius: var(--radius-2xs);
     background: var(--geist-soft);
     color: var(--geist-body);
     padding: 0 8px;
@@ -529,7 +529,7 @@
   #boardView .board-detail-card header h2 {
     margin: 3px 0 0;
     color: var(--geist-ink);
-    font-size: 28px;
+    font-size: var(--text-7xl);
     font-weight: 600;
     line-height: 36px;
     letter-spacing: -1px;
@@ -620,7 +620,7 @@
     min-width: auto;
     min-height: 30px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 5px;
+    border-radius: var(--radius-2xs);
     background: var(--geist-elevated);
     color: var(--geist-body);
     padding: 0 9px;
@@ -647,7 +647,7 @@
   }
 
   #boardView .board-comments .board-comment-reply {
-    background: #fcfcfc;
+    background: var(--color-gray-50);
   }
 
   #boardView .board-comment-form,
@@ -726,7 +726,7 @@
 .board-viewer-modal .section-head h3 {
   margin: 0;
   color: var(--geist-ink);
-  font-size: 19px;
+  font-size: var(--text-2xl);
   font-weight: 600;
   letter-spacing: -0.45px;
 }
@@ -753,7 +753,7 @@
   justify-content: space-between;
   gap: 12px;
   border: 1px solid var(--geist-hairline);
-  border-radius: 7px;
+  border-radius: var(--radius-xs);
   background: var(--geist-canvas);
   color: var(--geist-ink);
   padding: 0 12px;
@@ -789,7 +789,7 @@ body:has(#boardView.active) .date-picker-card {
 
 body:has(#boardView.active) .date-picker-top strong {
   color: var(--geist-ink);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
 }
 
@@ -836,7 +836,7 @@ body:has(#boardView.active) .date-picker-top button:hover {
 }
 
 body:has(#boardView.active) .date-picker-days button.muted {
-  color: #c5c5c5;
+  color: var(--color-gray-400);
 }
 
 body:has(#boardView.active) .date-picker-days button.today {

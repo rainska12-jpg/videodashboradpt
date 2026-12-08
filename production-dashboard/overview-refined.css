@@ -1,7 +1,7 @@
 /* Overview v3 refinement. Functional selectors and bindings are unchanged. */
 #overviewView.overview-dashboard {
   --ov-surface: var(--color-white);
-  --ov-soft: #f4f4f4;
+  --ov-soft: var(--color-gray-100);
   --ov-ink: var(--color-gray-900);
   --ov-body: var(--color-gray-700);
   --ov-muted: var(--color-gray-500);
@@ -10,21 +10,21 @@
   --ov-accent-deep: #00a849;
   --ov-accent-soft: #eafff2;
   --ov-danger: #d93036;
-  --ov-danger-soft: #fff1f1;
+  --ov-danger-soft: var(--color-red-bg);
   gap: 16px;
   color: var(--ov-ink);
 }
 
 body[data-theme="dark"] #overviewView.overview-dashboard {
   --ov-surface: var(--color-dark-surface);
-  --ov-soft: #191e1b;
+  --ov-soft: var(--color-dark-soft);
   --ov-ink: var(--color-dark-text);
-  --ov-body: #c1c8c4;
-  --ov-muted: #89928d;
+  --ov-body: var(--color-dark-body);
+  --ov-muted: var(--color-dark-muted);
   --ov-line: var(--color-dark-line);
-  --ov-accent-soft: #0d2b18;
+  --ov-accent-soft: var(--color-dark-green-bg);
   --ov-danger: #ff7b80;
-  --ov-danger-soft: #2b1719;
+  --ov-danger-soft: var(--color-red-dark-bg);
 }
 
 #overviewView .overview-top-grid {
@@ -182,11 +182,11 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
   body:has(#mobileApp[data-mobile-section="overview"]) {
     --ov-canvas: var(--color-gray-50);
     --ov-surface: var(--color-white);
-    --ov-soft: #f3f3f3;
+    --ov-soft: var(--color-gray-100);
     --ov-ink: var(--color-gray-900);
     --ov-body: var(--color-gray-700);
     --ov-muted: var(--color-gray-500);
-    --ov-line: #e8e8e8;
+    --ov-line: var(--color-gray-200);
     --ov-accent: var(--color-green);
     --ov-accent-deep: #00a849;
     --ov-accent-soft: #eafff2;
@@ -196,14 +196,14 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
   }
 
   body[data-theme="dark"]:has(#mobileApp[data-mobile-section="overview"]) {
-    --ov-canvas: #0b0e0c;
+    --ov-canvas: var(--color-dark-canvas);
     --ov-surface: var(--color-dark-surface);
-    --ov-soft: #191e1b;
+    --ov-soft: var(--color-dark-soft);
     --ov-ink: var(--color-dark-text);
-    --ov-body: #c1c8c4;
-    --ov-muted: #89928d;
+    --ov-body: var(--color-dark-body);
+    --ov-muted: var(--color-dark-muted);
     --ov-line: var(--color-dark-line);
-    --ov-accent-soft: #0d2b18;
+    --ov-accent-soft: var(--color-dark-green-bg);
     --ov-danger: #ff7b80;
   }
 
@@ -224,7 +224,7 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
 
   body:has(#mobileApp[data-mobile-section="overview"]) .mobile-topbar.mobile-v2 strong {
     color: var(--ov-ink);
-    font-size: 26px;
+    font-size: var(--text-6xl);
     font-weight: 600;
     line-height: 32px;
     letter-spacing: -1px;
@@ -298,7 +298,7 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
 
   #mobileApp .mobile-overview-greeting h2 {
     color: var(--ov-ink);
-    font-size: 24px;
+    font-size: var(--text-5xl);
     font-weight: 600;
     line-height: 30px;
     letter-spacing: -1px;
@@ -358,7 +358,7 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
     margin: 0 !important;
     padding: 0 !important;
     border: 1.5px solid var(--color-gray-500) !important;
-    border-radius: 5px !important;
+    border-radius: var(--radius-2xs) !important;
     background: var(--ov-surface) !important;
     color: var(--ov-ink) !important;
     box-shadow: none !important;
@@ -388,7 +388,7 @@ body[data-theme="dark"] #overviewView :is(.overview-activity-avatar, .overview-q
   }
 
   body[data-theme="dark"]:has(#mobileApp[data-mobile-section="overview"]) #mobileApp .mobile-overview-task > input[type="checkbox"] {
-    border-color: #66716b !important;
+    border-color: var(--color-dark-faint) !important;
     background: var(--color-dark-surface) !important;
     color-scheme: dark !important;
   }

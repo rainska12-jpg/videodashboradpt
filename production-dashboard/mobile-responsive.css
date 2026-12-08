@@ -54,7 +54,7 @@
     grid-template-rows: auto minmax(0, 1fr) auto;
     border: 1px solid var(--mobile-video-line);
     border-bottom: 0;
-    border-radius: 18px 18px 0 0;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
     background: var(--mobile-video-canvas);
     color: var(--mobile-video-ink);
     box-shadow: var(--mobile-video-float);

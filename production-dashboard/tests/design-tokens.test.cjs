@@ -61,3 +61,20 @@ test('공통 값으로 묶은 색·둥글기·글자 크기는 날값으로 다�
   }
   assert.deepEqual(problems.slice(0, 10), [], `${problems.length}곳`);
 });
+
+test('1px 차이로 흩어져 있던 둥글기·글자 크기는 가까운 공통 값으로 합쳐져 다시 쓰지 않는다', () => {
+  const oldRadius = new Set(['5px', '7px', '9px', '11px', '13px', '15px', '17px', '19px', '99px', '100px', '500px', '9999px']);
+  const oldText = new Set(['7px', '19px', '21px', '23px', '25px', '27px']);
+  const problems = [];
+  for (const [file, css] of Object.entries(sources)) {
+    for (const { prop, value } of declarations(css)) {
+      const parts = value.replace(/\s*!important$/, '').split(/[\s/]+/);
+      if (/^border(-(top|bottom)-(left|right))?-radius$/.test(prop)) parts.filter((p) => oldRadius.has(p)).forEach((p) => problems.push(`${file}: ${prop}: ${p}`));
+      if (prop === 'font-size' && oldText.has(parts.join(' '))) problems.push(`${file}: font-size: ${parts[0]}`);
+    }
+  }
+  assert.deepEqual(problems, []);
+  assert.equal(tokens.get('--radius-pill'), '999px');
+  assert.equal(tokens.get('--text-base'), '15px', '모바일 본문 15px은 일부러 쓰는 크기라 이름을 붙여 남김');
+  assert.equal(tokens.get('--text-title'), '17px');
+});

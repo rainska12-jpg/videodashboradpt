@@ -7,41 +7,41 @@
     --mobile-task-ink: var(--color-gray-900);
     --mobile-task-body: var(--color-gray-700);
     --mobile-task-mute: var(--color-gray-500);
-    --mobile-task-faint: #a1a1a1;
-    --mobile-task-line: #e7e7e7;
+    --mobile-task-faint: var(--color-gray-450);
+    --mobile-task-line: var(--color-gray-200);
     --mobile-task-accent: var(--color-green);
-    --mobile-task-accent-deep: #00b545;
+    --mobile-task-accent-deep: var(--color-green-strong);
     --mobile-task-accent-soft: #e8fff1;
     --mobile-task-danger: var(--color-red);
-    --mobile-task-danger-soft: #fff0f0;
+    --mobile-task-danger-soft: var(--color-red-bg);
     --mobile-task-overlay: rgba(23, 23, 23, 0.42);
     --mobile-task-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
     --mobile-task-float: 0 2px 2px rgba(0, 0, 0, 0.05), 0 20px 48px -18px rgba(0, 0, 0, 0.32);
   }
 
   body[data-theme="dark"] {
-    --mobile-task-canvas: #0b0e0c;
+    --mobile-task-canvas: var(--color-dark-canvas);
     --mobile-task-elevated: var(--color-dark-surface);
-    --mobile-task-soft: #191e1b;
+    --mobile-task-soft: var(--color-dark-soft);
     --mobile-task-ink: var(--color-dark-text);
-    --mobile-task-body: #c1c8c4;
-    --mobile-task-mute: #89928d;
-    --mobile-task-faint: #69736e;
+    --mobile-task-body: var(--color-dark-body);
+    --mobile-task-mute: var(--color-dark-muted);
+    --mobile-task-faint: var(--color-dark-faint);
     --mobile-task-line: var(--color-dark-line);
-    --mobile-task-accent-soft: #0d2b18;
-    --mobile-task-danger: #ff7777;
-    --mobile-task-danger-soft: #2a1717;
+    --mobile-task-accent-soft: var(--color-dark-green-bg);
+    --mobile-task-danger: var(--color-red-soft);
+    --mobile-task-danger-soft: var(--color-red-dark-bg);
     --mobile-task-overlay: rgba(0, 0, 0, 0.68);
     --mobile-task-shadow: 0 1px 1px rgba(0, 0, 0, 0.3);
     --mobile-task-float: 0 2px 2px rgba(0, 0, 0, 0.34), 0 22px 54px -18px rgba(0, 0, 0, 0.82);
-    --geist-canvas: #0b0e0c;
+    --geist-canvas: var(--color-dark-canvas);
     --geist-elevated: var(--color-dark-surface);
     --geist-ink: var(--color-dark-text);
-    --geist-body: #c1c8c4;
-    --geist-mute: #89928d;
-    --geist-faint: #69736e;
+    --geist-body: var(--color-dark-body);
+    --geist-mute: var(--color-dark-muted);
+    --geist-faint: var(--color-dark-faint);
     --geist-hairline: var(--color-dark-line);
-    --geist-soft: #191e1b;
+    --geist-soft: var(--color-dark-soft);
   }
 
   body:has(#mobileApp[data-mobile-section="tasks"]) {
@@ -71,7 +71,7 @@
   body:has(#mobileApp[data-mobile-section="tasks"]) .mobile-topbar.mobile-v2 strong {
     color: var(--mobile-task-ink);
     font-family: "Geist", "Inter", Arial, sans-serif;
-    font-size: 26px;
+    font-size: var(--text-6xl);
     font-weight: 600;
     line-height: 32px;
     letter-spacing: -1px;
@@ -116,7 +116,7 @@
   }
 
   body:has(#mobileApp[data-mobile-section="tasks"]) .mobile-tab span {
-    font-size: 17px;
+    font-size: var(--text-title);
   }
 
   body:has(#mobileApp[data-mobile-section="tasks"]) .mobile-tab.active {
@@ -125,7 +125,7 @@
   }
 
   body[data-theme="dark"]:has(#mobileApp[data-mobile-section="tasks"]) .mobile-tab.active {
-    color: #b9f8cf;
+    color: var(--color-green-light);
   }
 
   .mobile-task-page {
@@ -164,7 +164,7 @@
 
   .mobile-task-summary-card > div:first-child > strong {
     color: var(--mobile-task-ink);
-    font-size: 19px;
+    font-size: var(--text-2xl);
     font-weight: 600;
     line-height: 26px;
     letter-spacing: -0.6px;
@@ -293,7 +293,7 @@
   }
 
   body[data-theme="dark"] :is(.mobile-owner-filter-trigger.active, .mobile-sort-trigger.active) {
-    color: #b9f8cf;
+    color: var(--color-green-light);
   }
 
   .mobile-hide-done-toggle {
@@ -371,7 +371,7 @@
     max-width: 22px;
     max-height: 22px;
     border: 1.5px solid var(--mobile-task-faint);
-    border-radius: 5px;
+    border-radius: var(--radius-2xs);
     background: var(--mobile-task-elevated);
     padding: 0;
   }
@@ -413,7 +413,7 @@
 
   .mobile-task-card .mobile-task-open strong {
     color: var(--mobile-task-ink);
-    font-size: 15px;
+    font-size: var(--text-base);
     font-weight: 600;
     line-height: 20px;
     letter-spacing: -0.3px;
@@ -455,7 +455,7 @@
 
   .mobile-task-card-meta em {
     border: 1px solid var(--mobile-task-line);
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     background: var(--mobile-task-soft);
     color: var(--mobile-task-body);
     padding: 1px 5px;
@@ -488,7 +488,7 @@
 
   .mobile-dday-badge.mid {
     border-color: #f3dda3;
-    background: #fff8df;
+    background: var(--color-yellow-bg);
     color: #795700;
   }
 
@@ -513,8 +513,8 @@
 
   body[data-theme="dark"] :is(.mobile-dday-badge.safe, .mobile-dday-badge.done) {
     border-color: #23643c;
-    background: #0d2b18;
-    color: #b9f8cf;
+    background: var(--color-dark-green-bg);
+    color: var(--color-green-light);
   }
 
   body[data-theme="dark"] .mobile-dday-badge.mid {
@@ -531,7 +531,7 @@
 
   body[data-theme="dark"] :is(.mobile-dday-badge.today, .mobile-dday-badge.overdue) {
     border-color: #5d2929;
-    background: #2a1717;
+    background: var(--color-red-dark-bg);
     color: #ff8585;
   }
 
@@ -575,7 +575,7 @@
   .mobile-task-empty strong {
     max-width: 280px;
     color: var(--mobile-task-ink);
-    font-size: 15px;
+    font-size: var(--text-base);
     font-weight: 600;
     line-height: 21px;
   }
@@ -628,7 +628,7 @@
     margin: 0;
     padding: 2px 6px 8px;
     color: var(--mobile-task-ink);
-    font-size: 17px;
+    font-size: var(--text-title);
     font-weight: 600;
     line-height: 24px;
     letter-spacing: -0.5px;
@@ -865,7 +865,7 @@
   #mobileAddForm[data-mode="task"] header button:first-child {
     width: 36px;
     padding: 0;
-    font-size: 28px;
+    font-size: var(--text-7xl);
     font-weight: 400;
     line-height: 1;
   }
@@ -1116,7 +1116,7 @@
     min-height: 18px;
     max-height: 18px;
     border: 1.5px solid var(--mobile-task-faint);
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     background: var(--mobile-task-elevated);
     padding: 0;
   }
@@ -1411,7 +1411,7 @@
 
   .mobile-task-detail-parent span {
     border: 1px solid var(--mobile-task-line);
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     background: var(--mobile-task-soft);
     color: var(--mobile-task-body);
     padding: 3px 6px;
@@ -1515,7 +1515,7 @@
     min-height: 18px;
     max-height: 18px;
     border: 1.5px solid var(--mobile-task-faint);
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     background: var(--mobile-task-elevated);
     padding: 0;
   }
@@ -1651,7 +1651,7 @@
 
   :is(#deleteConfirmModal, #repeatDeleteModal, #notificationClearModal) .confirm-card h3 {
     color: var(--mobile-task-ink);
-    font-size: 17px;
+    font-size: var(--text-title);
     font-weight: 600;
     line-height: 24px;
   }

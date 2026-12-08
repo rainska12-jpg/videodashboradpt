@@ -53,7 +53,7 @@
 
   .sidebar-account-menu button i {
     color: var(--geist-faint);
-    font-size: 17px;
+    font-size: var(--text-title);
     font-style: normal;
     font-weight: 400;
   }
@@ -62,7 +62,7 @@
     grid-template-columns: 18px minmax(0, 1fr);
     margin-top: 4px;
     border-top-color: var(--geist-hairline);
-    border-radius: 0 0 6px 6px;
+    border-radius: 0 0 var(--radius-xs) var(--radius-xs);
     color: var(--color-red-text);
   }
 
@@ -229,7 +229,7 @@
 
   .desktop-organization-group summary::before {
     color: var(--geist-mute);
-    font-size: 19px;
+    font-size: var(--text-2xl);
   }
 
   .desktop-organization-group summary small {
@@ -264,7 +264,7 @@
   }
 
   .desktop-organization-member:hover {
-    border-color: #d8d8d8;
+    border-color: var(--color-gray-300);
     background: var(--geist-canvas);
   }
 
@@ -324,7 +324,7 @@
     width: 88px;
     height: 88px;
     flex-basis: 88px;
-    font-size: 27px;
+    font-size: var(--text-6xl);
   }
 
   .desktop-profile-photo-card > strong {
@@ -487,7 +487,7 @@
   .web-notification-popup header button {
     min-height: 32px;
     border: 1px solid transparent;
-    border-radius: 5px;
+    border-radius: var(--radius-2xs);
     color: var(--geist-mute);
     padding: 0 7px;
     font-size: var(--text-3xs);
@@ -556,10 +556,10 @@
     width: 16px;
     height: 16px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 5px;
+    border-radius: var(--radius-2xs);
     background: var(--geist-elevated);
     color: var(--color-green-text);
-    font-size: 8px;
+    font-size: var(--text-4xs);
   }
 
   .notification-copy {
@@ -774,7 +774,7 @@
   .notification-settings label i {
     width: 34px;
     height: 20px;
-    background: #d8d8d8;
+    background: var(--color-gray-300);
   }
 
   .notification-settings label i::after {
@@ -804,22 +804,22 @@
 
 @media (min-width: 769px) {
   body[data-theme="dark"] {
-    --geist-canvas: #0b0e0c !important;
+    --geist-canvas: var(--color-dark-canvas) !important;
     --geist-elevated: var(--color-dark-surface) !important;
     --geist-ink: var(--color-dark-text) !important;
-    --geist-body: #c1c8c4 !important;
-    --geist-mute: #89928d !important;
-    --geist-faint: #69736e !important;
+    --geist-body: var(--color-dark-body) !important;
+    --geist-mute: var(--color-dark-muted) !important;
+    --geist-faint: var(--color-dark-faint) !important;
     --geist-hairline: var(--color-dark-line) !important;
-    --geist-soft: #191e1b !important;
-    --geist-accent-soft: #0d2b18 !important;
-    --bg: #0b0e0c !important;
+    --geist-soft: var(--color-dark-soft) !important;
+    --geist-accent-soft: var(--color-dark-green-bg) !important;
+    --bg: var(--color-dark-canvas) !important;
     --surface: var(--color-dark-surface) !important;
-    --surface-2: #191e1b !important;
+    --surface-2: var(--color-dark-soft) !important;
     --surface-3: #222824 !important;
     --text: var(--color-dark-text) !important;
-    --muted: #89928d !important;
-    --near: #c1c8c4 !important;
+    --muted: var(--color-dark-muted) !important;
+    --near: var(--color-dark-body) !important;
     --border: var(--color-dark-line) !important;
     background: var(--geist-canvas);
     color: var(--geist-ink);
@@ -834,7 +834,7 @@
   }
 
   body[data-theme="dark"] :is(.board-table-row, .board-comments article, .desktop-organization-member):hover {
-    background: #151a17;
+    background: var(--color-dark-soft);
   }
 
   body[data-theme="dark"] :is(
@@ -865,8 +865,8 @@
     #scheduleModal .schedule-card .check-line:has(input:checked)
   ) {
     border-color: rgba(0, 237, 100, 0.58);
-    background: #0d2b18;
-    color: #b9f8cf;
+    background: var(--color-dark-green-bg);
+    color: var(--color-green-light);
   }
 
   body[data-theme="dark"] :is(
@@ -883,8 +883,8 @@
     #adminView .account-status.active
   ) {
     border-color: rgba(0, 237, 100, 0.42);
-    background: #0d2b18;
-    color: #b9f8cf;
+    background: var(--color-dark-green-bg);
+    color: var(--color-green-light);
   }
 
   body[data-theme="dark"] :is(
@@ -893,7 +893,7 @@
     #adminView .owner-link-state.connected,
     .web-notification-all
   ) {
-    color: #b9f8cf;
+    color: var(--color-green-light);
   }
 
   body[data-theme="dark"] :is(
@@ -912,8 +912,8 @@
   ) {
     border-color: #23643c;
     border-left-color: var(--geist-accent);
-    background: #0d2b18;
-    color: #b9f8cf;
+    background: var(--color-dark-green-bg);
+    color: var(--color-green-light);
   }
 
   body[data-theme="dark"] :is(
@@ -955,8 +955,8 @@
   }
 
   body[data-theme="dark"] #calendarView .calendar-event.is-all-day.schedule {
-    border-color: #f5a623;
-    background: #f5a623;
+    border-color: var(--color-orange);
+    background: var(--color-orange);
     color: var(--color-gray-900);
   }
 
@@ -965,8 +965,8 @@
     #calendarView .calendar-event.is-all-day.training,
     #calendarView .calendar-event.is-all-day.lesson
   ) {
-    border-color: #7928ca;
-    background: #7928ca;
+    border-color: var(--color-violet);
+    background: var(--color-violet);
     color: var(--color-white);
   }
 
@@ -1016,7 +1016,7 @@
     .desktop-profile-photo-card button.danger
   ) {
     border-color: #5d2929;
-    background: #2a1717;
+    background: var(--color-red-dark-bg);
     color: #ff8585;
   }
 
@@ -1054,7 +1054,7 @@
     #notificationClearModal
   ) .confirm-icon {
     border-color: #5d2929;
-    background: #2a1717;
+    background: var(--color-red-dark-bg);
     color: #ff8585;
   }
 }

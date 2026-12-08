@@ -68,7 +68,7 @@
   }
 
   .mobile-notification-head .mobile-notification-close {
-    font-size: 25px;
+    font-size: var(--text-5xl);
     font-weight: 400;
     line-height: 1;
   }
@@ -151,7 +151,7 @@
     margin: 0;
     padding: 0;
     border: 1.5px solid var(--mobile-video-faint);
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     background: var(--mobile-video-elevated);
     box-shadow: none;
   }
@@ -217,7 +217,7 @@
     width: 38px;
     height: 38px;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
     background: var(--mobile-video-soft);
     color: var(--mobile-video-ink);
     font-size: var(--text-md);
@@ -230,10 +230,10 @@
     width: 16px;
     height: 16px;
     border: 1px solid var(--mobile-video-elevated);
-    border-radius: 5px;
+    border-radius: var(--radius-2xs);
     background: var(--mobile-video-accent-soft);
     color: var(--mobile-video-accent-deep);
-    font-size: 8px;
+    font-size: var(--text-4xs);
   }
 
   .mobile-notification-page .notification-copy {

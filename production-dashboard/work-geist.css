@@ -36,7 +36,7 @@
 
   #worksView .project-board > .section-head h2 {
     color: var(--geist-ink);
-    font-size: 24px;
+    font-size: var(--text-5xl);
     font-weight: 600;
     line-height: 32px;
     letter-spacing: -0.8px;
@@ -187,7 +187,7 @@
 
   #worksView .project-list {
     overflow-x: auto;
-    border-radius: 0 0 12px 12px;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   }
 
   #worksView .work-row {
@@ -254,7 +254,7 @@
     height: 16px;
     min-height: 16px;
     border: 1px solid var(--color-gray-400);
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     background: var(--geist-elevated);
   }
 
@@ -267,7 +267,7 @@
     min-height: 180px;
     display: grid;
     place-items: center;
-    border-radius: 0 0 12px 12px;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
     background: var(--geist-elevated);
     color: var(--geist-mute);
     font-size: var(--text-sm);
@@ -311,7 +311,7 @@
 
   body:has(#worksView.active) .date-picker-top strong {
     color: var(--geist-ink);
-    font-size: 15px;
+    font-size: var(--text-base);
     font-weight: 600;
     letter-spacing: -0.3px;
   }
@@ -353,7 +353,7 @@
   }
 
   body:has(#worksView.active) .date-picker-days button.muted {
-    color: #c5c5c5;
+    color: var(--color-gray-400);
   }
 
   body:has(#worksView.active) .date-picker-days button.today {
@@ -453,8 +453,8 @@
   }
 
   #workDetail #deleteWorkDetailBtn {
-    border: 1px solid #ffd7d7;
-    background: #fff5f5;
+    border: 1px solid var(--color-red-line);
+    background: var(--color-red-bg);
     color: var(--color-red-text);
   }
 
@@ -594,7 +594,7 @@
     height: 16px;
     min-height: 16px;
     border: 1px solid var(--color-gray-400);
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     background: var(--geist-elevated);
     box-shadow: none;
   }
@@ -743,8 +743,8 @@
   }
 
   #workDetail .record-control.danger {
-    border-color: #ffd7d7;
-    background: #fff5f5;
+    border-color: var(--color-red-line);
+    background: var(--color-red-bg);
     color: var(--color-red-text);
   }
 
@@ -835,9 +835,9 @@
   }
 
   #workDetail .task-row-actions .badge.warn {
-    border-color: #f1cf70;
+    border-color: var(--color-yellow-soft);
     background: #fff3cd;
-    color: #855b00;
+    color: var(--color-amber-text);
   }
 
   #workDetail .task-row-actions .badge.danger {
@@ -854,7 +854,7 @@
   }
 
   #workDetail .studio-compact-toggle b {
-    background: #d8d8d8;
+    background: var(--color-gray-300);
   }
 
   #workDetail .studio-compact-toggle b::after {
@@ -891,8 +891,8 @@
   }
 
   #workDetail .studio-row-delete {
-    border: 1px solid #ffd7d7;
-    background: #fff5f5;
+    border: 1px solid var(--color-red-line);
+    background: var(--color-red-bg);
     color: var(--color-red-text);
     box-shadow: none;
   }
@@ -1027,7 +1027,7 @@
   color: var(--geist-ink);
   padding: 0;
   font: inherit;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 500;
   text-align: center;
   outline: 0;
@@ -1385,7 +1385,7 @@
     min-height: 40px;
     height: 40px;
     border: 1px solid var(--geist-hairline);
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
     background: var(--geist-elevated);
     color: var(--geist-ink);
     padding: 7px 10px;
@@ -1412,7 +1412,7 @@
     border-style: solid;
     border-color: var(--geist-hairline);
     background: var(--geist-soft);
-    color: var(--geist-faint, #a1a1a1);
+    color: var(--geist-faint, var(--color-gray-450));
     box-shadow: none;
   }
 
@@ -1494,7 +1494,7 @@
   }
 
   #workDetail .work-task-recurrence {
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
     background: var(--geist-canvas);
     padding: 12px;
   }
@@ -1509,7 +1509,7 @@
 
   #workDetail .task-form-footer .pill {
     min-height: 38px;
-    border-radius: 9px;
+    border-radius: var(--radius-sm);
     padding: 7px 16px;
     font-size: var(--text-sm);
     font-weight: 600;
@@ -1517,7 +1517,7 @@
 
   #workDetail .task-form-footer .pill.ghost {
     border-color: transparent;
-    border-radius: 100px;
+    border-radius: var(--radius-pill);
     background: var(--geist-soft);
     color: var(--geist-ink);
   }

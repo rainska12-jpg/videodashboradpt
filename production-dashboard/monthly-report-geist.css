@@ -105,7 +105,7 @@
 }
 
 #adminView .monthly-report-manager .pill.ghost:hover {
-  border-color: var(--geist-faint, #a1a1a1);
+  border-color: var(--geist-faint, var(--color-gray-450));
   background: var(--geist-soft, var(--color-gray-100));
 }
 
@@ -123,7 +123,7 @@
 #adminView .monthly-report-manager .pill:disabled {
   border-color: var(--geist-hairline, var(--color-gray-200));
   background: var(--geist-soft, var(--color-gray-100));
-  color: var(--geist-faint, #a1a1a1);
+  color: var(--geist-faint, var(--color-gray-450));
   opacity: 1;
 }
 
@@ -165,7 +165,7 @@
 
 #adminView .monthly-report-month-trigger:hover,
 #adminView .monthly-report-month-trigger[aria-expanded="true"] {
-  border-color: var(--geist-faint, #a1a1a1);
+  border-color: var(--geist-faint, var(--color-gray-450));
 }
 
 #adminView .monthly-report-month-trigger:focus-visible,
@@ -292,7 +292,7 @@
 #adminView .monthly-report-output-card h3 {
   margin-top: 3px;
   color: var(--geist-ink, var(--color-gray-900));
-  font-size: 17px;
+  font-size: var(--text-title);
   font-weight: 600;
   letter-spacing: -0.45px;
 }
@@ -402,7 +402,7 @@
   grid-template-columns: 18px minmax(0, 1fr) auto;
   gap: 10px;
   border-color: var(--geist-hairline, var(--color-gray-200));
-  border-radius: 7px;
+  border-radius: var(--radius-xs);
   background: var(--geist-elevated, var(--color-white));
   padding: 8px 11px;
 }
@@ -411,8 +411,8 @@
 #adminView .monthly-report-group-select > i {
   width: 17px;
   height: 17px;
-  border-color: var(--geist-faint, #a1a1a1);
-  border-radius: 4px;
+  border-color: var(--geist-faint, var(--color-gray-450));
+  border-radius: var(--radius-2xs);
 }
 
 #adminView .monthly-report-preview-item > input[type="checkbox"]:checked + i,
@@ -528,7 +528,7 @@
 }
 
 #adminView .monthly-report-output-grid strong {
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 #adminView .monthly-report-output-file {
@@ -585,8 +585,8 @@ body[data-theme="dark"] #adminView .monthly-report-manager {
 }
 
 body[data-theme="dark"] #adminView .monthly-report-stepper > button.is-current {
-  border-color: color-mix(in srgb, var(--report-accent) 45%, var(--geist-hairline, #2b332e));
-  background: color-mix(in srgb, var(--report-accent) 10%, var(--geist-elevated, #101512));
+  border-color: color-mix(in srgb, var(--report-accent) 45%, var(--geist-hairline, var(--color-dark-line)));
+  background: color-mix(in srgb, var(--report-accent) 10%, var(--geist-elevated, var(--color-dark-surface)));
 }
 
 body[data-theme="dark"] #adminView .monthly-report-manager :is(
@@ -602,7 +602,7 @@ body[data-theme="dark"] #adminView .monthly-report-manager :is(
 }
 
 body[data-theme="dark"] #adminView .monthly-report-notice.is-gpt {
-  background: color-mix(in srgb, var(--report-accent) 9%, var(--geist-elevated, #101512));
+  background: color-mix(in srgb, var(--report-accent) 9%, var(--geist-elevated, var(--color-dark-surface)));
 }
 
 /* Responsive */
@@ -702,7 +702,7 @@ body[data-theme="dark"] #adminView .monthly-report-notice.is-gpt {
   }
 
   #adminView .monthly-report-source-summary b {
-    font-size: 19px;
+    font-size: var(--text-2xl);
   }
 
   #adminView .monthly-report-notice {

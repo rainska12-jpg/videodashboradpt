@@ -45,7 +45,7 @@
   #calendarView #calendarTitle {
     margin-top: 5px;
     color: var(--geist-ink);
-    font-size: 24px;
+    font-size: var(--text-5xl);
     font-weight: 600;
     line-height: 32px;
     letter-spacing: -0.8px;
@@ -133,7 +133,7 @@
     min-width: 15px;
     height: 15px;
     border: 1px solid var(--color-gray-400);
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     background: var(--geist-elevated);
   }
 
@@ -200,16 +200,16 @@
   }
 
   #calendarView .calendar-day.is-muted {
-    background: #fcfcfc;
+    background: var(--color-gray-50);
     opacity: 1;
   }
 
   #calendarView .calendar-day.is-muted .day-number b {
-    color: #c7c7c7;
+    color: var(--color-gray-400);
   }
 
   #calendarView .calendar-day.is-today {
-    background: #f7fff9;
+    background: var(--color-green-bg);
     box-shadow: 0 0 0 2px var(--geist-accent) inset;
   }
 
@@ -245,7 +245,7 @@
     margin-top: 4px;
     border: 1px solid transparent;
     border-left-width: 3px;
-    border-radius: 5px;
+    border-radius: var(--radius-2xs);
     padding: 4px 6px;
     color: var(--geist-body);
     font-size: var(--text-2xs);
@@ -280,8 +280,8 @@
   }
 
   #calendarView .calendar-event.is-all-day.schedule {
-    border-color: #f5a623;
-    background: #f5a623;
+    border-color: var(--color-orange);
+    background: var(--color-orange);
     color: var(--color-gray-900);
     padding-left: 6px;
   }
@@ -289,8 +289,8 @@
   #calendarView .calendar-event.is-all-day.staff,
   #calendarView .calendar-event.is-all-day.training,
   #calendarView .calendar-event.is-all-day.lesson {
-    border-color: #7928ca;
-    background: #7928ca;
+    border-color: var(--color-violet);
+    background: var(--color-violet);
     color: var(--color-white);
   }
 
@@ -318,7 +318,7 @@
   #calendarView .calendar-event.is-timed.schedule {
     border-color: #f1d99b;
     border-left-color: #e0a800;
-    background: #fff8df;
+    background: var(--color-yellow-bg);
     color: #755400;
     padding-left: 6px;
   }
@@ -334,7 +334,7 @@
   #calendarView .calendar-event.is-timed.training,
   #calendarView .calendar-event.is-timed.lesson {
     border-color: #dac6ff;
-    border-left-color: #7928ca;
+    border-left-color: var(--color-violet);
     background: #f5efff;
     color: #5c2790;
   }
@@ -494,7 +494,7 @@
   min-width: 17px;
   height: 17px;
   border: 1px solid var(--color-gray-400);
-  border-radius: 4px;
+  border-radius: var(--radius-2xs);
   background: var(--geist-elevated);
 }
 
@@ -570,7 +570,7 @@ body:has(#calendarView.active) .date-picker-card {
 
 body:has(#calendarView.active) .date-picker-top strong {
   color: var(--geist-ink);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   letter-spacing: -0.3px;
 }
@@ -612,7 +612,7 @@ body:has(#calendarView.active) .date-picker-days button {
 }
 
 body:has(#calendarView.active) .date-picker-days button.muted {
-  color: #c5c5c5;
+  color: var(--color-gray-400);
 }
 
 body:has(#calendarView.active) .date-picker-days button.today {
@@ -755,8 +755,8 @@ body:has(#calendarView.active) .date-picker-bottom [data-date-today] {
 }
 
 #staffEventDetailModal .event-detail-actions .danger-pill {
-  border-color: #ffd2d2;
-  background: #fff1f1;
+  border-color: var(--color-red-line);
+  background: var(--color-red-bg);
   color: var(--color-red-text);
 }
 

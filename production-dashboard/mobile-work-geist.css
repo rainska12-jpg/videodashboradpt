@@ -26,7 +26,7 @@
   body:has(#mobileApp[data-mobile-section="works"]) .mobile-topbar.mobile-v2 strong {
     color: var(--mobile-video-ink);
     font-family: "Geist", "Inter", Arial, sans-serif;
-    font-size: 26px;
+    font-size: var(--text-6xl);
     font-weight: 600;
     line-height: 32px;
     letter-spacing: -1px;
@@ -164,7 +164,7 @@
 
   .mobile-work-list-heading strong {
     color: var(--mobile-video-ink);
-    font-size: 19px;
+    font-size: var(--text-2xl);
     font-weight: 600;
     line-height: 26px;
     letter-spacing: -0.6px;
@@ -296,7 +296,7 @@
     width: 4px;
     height: calc(100% + 23px);
     margin-top: -12px;
-    border-radius: 0 4px 4px 0;
+    border-radius: 0 var(--radius-2xs) var(--radius-2xs) 0;
     background: var(--mobile-video-stage-0);
   }
 
@@ -323,7 +323,7 @@
     color: var(--mobile-video-ink);
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 15px;
+    font-size: var(--text-base);
     font-weight: 600;
     line-height: 20px;
     letter-spacing: -0.4px;
@@ -376,7 +376,7 @@
   }
 
   body[data-theme="dark"] .mobile-work-status:is(.stage-0, .stage-1, .stage-2, .stage-3, .stage-4, .stage-5) {
-    color: #f4f7f5;
+    color: var(--color-dark-text);
   }
 
   .mobile-work-card .mobile-work-compact-meta {
@@ -417,7 +417,7 @@
   .mobile-work-deadline.overdue { color: var(--mobile-video-danger); }
 
   body[data-theme="dark"] .mobile-work-deadline.soon {
-    color: #f4cf76;
+    color: var(--color-yellow-soft);
   }
 
   .mobile-work-card > .mobile-work-due-chip {
@@ -447,7 +447,7 @@
 
   .mobile-work-due-chip.soon {
     border-color: color-mix(in srgb, #c89225 36%, var(--mobile-video-line));
-    background: color-mix(in srgb, #f5a623 13%, var(--mobile-video-elevated));
+    background: color-mix(in srgb, var(--color-orange) 13%, var(--mobile-video-elevated));
     color: #8a641f;
   }
 
@@ -459,7 +459,7 @@
   }
 
   body[data-theme="dark"] .mobile-work-due-chip.soon {
-    color: #f4cf76;
+    color: var(--color-yellow-soft);
   }
 
   body:has(#mobileApp[data-mobile-section="works"]) .mobile-sort-sheet {
@@ -545,7 +545,7 @@
   #workDetail #closeWorkDetailBtn::before {
     content: "‹";
     color: var(--mobile-video-body);
-    font-size: 28px;
+    font-size: var(--text-7xl);
     font-weight: 400;
     line-height: 1;
   }
@@ -717,7 +717,7 @@
   #workDetail .custom-select.compact.stage-5 { border-color: var(--mobile-video-stage-5); background: var(--mobile-video-stage-5-soft); color: var(--mobile-video-stage-5); }
 
   body[data-theme="dark"] #workDetail .custom-select.compact:is(.stage-0, .stage-1, .stage-2, .stage-3, .stage-4, .stage-5) {
-    color: #f4f7f5;
+    color: var(--color-dark-text);
   }
 
   #workDetail .date-field-control {
@@ -746,7 +746,7 @@
     min-height: 18px;
     max-height: 18px;
     border: 1.5px solid var(--mobile-video-faint);
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     background: var(--mobile-video-elevated);
     padding: 0;
     box-shadow: none;
@@ -775,7 +775,7 @@
     gap: 3px;
     overflow-x: auto;
     border: 1px solid var(--mobile-video-line);
-    border-radius: 8px 8px 0 0;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
     background: var(--mobile-video-elevated);
     padding: 5px;
   }
@@ -785,7 +785,7 @@
     min-width: 34px;
     min-height: 32px;
     border: 1px solid transparent;
-    border-radius: 5px;
+    border-radius: var(--radius-2xs);
     background: transparent;
     color: var(--mobile-video-mute);
     padding: 0 8px;
@@ -804,7 +804,7 @@
     margin: 0;
     border: 1px solid var(--mobile-video-line);
     border-top: 0;
-    border-radius: 0 0 8px 8px;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
     padding: 12px;
@@ -828,7 +828,7 @@
 
   #workDetail .records-head h2 {
     color: var(--mobile-video-ink);
-    font-size: 19px;
+    font-size: var(--text-2xl);
     font-weight: 600;
     letter-spacing: -0.5px;
   }
@@ -904,7 +904,7 @@
   #workDetail .task-add-title h3 {
     margin: 0;
     color: var(--mobile-video-ink) !important;
-    font-size: 15px;
+    font-size: var(--text-base);
     font-weight: 600;
     line-height: 20px;
   }
@@ -1215,8 +1215,8 @@
 
   #workDetail .task-row-actions .badge.warn {
     border-color: #e8cf78;
-    background: #fff8df;
-    color: #855b00;
+    background: var(--color-yellow-bg);
+    color: var(--color-amber-text);
   }
 
   #workDetail .task-row-actions .badge.danger {
@@ -1228,7 +1228,7 @@
   body[data-theme="dark"] #workDetail .task-row-actions .badge.warn {
     border-color: #665527;
     background: #2d2816;
-    color: #f4cf76;
+    color: var(--color-yellow-soft);
   }
 
   /* Management records */
@@ -1497,7 +1497,7 @@
     min-height: 18px;
     max-height: 18px;
     margin: 0;
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     padding: 0;
   }
 
@@ -1701,7 +1701,7 @@
   body:has(#workDetail.open) .date-picker-top strong,
   body:has(#workDetail.open) .time-picker-heading strong {
     color: var(--mobile-video-ink);
-    font-size: 15px;
+    font-size: var(--text-base);
     font-weight: 600;
   }
 
@@ -1720,7 +1720,7 @@
   body:has(#workDetail.open) .date-picker-top button {
     width: 36px;
     padding: 0;
-    font-size: 19px;
+    font-size: var(--text-2xl);
   }
 
   body:has(#workDetail.open) .date-picker-weekdays {
@@ -1832,7 +1832,7 @@
     gap: 10px 12px;
     width: min(520px, 100%);
     border: 1px solid var(--mobile-video-line);
-    border-radius: 14px;
+    border-radius: var(--radius-panel);
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
     padding: 20px;
@@ -2048,7 +2048,7 @@
     margin: 0;
     padding: 0;
     border: 1.5px solid var(--mobile-video-faint) !important;
-    border-radius: 4px !important;
+    border-radius: var(--radius-2xs) !important;
     background-color: var(--mobile-video-elevated) !important;
     background-image: none !important;
     box-shadow: none !important;

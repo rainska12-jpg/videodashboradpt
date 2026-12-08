@@ -27,7 +27,7 @@
   body:has(#mobileApp[data-mobile-section="calendar"]) .mobile-topbar.mobile-v2 strong {
     color: var(--mobile-video-ink);
     font-family: "Geist", "Inter", Arial, sans-serif;
-    font-size: 26px;
+    font-size: var(--text-6xl);
     font-weight: 600;
     line-height: 32px;
     letter-spacing: -1px;
@@ -192,7 +192,7 @@
     border: 1px solid var(--mobile-video-elevated);
     background: var(--mobile-video-accent);
     color: var(--color-on-green);
-    font-size: 8px;
+    font-size: var(--text-4xs);
     font-weight: 600;
   }
 
@@ -334,15 +334,15 @@
     height: 4px;
   }
 
-  .mobile-calendar-dots i.source-project { background: #00b545; }
+  .mobile-calendar-dots i.source-project { background: var(--color-green-strong); }
   .mobile-calendar-dots i.source-work { background: var(--color-blue); }
-  .mobile-calendar-dots i.source-task { background: #7928ca; }
-  .mobile-calendar-dots i.source-staff { background: #f5a623; }
+  .mobile-calendar-dots i.source-task { background: var(--color-violet); }
+  .mobile-calendar-dots i.source-staff { background: var(--color-orange); }
   .mobile-calendar-dots i.source-schedule { background: var(--mobile-video-mute); }
 
   .mobile-calendar-dots em {
     color: var(--mobile-video-mute);
-    font-size: 8px;
+    font-size: var(--text-4xs);
   }
 
   .mobile-calendar-day-list,
@@ -396,10 +396,10 @@
     background: var(--mobile-video-mute);
   }
 
-  .mobile-calendar-event-card.source-project::before { background: #00b545; }
+  .mobile-calendar-event-card.source-project::before { background: var(--color-green-strong); }
   .mobile-calendar-event-card.source-work::before { background: var(--color-blue); }
-  .mobile-calendar-event-card.source-task::before { background: #7928ca; }
-  .mobile-calendar-event-card.source-staff::before { background: #f5a623; }
+  .mobile-calendar-event-card.source-task::before { background: var(--color-violet); }
+  .mobile-calendar-event-card.source-staff::before { background: var(--color-orange); }
 
   .mobile-calendar-event-card.is-completed {
     opacity: 0.58;
@@ -546,7 +546,7 @@
     padding: 9px 14px calc(14px + env(safe-area-inset-bottom));
     border: 1px solid var(--mobile-video-line);
     border-bottom: 0;
-    border-radius: 18px 18px 0 0;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
     background: var(--mobile-video-elevated);
     color: var(--mobile-video-ink);
     box-shadow: var(--mobile-video-float);
@@ -720,7 +720,7 @@
   #scheduleModal .schedule-card h2,
   #staffEventDetailModal .event-detail-card h2 {
     color: var(--mobile-video-ink);
-    font-size: 19px;
+    font-size: var(--text-2xl);
     line-height: 26px;
     letter-spacing: -0.5px;
   }
@@ -796,7 +796,7 @@
     box-sizing: border-box;
     flex: 0 0 18px;
     border: 1.5px solid var(--mobile-video-faint);
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     background: var(--mobile-video-elevated);
     box-shadow: none;
   }
@@ -893,8 +893,8 @@
   }
 
   #staffEventDetailModal .event-detail-actions .danger-pill {
-    border-color: #ffd2d2;
-    background: #fff1f1;
+    border-color: var(--color-red-line);
+    background: var(--color-red-bg);
     color: var(--color-red-text);
   }
 
@@ -919,7 +919,7 @@
     overflow: hidden;
     border: 1px solid var(--mobile-video-line);
     border-bottom: 0;
-    border-radius: 18px 18px 0 0;
+    border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
     background: var(--mobile-video-canvas);
     color: var(--mobile-video-ink);
     box-shadow: var(--mobile-video-float);
@@ -1111,7 +1111,7 @@
     box-sizing: border-box;
     flex: 0 0 18px;
     border: 1.5px solid var(--mobile-video-faint);
-    border-radius: 4px;
+    border-radius: var(--radius-2xs);
     background: var(--mobile-video-elevated);
   }
 
@@ -1269,7 +1269,7 @@
   }
 
   body[data-theme="dark"] :is(.mobile-calendar-view-switch button.active, .mobile-week-calendar button.selected, .mobile-calendar-filter-chips button.selected) {
-    color: #b9f8cf;
+    color: var(--color-green-light);
   }
 }
 

@@ -27,7 +27,7 @@
   body:has(#mobileApp[data-mobile-section="board"]) .mobile-topbar.mobile-v2 strong {
     color: var(--mobile-video-ink);
     font-family: "Geist", "Inter", Arial, sans-serif;
-    font-size: 26px;
+    font-size: var(--text-6xl);
     font-weight: 600;
     line-height: 32px;
     letter-spacing: -1px;
@@ -90,7 +90,7 @@
   .mobile-board-actions [data-board-write] {
     min-height: 40px;
     border: 1px solid var(--mobile-video-accent);
-    border-radius: 100px;
+    border-radius: var(--radius-pill);
     background: var(--mobile-video-accent);
     color: var(--color-on-green);
     padding: 0 15px;
@@ -202,7 +202,7 @@
     min-width: 0;
     min-height: 38px;
     border: 0;
-    border-radius: 7px;
+    border-radius: var(--radius-xs);
     background: transparent;
     color: var(--mobile-video-body);
     padding: 0 8px;
@@ -271,7 +271,7 @@
 
   .mobile-board-row-main > i {
     color: var(--mobile-video-faint);
-    font-size: 21px;
+    font-size: var(--text-3xl);
     font-style: normal;
     font-weight: 400;
     line-height: 1;
@@ -350,7 +350,7 @@
   .mobile-board-full .board-detail-card h2 {
     margin: 0;
     color: var(--mobile-video-ink);
-    font-size: 23px;
+    font-size: var(--text-4xl);
     font-weight: 600;
     line-height: 29px;
     letter-spacing: -0.8px;
@@ -421,7 +421,7 @@
     min-width: 20px;
     height: 20px;
     border: 1.5px solid var(--mobile-video-line);
-    border-radius: 5px;
+    border-radius: var(--radius-2xs);
     background: var(--mobile-video-elevated);
     padding: 0;
   }
@@ -547,7 +547,7 @@
   .mobile-board-full .board-detail-card > header h2 {
     overflow-wrap: anywhere;
     color: var(--mobile-video-ink);
-    font-size: 24px;
+    font-size: var(--text-5xl);
     font-weight: 600;
     line-height: 31px;
     letter-spacing: -0.9px;
@@ -577,7 +577,7 @@
   .mobile-board-full .board-detail-meta button {
     min-height: 28px;
     border: 1px solid var(--mobile-video-accent);
-    border-radius: 100px;
+    border-radius: var(--radius-pill);
     background: var(--mobile-video-accent-soft);
     color: var(--mobile-video-accent-deep);
     padding: 0 8px;
@@ -792,7 +792,7 @@
 
   .mobile-board-full .board-editor-heading h2 {
     color: var(--mobile-video-ink);
-    font-size: 24px;
+    font-size: var(--text-5xl);
     line-height: 31px;
     letter-spacing: -0.9px;
   }
