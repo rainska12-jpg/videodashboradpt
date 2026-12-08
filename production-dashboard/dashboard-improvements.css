@@ -102,3 +102,140 @@
     color: var(--mobile-video-mute, #8f8f8f);
   }
 }
+
+/* 모바일 영상 필터 (2026-12-08). 정렬 | 필터 | 완료 세 칸, 필터 창은 기존 하단 창·칩 모양을 그대로 쓴다. */
+@media (max-width: 768px) {
+  #mobileApp .mobile-project-toolbar {
+    grid-template-columns: minmax(0, 1fr) 42px 92px;
+  }
+  #mobileApp .mobile-project-filter-trigger {
+    position: relative;
+    box-sizing: border-box;
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--mobile-video-line, #e7e7e7);
+    border-radius: 6px;
+    background: var(--mobile-video-elevated, #fff);
+    color: var(--mobile-video-body, #4d4d4d);
+    box-shadow: var(--mobile-video-shadow, none);
+  }
+  #mobileApp .mobile-project-filter-trigger svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  #mobileApp .mobile-project-filter-trigger.active {
+    border-color: var(--mobile-video-accent-deep, #00b545);
+    background: var(--mobile-video-accent-soft, #e8fff1);
+    color: var(--mobile-video-accent-deep, #00b545);
+  }
+  #mobileApp .mobile-project-filter-trigger small {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 17px;
+    height: 17px;
+    display: grid;
+    place-items: center;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--mobile-video-accent, #00ed64);
+    color: #06140a;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  #mobileApp .mobile-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  #mobileApp .mobile-active-filters button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    max-width: 100%;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid var(--mobile-video-accent-deep, #00b545);
+    border-radius: 999px;
+    background: var(--mobile-video-accent-soft, #e8fff1);
+    color: var(--mobile-video-ink, #171717);
+    font-size: 12px;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #mobileApp .mobile-active-filters button span {
+    color: var(--mobile-video-mute, #8f8f8f);
+    font-size: 11px;
+  }
+  #mobileApp .mobile-active-filters button b {
+    color: var(--mobile-video-mute, #8f8f8f);
+    font-size: 15px;
+    font-weight: 400;
+  }
+  #mobileApp .mobile-project-filter-sheet {
+    gap: 12px;
+  }
+  #mobileApp .mobile-project-filter-group {
+    display: grid;
+    gap: 6px;
+  }
+  #mobileApp .mobile-project-filter-group h4 {
+    margin: 0;
+    padding: 0 4px;
+    color: var(--mobile-video-mute, #8f8f8f);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  body:has(#mobileApp[data-mobile-section="projects"]) .mobile-project-filter-sheet .mobile-owner-chip-grid button.active {
+    border-color: var(--mobile-video-accent, #00ed64);
+    background: var(--mobile-video-accent, #00ed64);
+    color: #06140a;
+  }
+  #mobileApp .mobile-project-filter-actions {
+    position: sticky;
+    bottom: -10px;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 8px;
+    margin: 0 -10px -10px;
+    padding: 10px;
+    border-top: 1px solid var(--mobile-video-line, #e7e7e7);
+    background: var(--mobile-video-elevated, #fff);
+  }
+  body:has(#mobileApp[data-mobile-section="projects"]) .mobile-project-filter-actions button {
+    min-height: 44px;
+    display: grid;
+    grid-template-columns: 1fr;
+    place-items: center;
+    padding: 0 10px;
+    border: 1px solid var(--mobile-video-line, #e7e7e7);
+    border-radius: 6px;
+    background: var(--mobile-video-elevated, #fff);
+    color: var(--mobile-video-body, #4d4d4d);
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  body:has(#mobileApp[data-mobile-section="projects"]) .mobile-project-filter-actions button.primary {
+    border-color: var(--mobile-video-accent, #00ed64);
+    background: var(--mobile-video-accent, #00ed64);
+    color: #06140a;
+  }
+  body:has(#mobileApp[data-mobile-section="projects"]) .mobile-project-filter-actions button:disabled {
+    opacity: 0.45;
+  }
+}

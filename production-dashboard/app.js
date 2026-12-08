@@ -3730,15 +3730,27 @@ function taskItemMatchesSearch(item, query) {
     .includes(value);
 }
 
+// 영상 필터(분류·발주부서·진행상태). PC 필터 패널과 모바일 필터 창이 같은 값(projectFilters)을 쓴다.
+const PROJECT_FILTER_GROUPS = [
+  { key: "type", label: "분류", optionKey: "types" },
+  { key: "client", label: "발주부서", optionKey: "clients" },
+  { key: "status", label: "진행상태", optionKey: "statuses" }
+];
+
+function projectMatchesFilters(project, filters = projectFilters) {
+  return PROJECT_FILTER_GROUPS.every(({ key }) => !filters?.[key] || project[key] === filters[key]);
+}
+
+function activeProjectFilterCount(filters = projectFilters) {
+  return PROJECT_FILTER_GROUPS.filter(({ key }) => filters?.[key]).length;
+}
+
 function renderProjectList() {
   const filteredProjects = state.projects
     .filter((project) => {
       if (projectHideDone && project.broadcastCompleted) return false;
       const matchesQuery = projectMatchesSearch(project, projectSearchQuery);
-      const matchesType = !projectFilters.type || project.type === projectFilters.type;
-      const matchesClient = !projectFilters.client || project.client === projectFilters.client;
-      const matchesStatus = !projectFilters.status || project.status === projectFilters.status;
-      return matchesQuery && matchesType && matchesClient && matchesStatus;
+      return matchesQuery && projectMatchesFilters(project);
     })
     .sort((a, b) => {
       const direction = projectSort.direction === "asc" ? 1 : -1;
@@ -11608,6 +11620,7 @@ let mobileTaskSortOpen = false;
 let mobileTaskOwnerFilterOpen = false;
 let mobileTaskDetailRef = null;
 let mobileProjectSortOpen = false;
+let mobileProjectFilterOpen = false;
 let mobileAddMode = "";
 let mobileMoreRoute = viewPref("mobileMoreRoute", "more");
 let mobileMoreHistory = [];
@@ -12083,13 +12096,89 @@ function mobileListSearchMarkup(kind) {
 
 function mobileListCountLabel(kind, count) {
   const value = mobileListSearchValue(kind).trim();
-  return value ? `‘${value}’ 검색 결과 ${count}건` : `총 ${count}건`;
+  const filtered = kind === "projects" && activeProjectFilterCount() > 0;
+  if (value && filtered) return `‘${value}’ 검색·필터 결과 ${count}건`;
+  if (value) return `‘${value}’ 검색 결과 ${count}건`;
+  if (filtered) return `필터 결과 ${count}건`;
+  return `총 ${count}건`;
 }
 
 function mobileListSearchEmpty(kind) {
   const value = mobileListSearchValue(kind).trim();
   const label = { projects: "영상이", works: "업무가", tasks: "할 일이" }[kind];
-  return `<div class="empty mobile-list-search-empty">‘${esc(value)}’에 맞는 ${label} 없습니다.<br /><small>검색어를 지우거나 완료 항목 표시를 켜 보세요.</small></div>`;
+  const filtered = kind === "projects" && activeProjectFilterCount() > 0;
+  const subject = value ? `‘${esc(value)}’에 맞는` : "필터 조건에 맞는";
+  const hint = filtered ? "검색어나 필터를 바꾸거나 완료 항목 표시를 켜 보세요." : "검색어를 지우거나 완료 항목 표시를 켜 보세요.";
+  return `<div class="empty mobile-list-search-empty">${subject} ${label} 없습니다.<br /><small>${hint}</small></div>`;
+}
+
+// ── 모바일 영상 필터 창 ──
+function mobileProjectFilterOptions(group) {
+  const options = [...(state.options?.[group.optionKey] || [])];
+  const current = projectFilters?.[group.key];
+  // 관리자 모드에서 지운 항목으로 걸어 둔 필터도 풀 수 있게 목록에 남긴다.
+  if (current && !options.includes(current)) options.push(current);
+  return options;
+}
+
+function mobileProjectFilterTrigger() {
+  const count = activeProjectFilterCount();
+  return `
+    <button class="mobile-project-filter-trigger ${count || mobileProjectFilterOpen ? "active" : ""}" data-mobile-open-project-filter type="button" aria-label="${count ? `필터 ${count}개 적용` : "필터"}" aria-expanded="${mobileProjectFilterOpen}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
+      ${count ? `<small>${count}</small>` : ""}
+    </button>
+  `;
+}
+
+function mobileProjectActiveFiltersMarkup() {
+  const active = PROJECT_FILTER_GROUPS.filter(({ key }) => projectFilters?.[key]);
+  if (!active.length) return "";
+  return `
+    <div class="mobile-active-filters" aria-label="적용된 필터">
+      ${active.map((group) => `<button data-mobile-project-filter-group="${group.key}" data-mobile-project-filter-value="" type="button" aria-label="${esc(`${group.label} 필터 해제: ${projectFilters[group.key]}`)}"><span>${esc(group.label)}</span>${esc(projectFilters[group.key])}<b aria-hidden="true">×</b></button>`).join("")}
+    </div>
+  `;
+}
+
+function renderMobileProjectFilterSheet(resultCount) {
+  if (!mobileProjectFilterOpen) return "";
+  return `
+    <div class="mobile-sort-backdrop" data-mobile-close-project-filter></div>
+    <section class="mobile-sort-sheet mobile-owner-chip-sheet mobile-project-filter-sheet" role="dialog" aria-label="영상 필터">
+      <i></i>
+      <h3>영상 필터</h3>
+      ${PROJECT_FILTER_GROUPS.map((group) => {
+        const current = projectFilters?.[group.key] || "";
+        return `
+          <div class="mobile-project-filter-group" role="group" aria-label="${esc(group.label)}">
+            <h4>${esc(group.label)}</h4>
+            <div class="mobile-owner-chip-grid">
+              <button class="${!current ? "active" : ""}" data-mobile-project-filter-group="${group.key}" data-mobile-project-filter-value="" type="button" aria-pressed="${!current}">전체</button>
+              ${mobileProjectFilterOptions(group).map((option) => `<button class="${current === option ? "active" : ""}" data-mobile-project-filter-group="${group.key}" data-mobile-project-filter-value="${esc(option)}" type="button" aria-pressed="${current === option}">${esc(option)}</button>`).join("")}
+            </div>
+          </div>
+        `;
+      }).join("")}
+      <div class="mobile-project-filter-actions">
+        <button data-mobile-project-filter-reset type="button" ${activeProjectFilterCount() ? "" : "disabled"}>초기화</button>
+        <button class="primary" data-mobile-close-project-filter type="button">${resultCount}건 보기</button>
+      </div>
+    </section>
+  `;
+}
+
+function setMobileProjectFilter(key, value) {
+  if (!PROJECT_FILTER_GROUPS.some((group) => group.key === key)) return;
+  projectFilters = { ...projectFilters, [key]: value || "" };
+  saveViewPrefs({ projectFilters });
+  renderMobileDashboard();
+}
+
+function resetMobileProjectFilters() {
+  projectFilters = { type: "", client: "", status: "" };
+  saveViewPrefs({ projectFilters });
+  renderMobileDashboard();
 }
 
 function setMobileListSearch(kind, value) {
@@ -12124,7 +12213,7 @@ function refreshMobileListResults(kind) {
 }
 
 function sortedMobileProjects() {
-  return state.projects.filter((project) => !(projectHideDone && project.broadcastCompleted) && projectMatchesSearch(project, projectSearchQuery)).sort((a, b) => {
+  return state.projects.filter((project) => !(projectHideDone && project.broadcastCompleted) && projectMatchesSearch(project, projectSearchQuery) && projectMatchesFilters(project)).sort((a, b) => {
     const direction = projectSort.direction === "desc" ? -1 : 1;
     const aValue = projectSortValue(a, projectSort.key);
     const bValue = projectSortValue(b, projectSort.key);
@@ -12199,16 +12288,18 @@ function renderMobileProjectCards() {
         <span>${esc(mobileProjectSortLabel())}</span>
         <i>⌄</i>
       </button>
+      ${mobileProjectFilterTrigger()}
       <label class="mobile-hide-done-toggle">
         <span>완료</span>
         <input data-mobile-show-completed-projects type="checkbox" ${!projectHideDone ? "checked" : ""} />
         <b></b>
       </label>
     </div>
+    ${mobileProjectActiveFiltersMarkup()}
     ${mobileListSearchMarkup("projects")}
     <div class="mobile-section-head mobile-project-head"><span>${esc(mobileListCountLabel("projects", projects.length))}</span></div>
     <div class="mobile-card-list mobile-project-list">
-      ${!projects.length && projectSearchQuery.trim() ? mobileListSearchEmpty("projects") : projects.length ? projects.map((project) => {
+      ${!projects.length && (projectSearchQuery.trim() || activeProjectFilterCount()) ? mobileListSearchEmpty("projects") : projects.length ? projects.map((project) => {
         const due = mobileProjectDueInfo(project);
         const statusClassName = mobileProjectStatusClass(project.status);
         return `
@@ -12229,6 +12320,7 @@ function renderMobileProjectCards() {
       }).join("") : `<div class="empty">${projectHideDone && state.projects.some((project) => project.broadcastCompleted) ? "방영완료 항목 표시를 켜면 확인할 수 있습니다." : "등록된 프로젝트가 없습니다."}</div>`}
     </div>
     ${renderMobileProjectSortSheet()}
+    ${renderMobileProjectFilterSheet(projects.length)}
   `;
 }
 
@@ -13809,7 +13901,11 @@ function bindMobileCoreActions(app) {
   });
   bind("[data-mobile-open-project]", (button) => openProjectDetail(button.dataset.mobileOpenProject));
   bind("[data-mobile-open-work]", (button) => openWorkDetail(button.dataset.mobileOpenWork));
-  bind("[data-mobile-open-project-sort]", () => { mobileProjectSortOpen = !mobileProjectSortOpen; renderMobileDashboard(); });
+  bind("[data-mobile-open-project-sort]", () => { mobileProjectSortOpen = !mobileProjectSortOpen; mobileProjectFilterOpen = false; renderMobileDashboard(); });
+  bind("[data-mobile-open-project-filter]", () => { mobileProjectFilterOpen = !mobileProjectFilterOpen; mobileProjectSortOpen = false; renderMobileDashboard(); });
+  bind("[data-mobile-close-project-filter]", () => { mobileProjectFilterOpen = false; renderMobileDashboard(); });
+  bind("[data-mobile-project-filter-group]", (button) => setMobileProjectFilter(button.dataset.mobileProjectFilterGroup, button.dataset.mobileProjectFilterValue));
+  bind("[data-mobile-project-filter-reset]", () => resetMobileProjectFilters());
   bind("[data-mobile-close-project-sort]", () => { mobileProjectSortOpen = false; renderMobileDashboard(); });
   bind("[data-mobile-project-sort-key]", (button) => {
     projectSort = { key: button.dataset.mobileProjectSortKey, direction: button.dataset.mobileProjectSortDirection };
@@ -14536,6 +14632,7 @@ function closeTopMobileLayer() {
   if (mobileStudioFilterOpen) { mobileStudioFilterOpen = false; mobileStudioFilterDraft = null; renderMobileDashboard(); return true; }
   if (mobileCalendarFilterOpen) { closeMobileCalendarFilter(); return true; }
   if (mobileProjectSortOpen) { mobileProjectSortOpen = false; renderMobileDashboard(); return true; }
+  if (mobileProjectFilterOpen) { mobileProjectFilterOpen = false; renderMobileDashboard(); return true; }
   if (mobileWorkSortOpen) { mobileWorkSortOpen = false; renderMobileDashboard(); return true; }
   if (mobileTaskSortOpen || mobileTaskOwnerFilterOpen) {
     mobileTaskSortOpen = false;

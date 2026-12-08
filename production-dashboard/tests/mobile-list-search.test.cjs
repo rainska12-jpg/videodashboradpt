@@ -28,6 +28,7 @@ function harness() {
     };
     var names = { kim: '김PD', lee: '이PD' };
     var projectSearchQuery = '', workSearchQuery = '', mobileTaskSearch = '';
+    var projectFilters = { type: '', client: '', status: '' };
     var projectHideDone = true, workHideDone = true;
     var projectSort = { key: 'title', direction: 'asc' }, workSort = { key: 'title', direction: 'asc' };
     var mobileTaskFilter = 'all', mobileTaskOwner = '', mobileTaskHideDone = false, mobileTaskSort = 'due';
@@ -51,7 +52,9 @@ function harness() {
       ];
     }
   `, ctx);
-  for (const name of ['normalizedSearchQuery', 'projectMatchesSearch', 'workMatchesSearch', 'taskItemMatchesSearch', 'mobileListSearchValue', 'mobileListSearchMarkup', 'mobileListCountLabel', 'mobileListSearchEmpty', 'setMobileListSearch', 'sortedMobileProjects', 'sortedMobileWorks', 'mobileFilteredTasks']) {
+  const groups = source.indexOf('const PROJECT_FILTER_GROUPS = ');
+  vm.runInContext(source.slice(groups, source.indexOf('];', groups) + 2).replace('const ', 'var '), ctx);
+  for (const name of ['projectMatchesFilters', 'activeProjectFilterCount', 'normalizedSearchQuery', 'projectMatchesSearch', 'workMatchesSearch', 'taskItemMatchesSearch', 'mobileListSearchValue', 'mobileListSearchMarkup', 'mobileListCountLabel', 'mobileListSearchEmpty', 'setMobileListSearch', 'sortedMobileProjects', 'sortedMobileWorks', 'mobileFilteredTasks']) {
     vm.runInContext(fn(name), ctx);
   }
   const constStart = source.indexOf('const MOBILE_LIST_SEARCH = {');
