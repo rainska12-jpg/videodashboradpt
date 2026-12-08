@@ -78,14 +78,14 @@
   --radius-sheet: 18px; /* 팝업·아래에서 올라오는 창 */
   --radius-pill: 999px; /* 완전히 둥근 끝 */
 
-  /* 글자 크기 */
-  --text-4xs: 8px;
-  --text-3xs: 9px;
-  --text-2xs: 10px;
-  --text-xs: 11px;
-  --text-sm: 12px;
-  --text-md: 13px;
-  --text-lg: 14px;
+  /* 글자 크기 — 2026-12-08 작은 글자(예전 14px 이하)를 2px씩 키움 */
+  --text-4xs: 10px; /* 예전 8px */
+  --text-3xs: 11px; /* 예전 9px */
+  --text-2xs: 12px; /* 예전 10px */
+  --text-xs: 13px; /* 예전 11px */
+  --text-sm: 14px; /* 예전 12px */
+  --text-md: 15px; /* 예전 13px */
+  --text-lg: 16px; /* 예전 14px */
   --text-base: 15px; /* 모바일 본문 */
   --text-xl: 16px;
   --text-title: 17px; /* 모바일 제목 */

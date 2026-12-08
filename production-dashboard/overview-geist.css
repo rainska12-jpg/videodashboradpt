@@ -326,7 +326,7 @@
 #mobileApp .mobile-overview-greeting > span,
 #mobileApp .mobile-overview-panel header > span {
   color: #00a94b;
-  font: 700 9px/1 Geist Mono, monospace;
+  font: 700 var(--text-3xs)/1 Geist Mono, monospace;
   letter-spacing: .1em;
 }
 

@@ -78,3 +78,13 @@ test('1px 차이로 흩어져 있던 둥글기·글자 크기는 가까운 공�
   assert.equal(tokens.get('--text-base'), '15px', '모바일 본문 15px은 일부러 쓰는 크기라 이름을 붙여 남김');
   assert.equal(tokens.get('--text-title'), '17px');
 });
+
+test('작은 글자를 2px 키운 뒤 가장 작은 글자는 10px, 많이 쓰는 12px 자리는 14px이다', () => {
+  const textSizes = [...tokens].filter(([n]) => n.startsWith('--text-')).map(([, v]) => parseInt(v, 10));
+  assert.equal(Math.min(...textSizes), 10);
+  assert.equal(tokens.get('--text-sm'), '14px');
+  assert.equal(tokens.get('--text-xs'), '13px');
+  for (const [file, css] of Object.entries(sources)) {
+    for (const m of css.matchAll(/font:\s*\d+\s+(\d+)px/g)) assert.ok(Number(m[1]) > 14, `${file}: font 묶음 표기의 작은 글자는 공통 값으로 (${m[0]})`);
+  }
+});

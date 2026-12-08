@@ -465,6 +465,11 @@
     font-weight: 500;
   }
 
+  /* 긴 항목 이름은 칸 끝에서 잘리지 않고 …으로 줄임(수정할 때는 전체가 보임) */
+  #adminView .admin-option-input[readonly] {
+    text-overflow: ellipsis;
+  }
+
   #adminView .admin-option-input:not([readonly]) {
     border-color: var(--geist-accent);
     background: var(--geist-elevated);
@@ -1290,7 +1295,7 @@
   border-radius: 50%;
   background: var(--geist-soft, var(--color-gray-100));
   color: var(--geist-mute, var(--color-gray-600));
-  font: 700 13px "Geist Mono", monospace;
+  font: 700 var(--text-md) "Geist Mono", monospace;
   font-style: normal;
   transition: border-color .18s ease, background .18s ease, color .18s ease, transform .18s ease;
 }
@@ -1536,7 +1541,7 @@
 #adminView .monthly-report-output-file strong {
   overflow-wrap: anywhere;
   color: var(--geist-ink, var(--color-gray-950));
-  font: 600 12px "Geist Mono", "Apple SD Gothic Neo", monospace;
+  font: 600 var(--text-sm) "Geist Mono", "Apple SD Gothic Neo", monospace;
 }
 
 #adminView .monthly-report-toolbar,
@@ -1579,7 +1584,7 @@
   background: var(--geist-elevated, var(--color-white));
   color: var(--geist-ink, var(--color-gray-950));
   padding: 0 11px 0 13px;
-  font: 500 12px "Geist", "Apple SD Gothic Neo", sans-serif;
+  font: 500 var(--text-sm) "Geist", "Apple SD Gothic Neo", sans-serif;
   cursor: pointer;
 }
 #adminView .monthly-report-month-trigger:hover,
@@ -1632,7 +1637,7 @@
   border-radius: var(--radius-xs);
   background: transparent;
   color: var(--geist-body, var(--color-gray-800));
-  font: 550 11px "Geist", "Apple SD Gothic Neo", sans-serif;
+  font: 550 var(--text-xs) "Geist", "Apple SD Gothic Neo", sans-serif;
   cursor: pointer;
 }
 #adminView .monthly-report-month-grid button:hover { background: var(--geist-soft, var(--color-gray-100)); color: var(--geist-ink, var(--color-gray-950)); }
@@ -1650,7 +1655,7 @@
   background: transparent;
   color: #008f3e;
   padding: 6px 8px;
-  font: 650 10px "Geist", "Apple SD Gothic Neo", sans-serif;
+  font: 650 var(--text-2xs) "Geist", "Apple SD Gothic Neo", sans-serif;
   cursor: pointer;
 }
 #adminView .monthly-report-month-popover > footer button:hover { background: rgba(0, 201, 88, 0.09); }
@@ -1746,7 +1751,7 @@
   background: var(--geist-elevated, var(--color-white));
   color: var(--geist-mute, var(--color-gray-600));
   padding: 0 7px;
-  font: 600 8px "Geist", "Apple SD Gothic Neo", sans-serif;
+  font: 600 var(--text-4xs) "Geist", "Apple SD Gothic Neo", sans-serif;
   cursor: pointer;
 }
 #adminView .monthly-report-collapse-toggle:hover {
@@ -1823,7 +1828,7 @@
   background: var(--geist-elevated, var(--color-white));
   color: var(--geist-ink, var(--color-gray-950));
   padding: 16px;
-  font: 500 11px/1.75 "Geist", "Apple SD Gothic Neo", sans-serif;
+  font: 500 var(--text-xs)/1.75 "Geist", "Apple SD Gothic Neo", sans-serif;
   tab-size: 2;
 }
 #adminView .monthly-report-document-editor:first-child textarea { min-height: 430px; }
@@ -2007,8 +2012,8 @@
 #adminView .monthly-report-preview-item > i { width: 16px; height: 16px; display: grid; place-items: center; border: 1px solid var(--geist-faint, #aaa); border-radius: var(--radius-2xs); background: var(--geist-elevated, var(--color-white)); }
 #adminView .monthly-report-preview-item > input[type="checkbox"]:checked + i { border-color: var(--color-green-strong); background: var(--color-green-mid); }
 #adminView .monthly-report-preview-item > input[type="checkbox"]:checked + i::after { content: "✓"; color: #041a0d; font-size: var(--text-2xs); font-style: normal; font-weight: 800; }
-#adminView .monthly-report-preview-item > input[type="text"] { min-width: 0; border: 0; outline: 0; background: transparent; color: var(--geist-ink, var(--color-gray-950)); padding: 3px 0; font: 500 11px/1.45 "Geist", "Apple SD Gothic Neo", sans-serif; }
-#adminView .monthly-report-preview-item > span { min-width: 0; color: var(--geist-ink, var(--color-gray-950)); font: 500 11px/1.45 "Geist", "Apple SD Gothic Neo", sans-serif; }
+#adminView .monthly-report-preview-item > input[type="text"] { min-width: 0; border: 0; outline: 0; background: transparent; color: var(--geist-ink, var(--color-gray-950)); padding: 3px 0; font: 500 var(--text-xs)/1.45 "Geist", "Apple SD Gothic Neo", sans-serif; }
+#adminView .monthly-report-preview-item > span { min-width: 0; color: var(--geist-ink, var(--color-gray-950)); font: 500 var(--text-xs)/1.45 "Geist", "Apple SD Gothic Neo", sans-serif; }
 #adminView .monthly-report-item-badges {
   display: flex;
   align-items: center;
@@ -2050,7 +2055,7 @@
 #adminView .monthly-report-prompt-card[open] summary > span::after { content: "접기"; }
 #adminView .monthly-report-prompt-card > div { display: grid; gap: 10px; padding: 18px 20px; }
 #adminView .monthly-report-prompt-card p { margin: 0; color: var(--geist-mute, var(--color-gray-600)); font-size: var(--text-2xs); }
-#adminView .monthly-report-prompt-card textarea { width: 100%; resize: vertical; border: 1px solid var(--geist-hairline, var(--color-gray-300)); border-radius: var(--radius-xs); background: var(--geist-canvas, var(--color-gray-50)); color: var(--geist-body, #333); padding: 12px; font: 400 11px/1.65 "Geist", "Apple SD Gothic Neo", sans-serif; }
+#adminView .monthly-report-prompt-card textarea { width: 100%; resize: vertical; border: 1px solid var(--geist-hairline, var(--color-gray-300)); border-radius: var(--radius-xs); background: var(--geist-canvas, var(--color-gray-50)); color: var(--geist-body, #333); padding: 12px; font: 400 var(--text-xs)/1.65 "Geist", "Apple SD Gothic Neo", sans-serif; }
 #adminView .monthly-report-prompt-card footer small { color: var(--geist-mute, var(--color-gray-600)); font-size: var(--text-3xs); }
 
 @media (max-width: 900px) {

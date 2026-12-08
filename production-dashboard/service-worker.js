@@ -1,10 +1,10 @@
-const CACHE_NAME = "video-work-dashboard-v244";
+const CACHE_NAME = "video-work-dashboard-v245";
 const CORE_ASSETS = [
   "/",
   "/index.html",
-  "/design-tokens.css?v=2",
+  "/design-tokens.css?v=3",
   "/styles.css?v=90",
-  "/overview-geist.css?v=6",
+  "/overview-geist.css?v=7",
   "/overview-refined.css?v=7",
   "/mobile-responsive.css?v=3",
   "/work-task.css?v=39",
@@ -17,7 +17,7 @@ const CORE_ASSETS = [
   "/calendar-geist.css?v=4",
   "/studio-geist.css?v=16",
   "/board-geist.css?v=4",
-  "/admin-geist.css?v=21",
+  "/admin-geist.css?v=22",
   "/monthly-report-geist.css?v=3",
   "/account-geist.css?v=10",
   "/mobile-task-geist.css?v=10",
