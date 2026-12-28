@@ -1,4 +1,4 @@
-const CACHE_NAME = "video-work-dashboard-v246";
+const CACHE_NAME = "video-work-dashboard-v247";
 const CORE_ASSETS = [
   "/",
   "/index.html",
@@ -31,7 +31,7 @@ const CORE_ASSETS = [
   "/lib/monthly-report-core.js?v=14",
   "/lib/monthly-report-docx.js?v=7",
   "/templates/monthly-report-template.docx?v=1",
-  "/app.js?v=199",
+  "/app.js?v=200",
   "/lib/dashboard-sync.js?v=3",
   "/dashboard-improvements.css?v=12",
   "/manifest.webmanifest",
@@ -49,7 +49,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("video-work-dashboard-") && key !== CACHE_NAME).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
@@ -57,24 +57,27 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET") return;
-  if (url.pathname.startsWith("/api/")) return;
-  if (url.hostname.includes("supabase.co")) return;
+  if (url.origin !== self.location.origin) return;
 
   if (event.request.mode === "navigate") {
+    if (!["/", "/index.html"].includes(url.pathname)) return;
     event.respondWith(
       fetch(event.request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put("/index.html", copy));
+          if (response.ok && !response.redirected && !url.search) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put("/index.html", copy));
+          }
           return response;
         })
-        .catch(() => caches.match("/index.html"))
+        .catch(() => caches.match("/index.html", { cacheName: CACHE_NAME }))
     );
     return;
   }
 
+  if (!CORE_ASSETS.includes(url.pathname + url.search)) return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(event.request, { cacheName: CACHE_NAME }).then((cached) => {
       if (cached) return cached;
       return fetch(event.request).then((response) => {
         if (response.ok && url.origin === location.origin) {

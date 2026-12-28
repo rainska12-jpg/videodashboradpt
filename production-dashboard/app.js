@@ -122,7 +122,9 @@ function persistDashboardLocally() {
   try {
     if (recoveryRequired) {
       localStorage.setItem(syncJournalKey(), JSON.stringify(window.DashboardSync.createRecovery(remoteBase, state)));
-    } else localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } else if (!SUPABASE_ENABLED) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
     browserStorageFailure = null;
     return true;
   } catch (error) {
@@ -1913,6 +1915,11 @@ function shiftDate(value, repeat, index) {
 
 function loadState() {
   try {
+    if (SUPABASE_ENABLED) {
+      // Retire the shared cache, keeping account-specific unsent edits.
+      localStorage.removeItem(STORAGE_KEY);
+      return normalizeState(structuredClone(sampleData));
+    }
     const saved = localStorage.getItem(STORAGE_KEY);
     if (!saved) return normalizeState(structuredClone(sampleData));
     return normalizeState(JSON.parse(saved));
@@ -16627,6 +16634,18 @@ $("#logoutBtn").addEventListener("click", async () => {
     showToast("변경사항 저장이 완료되지 않았습니다. 저장 상태에서 다시 시도해 주세요.");
     return;
   }
+  if (SUPABASE_ENABLED) {
+    try {
+      const { error } = await getSupabaseClient().auth.signOut();
+      if (error) throw error;
+    } catch {
+      showToast("로그아웃에 실패했습니다. 연결 상태를 확인하고 다시 시도해 주세요.");
+      return;
+    }
+    stopRemoteWatch();
+    window.location.reload();
+    return;
+  }
   clearTimeout(remoteSaveTimer);
   currentProfile = null;
   state.currentUser = null;
@@ -16637,11 +16656,6 @@ $("#logoutBtn").addEventListener("click", async () => {
   remotePending = false;
   setSyncStatus("");
   persistDashboardLocally();
-  if (SUPABASE_ENABLED) {
-    await getSupabaseClient()?.auth.signOut().catch(() => {
-      showToast("서버 로그아웃 처리가 지연되고 있습니다.");
-    });
-  }
   if (SHARE_TOKEN) {
     try {
       const payload = await fetchSharedLinkPayload();

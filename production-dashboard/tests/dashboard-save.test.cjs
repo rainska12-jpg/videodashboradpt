@@ -100,13 +100,18 @@ test('a 2.1 MiB dashboard exceeds 5 MiB with the old full recovery copies but co
   const data = quotaStorage(5 * 1024 * 1024), h = harness(data);
   h.remote.value.archive = 'x'.repeat(1100000);
   await h.run('loadRemoteDashboardState()');
+  assert.equal(data.getItem('test'), null);
+  // Simulate the old cache to reproduce its storage pressure.
+  data.setItem('test', h.run('JSON.stringify(state)'));
   h.run('state.projects[0].memo="추가 입력"');
   assert.throws(() => data.setItem('test-pending:server:u:tab1', h.run('JSON.stringify({base:remoteBase,local:state})')), { name: 'QuotaExceededError' });
   h.run('queueRemoteSave()');
   assert.ok(data.getItem('test-pending:server:u:tab1').length < 1000);
+  data.removeItem('test');
   assert.equal(h.run('browserStorageFailure'), null);
   assert.equal(await h.run('saveRemoteDashboardState()'), true);
   assert.equal(h.remote.value.projects[0].memo, '추가 입력');
+  assert.equal(data.getItem('test'), null);
 });
 
 test('exhausted browser storage does not stop server saves or report a false server failure', async () => {
