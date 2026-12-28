@@ -229,18 +229,26 @@ async function loadRemoteDashboardState() {
     const prefix = `${STORAGE_KEY}-pending:${SUPABASE_URL}:${currentProfile.id}:`;
     const { key, raw, pending } = readRecoveryJournal(prefix);
     const recovery = pending ? window.DashboardSync.restoreRecovery(latest.value, pending) : null;
+    const hasRecoveredChanges = Boolean(
+      recovery?.local && !window.DashboardSync.equal(
+        window.DashboardSync.sanitizeSharedState(recovery.base),
+        window.DashboardSync.sanitizeSharedState(recovery.local)
+      )
+    );
     recoveredJournal = key && key !== syncJournalKey() ? { key, raw } : null;
-    remoteBase = recovery?.base || structuredClone(latest.value);
+    remoteBase = window.DashboardSync.sanitizeSharedState(hasRecoveredChanges ? recovery.base : latest.value);
     isRemoteHydrating = true;
-    if (recovery?.local) state = migrateOwnerState(normalizeState(recovery.local));
+    if (hasRecoveredChanges) state = migrateOwnerState(normalizeState(recovery.local));
     else if (latest.version) state = latest.value;
     monthlyReportSharedPromptSnapshot = state.monthlyReport?.prompt || window.MonthlyReportCore?.DEFAULT_PROMPT || "";
     mergeProfileUser(currentProfile);
+    remoteBase.currentUser = state.currentUser;
     resetActivityAuditSnapshot();
     isRemoteHydrating = false;
     remoteStateLoaded = true;
     remoteVersion = latest.version;
-    remotePending = Boolean(recovery?.local) || !latest.version;
+    remotePending = hasRecoveredChanges || !latest.version;
+    if (!remotePending && pending) clearConfirmedRecovery();
     persistDashboardLocally();
     if (remotePending) queueRemoteSave();
     else setSyncStatus("saved");
@@ -328,12 +336,17 @@ async function saveRemoteDashboardState() {
           }
         });
         // Preserve typing that happened while the network request was in flight.
+        const previousUsers = state.users;
         state = window.DashboardSync.merge(snapshot, state, committed, "local").value;
-        remoteBase = structuredClone(committed);
+        window.DashboardSync.preserveLocalUserFields(previousUsers, state.users);
+        remoteBase = window.DashboardSync.sanitizeSharedState(committed);
         mergeProfileUser(currentProfile);
         remoteBase.currentUser = state.currentUser;
         resetActivityAuditSnapshot();
-        remotePending = !window.DashboardSync.equal(state, remoteBase);
+        remotePending = !window.DashboardSync.equal(
+          window.DashboardSync.sanitizeSharedState(state),
+          window.DashboardSync.sanitizeSharedState(remoteBase)
+        );
         if (!remotePending) {
           browserStorageFailure = null;
           clearConfirmedRecovery();
@@ -427,8 +440,10 @@ function flushDeferredRemoteRender() {
 }
 
 function applyRemoteDashboard(latest) {
+  const previousUsers = state.users;
   state = window.DashboardSync.merge(remoteBase, state, latest.value, "remote").value;
-  remoteBase = structuredClone(latest.value);
+  window.DashboardSync.preserveLocalUserFields(previousUsers, state.users);
+  remoteBase = window.DashboardSync.sanitizeSharedState(latest.value);
   remoteVersion = latest.version;
   mergeProfileUser(currentProfile);
   remoteBase.currentUser = state.currentUser;
@@ -15120,9 +15135,11 @@ async function saveMobileProfile(form) {
       await updateMySupabaseProfile(phone, user.avatarPath || "");
     }
     user.phone = phone;
+    const directoryUser = state.users.find((item) => item.id === user.id);
+    if (directoryUser && directoryUser !== user) directoryUser.phone = phone;
     if (currentProfile?.id === user.id) currentProfile.phone = phone;
     mobileProfileDirty = false;
-    saveState();
+    if (!SUPABASE_ENABLED) saveState();
     showToast("프로필이 저장되었습니다.");
     renderMobileDashboard();
   } catch {

@@ -34,7 +34,7 @@ function harness(localStorage = storage()) {
     };
   } };
   const ctx = vm.createContext({ localStorage, sessionStorage: storage(), crypto: { randomUUID: () => 'tab1' }, structuredClone, console: { warn() {} },
-    window: { DashboardSync: require('../lib/dashboard-sync.js') }, navigator: { onLine: true }, setTimeout: () => 1, clearTimeout() {},
+    window: { DashboardSync: require('../lib/dashboard-sync.js') }, navigator: { onLine: true }, setTimeout: () => 1, clearTimeout() {}, setInterval: () => 1, clearInterval() {},
     document: { activeElement: { matches: () => true } },
     getSupabaseClient: () => client, normalizeState: value => value, migrateOwnerState: value => value, resetActivityAuditSnapshot() {} });
   vm.runInContext(`const STORAGE_KEY='test'; const SUPABASE_URL='server'; const SUPABASE_ENABLED=true; const DASHBOARD_STATE_ROW_ID='main'; let currentProfile={id:'u', approved:true}; let remoteStateLoaded=false, remoteSaveTimer=null, isRemoteHydrating=false, monthlyReportSharedPromptSnapshot=''; let state=${JSON.stringify(initial())}; function mergeProfileUser() {state.currentUser='u';}`, ctx);
@@ -196,4 +196,157 @@ test('browser storage access denial still permits loading and saving server data
   assert.equal(h.run('browserStorageFailure'), 'storage-blocked');
   assert.equal(await h.run('saveRemoteDashboardState()'), true);
   assert.equal(h.remote.value.projects[0].memo, '저장 차단 환경의 수정');
+});
+
+function profileHarness(localStorage = storage(), remoteSeed) {
+  const initialData = remoteSeed || {
+    projects: [{ id: 'p', title: '영상', memo: '초안' }],
+    users: [{ id: 'u', name: '사용자', avatarPath: '' }],
+    currentUser: 'u'
+  };
+  const remote = { value: structuredClone(initialData), version: '2026-12-29T00:00:00.000Z', fail: false, writes: 0 };
+  const stripServerSecrets = (data) => {
+    const next = structuredClone(data);
+    if (Array.isArray(next.users)) {
+      next.users = next.users.map(({ phone, avatarUrl, avatar_url, ...rest }) => rest);
+    }
+    return next;
+  };
+  const client = { from() {
+    let row = null, expected;
+    return {
+      select() {
+        if (!row) return this;
+        return (async () => {
+          if (remote.fail) return { error: new Error('offline') };
+          if (expected && expected !== remote.version) return { data: [] };
+          remote.value = stripServerSecrets(row.data);
+          remote.version = row.updated_at;
+          remote.writes++;
+          return { data: [{ updated_at: remote.version }] };
+        })();
+      },
+      eq(key, value) { if (key === 'updated_at') expected = value; return this; },
+      async maybeSingle() { return remote.fail ? { error: new Error('offline') } : { data: { data: structuredClone(remote.value), updated_at: remote.version } }; },
+      update(value) { row = value; return this; },
+      insert(value) { row = value; return this; }
+    };
+  } };
+  let conflicts = 0;
+  const ctx = vm.createContext({
+    localStorage, sessionStorage: storage(), crypto: { randomUUID: () => 'tab1' }, structuredClone, console: { warn() {} },
+    window: { DashboardSync: require('../lib/dashboard-sync.js') }, navigator: { onLine: true }, setTimeout: () => 1, clearTimeout() {}, setInterval: () => 1, clearInterval() {},
+    document: { activeElement: { matches: () => true } },
+    getSupabaseClient: () => client,
+    normalizeState: (value) => {
+      const next = structuredClone(value);
+      if (Array.isArray(next.users)) {
+        next.users = next.users.map((u) => ({ ...u, phone: u.phone || '', avatarPath: u.avatarPath || '', avatarUrl: u.avatarUrl || '' }));
+      }
+      return next;
+    },
+    migrateOwnerState: (value) => value,
+    resetActivityAuditSnapshot() {},
+    onConflict: () => { conflicts++; }
+  });
+  vm.runInContext(`
+    const STORAGE_KEY='test'; const SUPABASE_URL='server'; const SUPABASE_ENABLED=true; const DASHBOARD_STATE_ROW_ID='main';
+    let currentProfile={id:'u', name:'사용자', approved:true, phone:'010-0000-0001', avatarPath:'', avatarUrl:''};
+    let remoteStateLoaded=false, remoteSaveTimer=null, isRemoteHydrating=false, sharedGuestMode=false, monthlyReportSharedPromptSnapshot='';
+    let state=${JSON.stringify(initialData)};
+    function mergeProfileUser(profile) {
+      const idx = state.users.findIndex((item) => item.id === profile.id);
+      if (idx >= 0) state.users[idx] = { ...state.users[idx], ...profile };
+      else state.users.push({ ...profile });
+      state.currentUser = profile.id;
+    }
+  `, ctx);
+  vm.runInContext(source.slice(source.indexOf('let remoteBase ='), source.indexOf('async function fetchSharedLinkPayload()')), ctx);
+  vm.runInContext('setSyncStatus = (status) => { syncStatus = status; }; resolveSyncConflicts = async () => { onConflict(); return ""; };', ctx);
+  return { ctx, remote, localStorage, get conflicts() { return conflicts; }, run: (js) => vm.runInContext(js, ctx) };
+}
+
+test('photo upload, replacement, deletion, regular edits, and relogin never trigger false sync conflicts', async () => {
+  const h = profileHarness();
+  await h.run('loadRemoteDashboardState()');
+
+  // 1) Register profile photo (temporary signed URL + path)
+  h.run('currentProfile.avatarPath="u/photo-1.webp"; currentProfile.avatarUrl="https://example.invalid/signed-1"; mergeProfileUser(currentProfile); queueRemoteSave()');
+  assert.equal(await h.run('saveRemoteDashboardState()'), true);
+  assert.equal(h.conflicts, 0);
+  assert.equal(h.run('syncStatus'), 'saved');
+  assert.equal(h.remote.value.users[0].avatarPath, 'u/photo-1.webp');
+  assert.equal('avatarUrl' in h.remote.value.users[0], false);
+  assert.equal('phone' in h.remote.value.users[0], false);
+  assert.equal(h.run('state.users[0].avatarUrl'), 'https://example.invalid/signed-1');
+
+  // 2) Regular business data edit right after photo registration
+  h.run('state.projects[0].memo="일반 업무 수정"; queueRemoteSave()');
+  assert.equal(await h.run('saveRemoteDashboardState()'), true);
+  assert.equal(h.conflicts, 0);
+  assert.equal(h.remote.value.projects[0].memo, '일반 업무 수정');
+
+  // 3) Replace photo with a new signed URL
+  h.run('currentProfile.avatarPath="u/photo-2.webp"; currentProfile.avatarUrl="https://example.invalid/signed-2"; mergeProfileUser(currentProfile); queueRemoteSave()');
+  assert.equal(await h.run('saveRemoteDashboardState()'), true);
+  assert.equal(h.conflicts, 0);
+  assert.equal(h.remote.value.users[0].avatarPath, 'u/photo-2.webp');
+
+  // 4) Relogin with fresh signed URL and edit business data
+  const relogin = profileHarness(h.localStorage, h.remote.value);
+  relogin.run('currentProfile.avatarPath="u/photo-2.webp"; currentProfile.avatarUrl="https://example.invalid/signed-3"; currentProfile.phone="010-0000-0009";');
+  await relogin.run('loadRemoteDashboardState()');
+  assert.equal(relogin.run('state.users[0].avatarUrl'), 'https://example.invalid/signed-3');
+  relogin.run('state.projects[0].memo="재로그인 후 수정"; queueRemoteSave()');
+  assert.equal(await relogin.run('saveRemoteDashboardState()'), true);
+  assert.equal(relogin.conflicts, 0);
+  assert.equal(relogin.remote.value.projects[0].memo, '재로그인 후 수정');
+
+  // 5) Delete photo
+  relogin.run('currentProfile.avatarPath=""; currentProfile.avatarUrl=""; mergeProfileUser(currentProfile); queueRemoteSave()');
+  assert.equal(await relogin.run('saveRemoteDashboardState()'), true);
+  assert.equal(relogin.conflicts, 0);
+  assert.equal(relogin.remote.value.users[0].avatarPath, '');
+  assert.equal(relogin.run('state.users[0].avatarUrl'), '');
+
+  // 6) Real concurrent work edit conflict still triggers the confirmation dialog
+  relogin.run('state.projects[0].memo="내 편집"; queueRemoteSave()');
+  relogin.remote.value.projects[0].memo = '팀원 편집';
+  assert.equal(await relogin.run('saveRemoteDashboardState()'), false);
+  assert.equal(relogin.conflicts, 1);
+  assert.equal(relogin.run('syncStatus'), 'conflict');
+});
+
+test('recovery journal with stale avatarUrl/phone preserves real work edits and clears fake-only journals', async () => {
+  // Case 1: Mixed journal (real work edit + stale avatarUrl/phone diff)
+  const data1 = storage();
+  data1.setItem('test-pending:server:u:tab1', JSON.stringify({
+    version: 2,
+    changes: [
+      { path: ['projects', 'p'], base: { id: 'p', title: '영상', memo: '초안' }, local: { id: 'p', title: '영상', memo: '미저장 업무 메모' } },
+      { path: ['users', 'u'], base: { id: 'u', name: '사용자', avatarPath: '', avatarUrl: '', phone: '' }, local: { id: 'u', name: '사용자', avatarPath: '', avatarUrl: 'https://example.invalid/stale', phone: '010-0000-0001' } }
+    ]
+  }));
+  const h1 = profileHarness(data1);
+  await h1.run('loadRemoteDashboardState()');
+  assert.equal(h1.run('remotePending'), true);
+  assert.equal(h1.run('state.projects[0].memo'), '미저장 업무 메모');
+  assert.equal(await h1.run('saveRemoteDashboardState()'), true);
+  assert.equal(h1.conflicts, 0);
+  assert.equal(h1.remote.value.projects[0].memo, '미저장 업무 메모');
+  assert.equal(data1.getItem('test-pending:server:u:tab1'), null);
+
+  // Case 2: Fake-only journal (only avatarUrl/phone diff, no real shared change)
+  const data2 = storage();
+  data2.setItem('test-pending:server:u:tab1', JSON.stringify({
+    version: 2,
+    changes: [
+      { path: ['users', 'u'], base: { id: 'u', name: '사용자', avatarPath: '', avatarUrl: '', phone: '' }, local: { id: 'u', name: '사용자', avatarPath: '', avatarUrl: 'https://example.invalid/stale-only', phone: '010-0000-0002' } }
+    ]
+  }));
+  const h2 = profileHarness(data2);
+  await h2.run('loadRemoteDashboardState()');
+  assert.equal(h2.run('remotePending'), false);
+  assert.equal(h2.run('syncStatus'), 'saved');
+  assert.equal(data2.getItem('test-pending:server:u:tab1'), null);
 });

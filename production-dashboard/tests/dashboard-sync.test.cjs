@@ -148,3 +148,65 @@ test('compact recovery preserves additions, deletions, and delete-versus-edit co
   assert.deepEqual(result.value.projects.map(p=>p.id), ['p3','p2']);
   assert.equal(result.value.works[0].tasks.length, 2);
 });
+
+test('merge ignores user phone and temporary avatar URLs stripped by the server while keeping real conflicts', () => {
+  const b = {
+    ...base(),
+    users: [{ id: 'u1', name: '담당자', avatarPath: 'u1/a.webp', avatarUrl: 'https://example.invalid/avatar-old', phone: '010-0000-0001' }]
+  };
+  const l = {
+    ...base(),
+    projects: [{ id: 'p1', title: '영상', memo: '내 메모', status: '기획' }],
+    users: [{ id: 'u1', name: '담당자', avatarPath: 'u1/b.webp', avatarUrl: 'https://example.invalid/avatar-new', avatar_url: 'https://example.invalid/avatar-new', phone: '010-0000-0002' }]
+  };
+  const r = {
+    ...base(),
+    users: [{ id: 'u1', name: '담당자', avatarPath: 'u1/a.webp', avatarUrl: '', phone: '' }]
+  };
+  const merged = merge(b, l, r);
+  assert.deepEqual(merged.conflicts, []);
+  assert.equal(merged.value.projects[0].memo, '내 메모');
+  assert.equal(merged.value.users[0].avatarPath, 'u1/b.webp');
+  assert.equal('avatarUrl' in merged.value.users[0], false);
+  assert.equal('avatar_url' in merged.value.users[0], false);
+  assert.equal('phone' in merged.value.users[0], false);
+
+  r.projects[0].memo = '팀 메모';
+  const conflicted = merge(b, l, r);
+  assert.equal(conflicted.conflicts.length, 1);
+  assert.deepEqual(conflicted.conflicts[0].path, ['projects', 'p1', 'memo']);
+});
+
+test('recovery omits private user fields on save and cleans previously stored recovery journals without losing work edits', () => {
+  const { restoreRecovery, preserveLocalUserFields } = require('../lib/dashboard-sync.js');
+  const b = { ...base(), users: [{ id: 'u1', name: '담당자', avatarPath: 'u1/a.webp', avatarUrl: '', phone: '' }] };
+  const l = { ...base(), users: [{ id: 'u1', name: '담당자', avatarPath: 'u1/a.webp', avatarUrl: 'https://example.invalid/temp-1', phone: '010-0000-0003' }] };
+  assert.deepEqual(createRecovery(b, l).changes, []);
+
+  // Previously saved v2 journal containing both a real work edit and a false private-field user diff.
+  const staleJournal = {
+    version: 2,
+    changes: [
+      { path: ['projects', 'p1'], base: { id: 'p1', title: '영상', memo: '초안', status: '기획' }, local: { id: 'p1', title: '영상', memo: '복구할 메모', status: '기획' } },
+      { path: ['users', 'u1'], base: { id: 'u1', name: '담당자', avatarPath: 'u1/a.webp', avatarUrl: '' }, local: { id: 'u1', name: '담당자', avatarPath: 'u1/a.webp', avatarUrl: 'https://example.invalid/temp-2', phone: '010-0000-0004' } }
+    ]
+  };
+  const remote = { ...base(), users: [{ id: 'u1', name: '담당자', avatarPath: 'u1/a.webp' }] };
+  const restored = restoreRecovery(remote, staleJournal);
+  const merged = merge(restored.base, restored.local, remote);
+  assert.deepEqual(merged.conflicts, []);
+  assert.equal(merged.value.projects[0].memo, '복구할 메모');
+  assert.equal('avatarUrl' in merged.value.users[0], false);
+  assert.equal('phone' in merged.value.users[0], false);
+
+  // Local display fields survive merge when avatarPath is unchanged, and clear when avatarPath is removed/changed.
+  const nextUsers = [{ id: 'u1', name: '담당자', avatarPath: 'u1/a.webp' }, { id: 'u2', name: '팀원', avatarPath: '' }];
+  preserveLocalUserFields([
+    { id: 'u1', avatarPath: 'u1/a.webp', avatarUrl: 'https://example.invalid/temp-1', phone: '010-0000-0003' },
+    { id: 'u2', avatarPath: 'u2/old.webp', avatarUrl: 'https://example.invalid/temp-old', phone: '010-0000-0005' }
+  ], nextUsers);
+  assert.equal(nextUsers[0].avatarUrl, 'https://example.invalid/temp-1');
+  assert.equal(nextUsers[0].phone, '010-0000-0003');
+  assert.equal(nextUsers[1].avatarUrl, undefined);
+  assert.equal(nextUsers[1].phone, '010-0000-0005');
+});
