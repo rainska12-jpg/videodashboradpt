@@ -1,0 +1,19 @@
+body {
+  margin: auto;
+  padding: 0 22px;
+  max-width: 720px;
+  font: 16px/1.8 system-ui, "Apple SD Gothic Neo", sans-serif;
+  color: #37434a;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+header, footer { padding: 24px 0; }
+header { border-bottom: 1px solid #dfe7e3; }
+footer { border-top: 1px solid #dfe7e3; display: flex; gap: 24px; flex-wrap: wrap; }
+main { padding: 36px 0 52px; }
+h1, h2 { color: #152622; line-height: 1.4; margin: 0; }
+h1 { font-size: clamp(26px, 5vw, 34px); }
+h2 { font-size: var(--text-3xl); margin-top: 36px; }
+p { margin: 12px 0 0; }
+a { color: #006948; text-underline-offset: 4px; }
+header a, footer a { font-size: var(--text-base); font-weight: 600; }

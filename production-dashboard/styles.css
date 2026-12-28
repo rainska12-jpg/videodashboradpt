@@ -10581,6 +10581,24 @@ h3 {
 }
 
 /* Geist authentication surface */
+.auth-card:has(.auth-legal) {
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+}
+.auth-legal {
+  text-align: center;
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  color: var(--geist-mute);
+  word-break: keep-all;
+}
+.auth-legal p { margin: 0 0 8px; }
+.auth-legal a {
+  display: inline-block;
+  padding: 6px;
+  color: var(--geist-ink);
+  text-underline-offset: 3px;
+}
 .auth-card {
   position: relative;
   gap: 18px;

@@ -1,9 +1,9 @@
-const CACHE_NAME = "video-work-dashboard-v248";
+const CACHE_NAME = "video-work-dashboard-v249";
 const CORE_ASSETS = [
   "/",
   "/index.html",
   "/design-tokens.css?v=3",
-  "/styles.css?v=91",
+  "/styles.css?v=92",
   "/overview-geist.css?v=8",
   "/overview-refined.css?v=7",
   "/mobile-responsive.css?v=4",
