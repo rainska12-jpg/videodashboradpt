@@ -1,4 +1,4 @@
-import { connect, scheduled, mainRow } from '../lib/drive-backup.mjs';
+import { connect, scheduled, mainRow } from '../lib/drive-backup.js';
 import { verifyAdminAccess, restHeaders, supabaseConfig } from '../lib/telegram-digest.js';
 
 const env = process.env;

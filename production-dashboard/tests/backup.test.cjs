@@ -1,7 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const crypto=require('node:crypto');
-const lib=import('../lib/drive-backup.mjs');
+const lib=import('../lib/drive-backup.js');
 const key=crypto.randomBytes(32);
 const snapshot={version:1,table:'dashboard_state',rows:[{id:'main',updated_at:'2026-12-28T03:00:00Z',
   data:{projects:['인터뷰'],works:[],tasks:[],schedules:[],memo:'영상'.repeat(1000)}}]};
