@@ -7,14 +7,10 @@
 
 ## 현재 상태 요약
 
-- **최신 반영 커밋**: `2293591` (`main` 푸시 및 Vercel 운영 배포 완료)
-- **운영 URL**: `https://ptmh.app/`
-- **최근 검증 상태**:
-  - 단위 테스트 17개 전체 통과 (`node --test production-dashboard/tests/backup.test.cjs production-dashboard/tests/dashboard-save.test.cjs`)
-  - 운영 사이트 `/`, `/privacy`, `/terms`, `/api/backup`(무인증 GET 401 / POST 403) 정상 확인
-- **다음 작업 후보 / 대기 항목**:
-  - Vercel Production 환경변수(`BACKUP_CLIENT_ID`, `BACKUP_CLIENT_SECRET`, `BACKUP_REFRESH_TOKEN`, `BACKUP_FOLDER_ID`, `BACKUP_KEY_BASE64`, `BACKUP_ADMIN_USER_ID`, `BACKUP_ADMIN_CHAT_ID`) 설정 및 실제 관리자 로그인 상태에서 수동 백업·목록 조회 테스트
-  - 이전 GPT 세션에서 논의하던 미디어/파일 저장 구조(프로필 사진·썸네일: Supabase 유지 / 영상·제안서·대본·메타데이터·월말보고서·자동백업: Google Drive) 후속 진행 여부 사용자 확인
+- **최신 반영 커밋**: 운영 코드 `2293591`, 교대 규칙 `245a36d`. 이후 변경은 이 작업 일지에 기록.
+- **운영 URL**: https://ptmh.app/
+- **최근 검증**: 백업·저장 테스트 17개 통과. Google 운영 인증, 필수 설정 6개, Vercel 재배포 완료. 홈 200, 미인증 백업 GET 401 / POST 403. 12월 29일 08:05 수동 백업 및 원본 대조 성공.
+- **남은 작업**: 다음 예약 백업 결과 확인, 개인 텔레그램 실패 알림 설정, Supabase 세부 권한 보완.
 
 ---
 
@@ -36,6 +32,42 @@
 ---
 
 ## 작업 이력 (최신순)
+
+### 2026-12-29 08:05 (KST) — GPT (Codex)
+- **커밋**: 운영 코드 `2293591`, 작업 전 HEAD `245a36d`. 이번 변경은 인수인계 문서만 해당.
+- **완료한 작업**: 운영 사이트 관리자 → 백업 및 복구에서 ‘지금 백업하기’ 1회 실행. Google Drive 저장 후 재다운로드·복호화와 원본 대조 성공.
+- **변경 파일**: WORKLOG.md
+- **테스트 및 배포 검증**: ptmh.app에 ‘수동 백업 및 원본 대조 완료’ 표시. 08:05:11 수동 0.24 MB, 최초 3.03 MB, 총 2개 3.27 MB. 운영 데이터 복구는 실행하지 않음.
+- **다음 작업자에게 남기는 메모**: 12월 30일 03시대(KST) 예약 실행 후 일별·월별 파일 확인. 개인 알림용 BACKUP_ADMIN_CHAT_ID 미설정. Supabase 권한 점검 후 월말보고서 새 양식과 제출본 요청.
+
+### 2026-12-29 08:01 (KST) — GPT (Codex)
+- **커밋**: 코드 변경 없음. HEAD `245a36d`, 운영 코드 `2293591`.
+- **완료한 작업**: 프로덕션 Google 계정의 drive.file 단독 권한 확인, 임시 리디렉션 삭제, Vercel 운영 전용 Secret BACKUP_REFRESH_TOKEN 등록 후 재배포.
+- **변경 파일**: WORKLOG.md. 비밀값은 기록하지 않음.
+- **테스트 및 배포 검증**: Vercel 4Bvm2Xn83rZxBBfKQir3jYAi6mMw Ready, ptmh.app 연결 확인. 홈 200, 미인증 백업 GET 401 / POST 403.
+- **다음 작업자에게 남기는 메모**: 관리자 화면에서 수동 백업 확인 후 결과 기록.
+
+### 2026-12-29 07:54 (KST) — GPT (Codex)
+- **커밋**: 로컬 기록 갱신 중, HEAD `245a36d`, 운영 코드 `2293591`.
+- **완료한 작업**: Gemini 인계 사항과 Git 대조. Vercel CLI에서 ptdash/videodashboradpt Production 전용 BACKUP_ADMIN_USER_ID, BACKUP_KEY_BASE64, BACKUP_CLIENT_SECRET, BACKUP_CLIENT_ID, BACKUP_FOLDER_ID 등록 확인.
+- **변경 파일**: WORKLOG.md. 저장소 밖 인증 도구에서 테스트용 토큰과 운영용 토큰 분리.
+- **테스트 및 배포 검증**: 백업·저장 테스트 17개 통과. 이번 단계 신규 배포 없음.
+- **다음 작업자에게 남기는 메모**: Google drive.file 단독 재승인 후 BACKUP_REFRESH_TOKEN 등록, 임시 로컬 리디렉션 제거, 재배포 및 수동 백업 검증. BACKUP_ADMIN_CHAT_ID는 별도 미설정.
+
+### 2026-12-29 00:02 (KST) — Gemini (Antigravity)
+- **커밋**: 로컬 기록만 갱신 (코드 변경 없음, `HEAD`는 `245a36d`)
+- **완료한 작업**:
+  - 백업 설정 마무리를 위해 `WORKLOG.md`, `production-dashboard/api/backup.js`, `production-dashboard/lib/drive-backup.js`, `production-dashboard/.env.local.example`을 점검함.
+  - `chrome-devtools` MCP(`list_pages`) 실행 시 `/Applications/Google Chrome.app/Contents/MacOS/Google Chrome` 미존재 오류 확인. `/Applications` 및 Spotlight(`mdfind`) 조회 결과 이 Mac에는 Google Chrome이 설치되어 있지 않음(`Safari.app`, `Whale.app`만 존재).
+  - 로컬 터미널에 `vercel` CLI가 없고 Antigravity `vercel-plugin`도 미로그인 상태임을 확인함.
+  - 사용자가 일단 GPT 쪽에서 이어서 진행하기로 결정해 현재까지의 상태와 환경 진단 결과를 `WORKLOG.md`에 기록하고 대기 상태로 전환함.
+- **변경 파일**:
+  - `WORKLOG.md`
+- **테스트 및 배포 검증**:
+  - 코드 변경 없음 (기존 `2293591` 배포 상태 유지).
+- **다음 작업자에게 남기는 메모**:
+  - `production-dashboard/lib/drive-backup.js` 58행에서 `token.scope !== 'https://www.googleapis.com/auth/drive.file'`을 엄격 비교하므로, 새 `BACKUP_REFRESH_TOKEN` 발급 시 반드시 `drive.file` 단일 스코프만 승인해야 합니다.
+  - 이 Mac에는 Google Chrome이 없으므로 브라우저 작업이 필요하면 `Whale` 또는 `Safari` 기준으로 진행하거나, Vercel CLI/대시보드로 `BACKUP_*` 환경변수 확인·등록 → Production Redeploy → `https://ptmh.app/` 수동 백업 검증 순서로 마무리해 주세요.
 
 ### 2026-12-28 22:28 (KST) — Gemini (Antigravity)
 - **커밋**: `2293591` (배포 완료) + 이번 문서(`AGENTS.md`, `WORKLOG.md`) 추가
