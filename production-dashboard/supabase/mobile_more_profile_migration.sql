@@ -1,6 +1,8 @@
 -- 모바일 더보기: 프로필 사진, 연락처, 조직도에 필요한 최소 변경
 -- 운영 DB에는 자동 실행하지 않습니다. Supabase SQL Editor에서 검토 후 실행하세요.
 
+begin;
+
 alter table public.profiles
   add column if not exists department text,
   add column if not exists phone text,
@@ -17,18 +19,18 @@ create or replace function public.update_my_profile(
 returns void
 language plpgsql
 security definer
-set search_path = public
+set search_path = ''
 as $$
 declare
   next_avatar_path text;
 begin
-  if not public.is_approved_user() then
+  if public.is_approved_user() is not true or auth.uid() is null then
     raise exception 'permission denied';
   end if;
 
   next_avatar_path := nullif(trim(coalesce(p_avatar_path, '')), '');
   if next_avatar_path is not null
-     and split_part(next_avatar_path, '/', 1) <> auth.uid()::text then
+     and next_avatar_path !~ ('^' || auth.uid()::text || '/[A-Za-z0-9_-]+[.]webp$') then
     raise exception 'invalid avatar path';
   end if;
 
@@ -40,7 +42,7 @@ begin
 end;
 $$;
 
-revoke all on function public.update_my_profile(text, text) from public;
+revoke all on function public.update_my_profile(text, text) from public, anon;
 grant execute on function public.update_my_profile(text, text) to authenticated;
 
 -- 승인된 사용자가 볼 수 있는 조직도 공개 필드만 반환합니다.
@@ -48,7 +50,7 @@ create or replace function public.get_organization_directory()
 returns table (
   id uuid,
   name text,
-  position text,
+  "position" text,
   department text,
   role text,
   status text,
@@ -61,15 +63,15 @@ returns table (
 language plpgsql
 stable
 security definer
-set search_path = public
+set search_path = ''
 as $$
 begin
-  if not public.is_approved_user() then
+  if public.is_approved_user() is not true or auth.uid() is null then
     raise exception 'permission denied';
   end if;
 
   return query
-  select p.id, p.name, p.position, p.department, p.role, p.status, p.approved,
+  select p.id, p.name, p.position, p.department, p.role::text, p.status::text, p.approved,
          p.avatar_path, p.organization_visible, p.sort_order, p.created_at
   from public.profiles p
   where p.approved = true
@@ -79,7 +81,7 @@ begin
 end;
 $$;
 
-revoke all on function public.get_organization_directory() from public;
+revoke all on function public.get_organization_directory() from public, anon;
 grant execute on function public.get_organization_directory() to authenticated;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -108,8 +110,7 @@ to authenticated
 with check (
   bucket_id = 'profile-images'
   and public.is_approved_user()
-  and split_part(name, '/', 1) = auth.uid()::text
-  and lower(coalesce(metadata->>'mimetype', '')) in ('image/jpeg', 'image/png', 'image/webp')
+  and name ~ ('^' || auth.uid()::text || '/[A-Za-z0-9_-]+[.]webp$')
 );
 
 drop policy if exists "profile_images_delete_own_or_admin" on storage.objects;
@@ -118,20 +119,30 @@ on storage.objects for delete
 to authenticated
 using (
   bucket_id = 'profile-images'
+  and public.is_approved_user()
   and (split_part(name, '/', 1) = auth.uid()::text or public.is_admin_user())
 );
 
--- Rollback (필요할 때만 수동 실행)
--- drop policy if exists "profile_images_select_approved" on storage.objects;
--- drop policy if exists "profile_images_insert_own" on storage.objects;
--- drop policy if exists "profile_images_delete_own_or_admin" on storage.objects;
--- delete from storage.buckets where id = 'profile-images';
--- drop function if exists public.get_organization_directory();
--- drop function if exists public.update_my_profile(text, text);
--- alter table public.profiles
---   drop column if exists updated_at,
---   drop column if exists sort_order,
---   drop column if exists organization_visible,
---   drop column if exists avatar_path,
---   drop column if exists phone,
---   drop column if exists department;
+-- 공동 업무 데이터에는 개인 연락처와 임시 사진 링크를 남기지 않습니다.
+create or replace function public.strip_shared_profile_secrets()
+returns trigger language plpgsql set search_path = '' as $$
+begin
+  if new.id = 'main' and jsonb_typeof(new.data->'users') = 'array' then
+    new.data := jsonb_set(new.data, '{users}', coalesce((
+      select jsonb_agg(case when jsonb_typeof(u) = 'object'
+        then u - 'phone' - 'avatarUrl' - 'avatar_url' else u end order by ord)
+      from jsonb_array_elements(new.data->'users') with ordinality as items(u,ord)
+    ), '[]'::jsonb));
+  end if;
+  return new;
+end;
+$$;
+revoke all on function public.strip_shared_profile_secrets() from public, anon, authenticated;
+create or replace trigger dashboard_state_strip_profile_secrets
+before insert or update on public.dashboard_state
+for each row execute function public.strip_shared_profile_secrets();
+
+commit;
+
+-- 긴급 중단 시 사진 정책 3개와 프로필 RPC 2개의 실행 권한을 회수합니다.
+-- 기존 컬럼과 사진 및 개인정보 제거 트리거는 유지합니다.
