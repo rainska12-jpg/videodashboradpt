@@ -2,6 +2,7 @@
   "version": 2,
   "cleanUrls": true,
   "functions": {
+    "api/backup.js": { "maxDuration": 60 },
     "api/telegram-digest-cron.js": { "maxDuration": 60 }
   },
   "headers": [
@@ -48,6 +49,7 @@
     { "source": "/api/telegram-digest-cron-23", "destination": "/api/telegram-digest-cron?scheduledHour=23" }
   ],
   "crons": [
+    { "path": "/api/backup", "schedule": "0 18 * * *" },
     { "path": "/api/telegram-digest-cron-00", "schedule": "0 15 * * *" },
     { "path": "/api/telegram-digest-cron-01", "schedule": "0 16 * * *" },
     { "path": "/api/telegram-digest-cron-02", "schedule": "0 17 * * *" },

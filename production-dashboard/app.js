@@ -11443,6 +11443,7 @@ function renderAdmin() {
       </article>
     `;
   const sectionMeta = {
+    backup: ["백업 및 복구", "한국시간 매일 새벽 3시 예약 · 일별 30개, 월별 12개 보관"],
     dropdowns: ["드롭다운 관리", "화면에서 사용하는 선택 항목을 관리합니다."],
     members: ["멤버 관리", "계정, 직책, 담당자 연결을 관리합니다."],
     telegram: ["텔레그램 봇 관리", "데일리 업무 브리핑의 내용과 전송 방식을 관리합니다."],
@@ -11450,7 +11451,7 @@ function renderAdmin() {
     reports: ["보고서 작성", "제목과 날짜 중심으로 월말보고서를 만들고 Word로 내려받습니다."]
   };
   const [sectionTitle, sectionDescription] = sectionMeta[adminSection] || sectionMeta.dropdowns;
-  const content = adminSection === "members"
+  const content = adminSection === "backup" ? '<section id="driveBackup"></section>' : adminSection === "members"
     ? `<div class="admin-member-grid">${renderOptionManager(["positions", "멤버", "직책 관리"])}${renderOptionManager(["owners", "멤버", "담당자 슬롯"])}${renderOwnerLinkManager()}${renderAccountManager()}</div>`
     : adminSection === "telegram"
       ? renderTelegramDigestManager()
@@ -11473,11 +11474,13 @@ function renderAdmin() {
         <button class="${adminSection === "activity" ? "active" : ""}" data-admin-section="activity" type="button">변동 로그</button>
         <button class="${adminSection === "reports" ? "active" : ""}" data-admin-section="reports" type="button">보고서 작성</button>
         <button class="${adminSection === "telegram" ? "active" : ""}" data-admin-section="telegram" type="button">텔레그램 봇 관리</button>
+        <button class="${adminSection === "backup" ? "active" : ""}" data-admin-section="backup" type="button">백업 및 복구</button>
       </nav>
     </div>
     ${content}
   `;
   if (adminSection === "telegram") queueMicrotask(refreshTelegramDigestStatus);
+  if (adminSection === "backup" && activeView === "admin" && !isMobileViewport()) window.mountBackupPanel($("#driveBackup"), getSupabaseClient(), () => remoteStateLoaded && !remotePending && !isRemoteHydrating);
 }
 
 
@@ -13962,7 +13965,7 @@ function renderMobileAdminHome() {
   return mobileSubpage("관리자 모드", `
     <section class="mobile-admin-summary"><article><span>승인 대기</span><b>${pending}</b></article><article><span>전체 사용자</span><b>${state.users.length}</b></article><article><span>비활성</span><b>${inactive}</b></article></section>
     <section class="mobile-settings-section"><h3>사용자 관리</h3><div>${mobileMoreRow({ icon: "♙", label: "승인 대기 및 전체 사용자", route: "admin-users", badge: pending ? String(pending) : "" })}</div></section>
-    <section class="mobile-settings-section"><h3>업무 데이터</h3><div>${mobileMoreRow({ icon: "▥", label: "변동 로그", route: "admin-activity" })}${mobileMoreRow({ icon: "▤", label: "월말보고서 작성", route: "admin-report" })}</div></section>
+    <section class="mobile-settings-section"><h3>업무 데이터</h3><div>${mobileMoreRow({ icon: "▥", label: "변동 로그", route: "admin-activity" })}${mobileMoreRow({ icon: "▤", label: "월말보고서 작성", route: "admin-report" })}${mobileMoreRow({ icon: "↺", label: "백업 및 복구", route: "admin-backup" })}</div></section>
     <section class="mobile-settings-section"><h3>운영 설정</h3><div>${mobileMoreRow({ icon: "➤", label: "텔레그램 봇 관리", route: "admin-telegram" })}${mobileMoreRow({ icon: "◇", label: "담당자·직책 관리", route: "admin-members" })}${mobileMoreRow({ icon: "▤", label: "드롭다운 항목 관리", route: "admin-dropdowns" })}</div></section>
   `);
 }
@@ -14062,6 +14065,13 @@ function renderMobileMoreRoute() {
   if (mobileMoreRoute === "admin-users") return renderMobileAdminUsers();
   if (mobileMoreRoute.startsWith("admin-user:")) return renderMobileAdminUserDetail(mobileMoreRoute.slice(11));
   if (mobileMoreRoute === "admin-activity") return renderMobileAdminActivity();
+  if (mobileMoreRoute === "admin-backup" && isAdminUser()) {
+    queueMicrotask(() => {
+      const panel = $("#mobileDriveBackup");
+      if (panel) window.mountBackupPanel(panel, getSupabaseClient(), () => remoteStateLoaded && !remotePending && !isRemoteHydrating);
+    });
+    return mobileSubpage("백업 및 복구", '<section id="mobileDriveBackup" style="padding:16px"></section>');
+  }
   if (mobileMoreRoute === "admin-report") return renderMobileMonthlyReport();
   if (mobileMoreRoute === "admin-telegram") return renderMobileTelegramDigest();
   if (mobileMoreRoute === "admin-dropdowns") return renderMobileAdminDropdowns();

@@ -346,14 +346,14 @@ function envValue(...keys) {
   return keys.map((key) => process.env[key]).find(Boolean) || "";
 }
 
-function supabaseConfig({ privileged = false } = {}) {
+export function supabaseConfig({ privileged = false } = {}) {
   const url = envValue("SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_URL").replace(/\/$/, "");
   const anonKey = envValue("SUPABASE_ANON_KEY", "NEXT_PUBLIC_SUPABASE_ANON_KEY");
   const secretKey = envValue("SUPABASE_SECRET_KEY", "SUPABASE_SERVICE_ROLE_KEY");
   return { url, key: privileged ? secretKey : anonKey, anonKey, secretKey };
 }
 
-function restHeaders(apiKey, accessToken = "") {
+export function restHeaders(apiKey, accessToken = "") {
   const headers = {
     apikey: apiKey,
     "Content-Type": "application/json"
@@ -472,7 +472,7 @@ async function runScheduledSend({ lock, kind, scheduledHour, targetHour, deliver
   return { ok: true, status };
 }
 
-async function verifyAdminAccess(accessToken) {
+export async function verifyAdminAccess(accessToken, backupOnly = false) {
   const { url, anonKey } = supabaseConfig();
   if (!url || !anonKey || !accessToken) return false;
   const userResponse = await fetch(`${url}/auth/v1/user`, {
@@ -481,6 +481,7 @@ async function verifyAdminAccess(accessToken) {
   if (!userResponse.ok) return false;
   const user = await userResponse.json();
   if (!user?.id) return false;
+  if (backupOnly && user.id !== process.env.BACKUP_ADMIN_USER_ID) return false;
   const profileResponse = await fetch(`${url}/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}&select=role,status,approved`, {
     headers: restHeaders(anonKey, accessToken)
   });
