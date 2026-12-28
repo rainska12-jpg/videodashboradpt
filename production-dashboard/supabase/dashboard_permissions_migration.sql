@@ -1,4 +1,7 @@
--- 화면에서만 막던 권한을 DB에서도 지킵니다. Supabase SQL Editor에 그대로 붙여넣어 한 번 실행하세요.
+-- 한 트랜잭션에서 적용합니다. 운영 적용 전 기존 정책과 함수 정의를 보관하세요.
+begin;
+set local lock_timeout = '3s';
+set local statement_timeout = '30s';
 -- 여러 번 실행해도 안전합니다.
 --
 -- 팀 데이터는 dashboard_state의 'main' 한 줄(큰 JSON)에 들어 있어서, 저장할 때 바뀌기 전(old)과 후(new)를 비교합니다.
@@ -284,3 +287,20 @@ revoke all on function public.dashboard_stamp_new_authors(jsonb, jsonb, text) fr
 revoke all on function public.dashboard_guard_parent(jsonb, jsonb, text, text[], boolean) from public, anon, authenticated;
 revoke all on function public.dashboard_guard_parents(jsonb, jsonb, text, text[], boolean) from public, anon, authenticated;
 revoke all on function public.guard_dashboard_permissions() from public, anon, authenticated;
+
+-- 구버전에서 남은 허용 정책은 새 정책과 OR로 합쳐지므로 함께 정리합니다.
+do $$
+begin
+  if not exists (select 1 from pg_policies where schemaname='public' and tablename='dashboard_state' and policyname='dashboard_select_approved')
+     or not exists (select 1 from pg_policies where schemaname='public' and tablename='dashboard_state' and policyname='dashboard_delete_admin')
+     or not exists (select 1 from pg_policies where schemaname='public' and tablename='profiles' and policyname='profiles_select_own_or_admin')
+     or not exists (select 1 from pg_policies where schemaname='public' and tablename='profiles' and policyname='profiles_update_admin')
+  then raise exception 'Required policies missing'; end if;
+end $$;
+drop policy if exists dashboard_state_insert_approved on public.dashboard_state;
+drop policy if exists dashboard_state_update_approved on public.dashboard_state;
+drop policy if exists dashboard_state_select_approved on public.dashboard_state;
+drop policy if exists dashboard_state_delete_admin on public.dashboard_state;
+drop policy if exists profiles_select on public.profiles;
+drop policy if exists profiles_update_own on public.profiles;
+commit;

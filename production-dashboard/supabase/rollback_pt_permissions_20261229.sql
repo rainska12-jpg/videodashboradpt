@@ -1,0 +1,20 @@
+-- PT대시보드 2026-12-29 이전 정책 복구 전용. 이 파일은 장애 시에만 실행.
+begin;
+set local lock_timeout = '3s';
+drop trigger if exists dashboard_state_guard_permissions on public.dashboard_state;
+drop function if exists public.guard_dashboard_permissions();
+drop function if exists public.dashboard_guard_parents(jsonb,jsonb,text,text[],boolean);
+drop function if exists public.dashboard_guard_parent(jsonb,jsonb,text,text[],boolean);
+drop function if exists public.dashboard_stamp_new_authors(jsonb,jsonb,text);
+drop function if exists public.dashboard_guard_items(jsonb,jsonb,text[],text[]);
+drop policy if exists dashboard_insert_approved on public.dashboard_state;
+drop policy if exists dashboard_update_approved on public.dashboard_state;
+create policy dashboard_insert_approved on public.dashboard_state for insert with check (public.is_approved_user());
+create policy dashboard_update_approved on public.dashboard_state for update using (public.is_approved_user()) with check (public.is_approved_user());
+create policy dashboard_state_insert_approved on public.dashboard_state for insert with check (public.is_approved_user());
+create policy dashboard_state_update_approved on public.dashboard_state for update using (public.is_approved_user()) with check (public.is_approved_user());
+create policy dashboard_state_select_approved on public.dashboard_state for select using (public.is_approved_user());
+create policy dashboard_state_delete_admin on public.dashboard_state for delete using (public.is_admin_user());
+create policy profiles_select on public.profiles for select using (id=auth.uid() or public.is_approved_user() or public.is_admin_user());
+create policy profiles_update_own on public.profiles for update using (id=auth.uid() and status='approved'::public.profile_status) with check (id=auth.uid());
+commit;
